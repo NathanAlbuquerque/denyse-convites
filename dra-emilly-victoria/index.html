@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+    <title>Dra. Emilly Victoria | Direito</title>
+    
+    <!-- Meta Tags Sociais / WhatsApp / Open Graph -->
+    <meta name="description" content="Convite oficial de formatura em Direito da Dra. Emilly Victoria. Toque para abrir a carta.">
+    <meta property="og:title" content="Dra. Emilly Victoria | Direito">
+    <meta property="og:description" content="Você é nosso convidado de honra para a formatura. Toque para abrir o convite oficial.">
+    <meta property="og:image" content="/dra-emilly-victoria/og-image.jpg">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Dra. Emilly Victoria | Direito">
+    <meta name="twitter:description" content="Você é nosso convidado de honra. Toque para abrir o convite oficial.">
+    <meta name="twitter:image" content="/dra-emilly-victoria/og-image.jpg">
+
+    <!-- Ícones e Favicon Oficial -->
+    <link rel="icon" type="image/png" href="/dra-emilly-victoria/favicon.png">
+    <link rel="apple-touch-icon" href="/dra-emilly-victoria/favicon.png">
+    <meta name="theme-color" content="#56070d">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <!-- Tipografia Externa e Fontes Oficiais -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* Fonte Cloud Soft Oficial */
+        @font-face {
+            font-family: 'Cloud Soft';
+            src: url('/dra-emilly-victoria/assets/fonts/CloudSoft-Bold.otf') format('opentype');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'Cloud Soft';
+            src: url('/dra-emilly-victoria/assets/fonts/CloudSoft-Light.otf') format('opentype');
+            font-weight: 300;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        :root {
+            --bg-site: #56070d;
+            --bg-outer: #0d0a0b;
+            --accent: #d4af37;
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-outer);
+            color: var(--text-light);
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            min-height: 100dvh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: radial-gradient(circle at 50% 0%, #200408 0%, var(--bg-outer) 100%);
+        }
+
+        body.envelope-closed {
+            overflow: hidden;
+            height: 100vh;
+            height: 100dvh;
+        }
+
+        body.envelope-opened {
+            overflow-y: auto;
+            height: auto;
+        }
+
+        /* ========================================================
+           ETAPA 1: TELA DO ENVELOPE FECHADO (100dvh sem scroll)
+           ======================================================== */
+        .envelope-screen {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: var(--bg-outer);
+            overflow: hidden;
+            transition: transform 0.85s cubic-bezier(0.77, 0, 0.175, 1),
+                        opacity 0.75s ease;
+        }
+
+        .envelope-screen.opened {
+            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Fundo ambiente imersivo (elimina as tarjas pretas em qualquer tela) */
+        .envelope-ambient-bg {
+            position: absolute;
+            inset: -30px;
+            z-index: 1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .envelope-ambient-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            filter: blur(50px) brightness(0.65) saturate(1.2);
+            transform: scale(1.2);
+        }
+
+        .envelope-frame {
+            position: relative;
+            z-index: 5;
+            /* Proporção nativa e esticada (1080 x 2150) */
+            width: min(520px, 100vw, calc(100dvh * (1080 / 2150)));
+            height: calc(min(520px, 100vw, calc(100dvh * (1080 / 2150))) * (2150 / 1080));
+            aspect-ratio: 1080 / 2150;
+            margin: auto;
+            box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.9);
+            overflow: hidden;
+            display: block;
+            background-color: transparent;
+        }
+
+        .envelope-img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: fill;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        /* ========================================================
+           FAIXA DOURADA DIVIDIDA EM 2 PARTES PARA ANIMAÇÃO DE ROMPIMENTO
+           ======================================================== */
+        .faixa-container {
+            position: absolute;
+            left: 0;
+            top: 76.05%;
+            width: 100%;
+            height: 4.60%;
+            z-index: 12;
+            pointer-events: none;
+        }
+
+        .faixa-half {
+            position: absolute;
+            top: 0;
+            height: 100%;
+            overflow: hidden;
+            transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s ease;
+        }
+
+        .faixa-left {
+            left: 0;
+            width: 41.6%;
+        }
+
+        .faixa-left img {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: calc(100% / 0.416);
+            height: 100%;
+            object-fit: fill;
+            display: block;
+        }
+
+        .faixa-right {
+            left: 41.6%;
+            width: 58.4%;
+        }
+
+        .faixa-right img {
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: calc(100% / 0.584);
+            height: 100%;
+            object-fit: fill;
+            display: block;
+        }
+
+        /* Animação da Faixa ao Romper */
+        .faixa-container.breaking .faixa-left {
+            transform: translateX(-125%) rotate(-5deg);
+            opacity: 0;
+        }
+
+        .faixa-container.breaking .faixa-right {
+            transform: translateX(125%) rotate(5deg);
+            opacity: 0;
+        }
+
+        /* ========================================================
+           SELO DE CERA INTERATIVO (EV)
+           ======================================================== */
+        .seal-button {
+            position: absolute;
+            left: 41.6%;
+            top: 77.65%;
+            transform: translate(-50%, -50%);
+            width: 27%;
+            aspect-ratio: 1;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            outline: none;
+            border-radius: 50%;
+            z-index: 20;
+            -webkit-tap-highlight-color: transparent;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .seal-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.65))
+                    drop-shadow(0 0 10px rgba(212, 175, 55, 0.35));
+            animation: sealBreathe 2.8s ease-in-out infinite;
+            transition: transform 0.4s ease, opacity 0.4s ease, filter 0.4s ease;
+        }
+
+        .seal-button:hover .seal-img {
+            transform: scale(1.06);
+            filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.8))
+                    drop-shadow(0 0 20px rgba(212, 175, 55, 0.7));
+        }
+
+        .seal-button:active .seal-img {
+            transform: scale(0.95);
+        }
+
+        /* Rompimento do Selo com explosão de luz */
+        .seal-button.breaking .seal-img {
+            transform: scale(1.3) rotate(14deg);
+            opacity: 0;
+            filter: blur(8px) drop-shadow(0 0 35px rgba(254, 240, 138, 1));
+            animation: none;
+        }
+
+        @keyframes sealBreathe {
+            0%, 100% {
+                transform: scale(1);
+                filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.65))
+                        drop-shadow(0 0 10px rgba(212, 175, 55, 0.35));
+            }
+            50% {
+                transform: scale(1.05);
+                filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.75))
+                        drop-shadow(0 0 24px rgba(212, 175, 55, 0.85));
+            }
+        }
+
+        /* Efeito de flash dourado ao abrir */
+        .open-flash {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 41.6% 77.65%, rgba(254, 240, 138, 0.55) 0%, transparent 70%);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+            z-index: 18;
+        }
+
+        .open-flash.active {
+            opacity: 1;
+        }
+
+        /* ========================================================
+           ETAPA 2: O CONVITE COMPLETO (Exibição Fidedigna em Alta Resolução)
+           ======================================================== */
+        .site-container {
+            width: 100%;
+            max-width: 520px;
+            margin: 0 auto;
+            position: relative;
+            background-color: var(--bg-site);
+            line-height: 0;
+            font-size: 0;
+            box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.8),
+                        0 0 0 1px rgba(255, 255, 255, 0.05);
+            transition: max-width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .convite-wrapper {
+            position: relative;
+            width: 100%;
+            line-height: 0;
+            font-size: 0;
+        }
+
+        .convite-img {
+            display: block;
+            width: 100%;
+            height: auto;
+            margin: 0;
+            padding: 0;
+            border: none;
+            outline: none;
+            vertical-align: bottom;
+            image-rendering: -webkit-optimize-contrast;
+        }
+
+        /* Hotspots Interativos (Botões Oficiais) */
+        .hotspot-btn {
+            position: absolute;
+            cursor: pointer;
+            border-radius: 9999px;
+            z-index: 25;
+            -webkit-tap-highlight-color: transparent;
+            text-decoration: none;
+            outline: none;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hotspot-btn:hover {
+            transform: scale(1.025);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+
+        .hotspot-btn:active {
+            transform: scale(0.97);
+        }
+
+        .hotspot-pulse {
+            position: absolute;
+            inset: -4px;
+            border-radius: 9999px;
+            border: 2px solid rgba(212, 175, 55, 0.4);
+            animation: hotspotPulse 2.8s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes hotspotPulse {
+            0%, 100% {
+                opacity: 0.25;
+                transform: scale(0.98);
+            }
+            50% {
+                opacity: 0.95;
+                transform: scale(1.03);
+                border-color: rgba(254, 240, 138, 0.85);
+            }
+        }
+
+        /* Coordenadas precisas no convite (808 x 8000) */
+        .hotspot-location {
+            left: 24.63%;
+            top: 18.175%;
+            width: 50.62%;
+            height: 0.487%;
+        }
+
+        .hotspot-rsvp {
+            left: 24.63%;
+            top: 20.738%;
+            width: 50.62%;
+            height: 0.487%;
+        }
+
+        /* ========================================================
+           CRONÔMETRO REGRESSIVO EM DESTAQUE (Cloud Soft & Gradiente 180º)
+           ======================================================== */
+        .countdown-card {
+            position: absolute;
+            left: 6%;
+            width: 88%;
+            top: 24.50%;
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 10px 8px 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 25;
+            user-select: none;
+            box-shadow: 0 4px 18px rgba(126, 0, 0, 0.05);
+        }
+
+        .countdown-numbers {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            width: 100%;
+            max-width: 440px;
+        }
+
+        .cd-digit {
+            flex: 1;
+            text-align: center;
+            font-family: 'Cloud Soft', sans-serif;
+            font-size: clamp(24px, 6.4vw, 42px);
+            font-weight: 700;
+            line-height: 1;
+            background: linear-gradient(180deg, #7e0000 0%, #bd0e0e 50%, #7e0000 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.01em;
+        }
+
+        .cd-colon {
+            font-family: 'Cloud Soft', sans-serif;
+            font-size: clamp(20px, 5.5vw, 36px);
+            font-weight: 700;
+            line-height: 1;
+            background: linear-gradient(180deg, #7e0000 0%, #bd0e0e 50%, #7e0000 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            padding: 0 1px;
+            margin-bottom: 3px;
+        }
+
+        .countdown-labels {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            width: 100%;
+            max-width: 440px;
+            margin-top: 4px;
+        }
+
+        .cd-label {
+            flex: 1;
+            text-align: center;
+            font-family: 'Cloud Soft', sans-serif;
+            font-size: clamp(9px, 2.4vw, 13px);
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            color: #7e0000;
+            text-transform: uppercase;
+        }
+
+        /* Barra Superior no Desktop */
+        .desktop-topbar {
+            display: none;
+            width: 100%;
+            padding: 12px 24px;
+            background: rgba(13, 10, 11, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+        }
+
+        @media (min-width: 768px) {
+            .desktop-topbar {
+                display: flex;
+            }
+        }
+
+        .brand-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #f1f5f9;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        .brand-badge .dot {
+            width: 8px;
+            height: 8px;
+            background-color: #22c55e;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #22c55e;
+        }
+
+        .view-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .control-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #e2e8f0;
+            padding: 6px 14px;
+            border-radius: 9999px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+        }
+
+        .control-btn:hover {
+            background: rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+
+        .control-btn.btn-rsvp-top {
+            background: rgba(34, 197, 94, 0.2);
+            border-color: rgba(34, 197, 94, 0.4);
+            color: #86efac;
+            font-weight: 600;
+        }
+
+        .control-btn.btn-rsvp-top:hover {
+            background: rgba(34, 197, 94, 0.35);
+            color: #ffffff;
+        }
+
+        /* ========================================================
+           FLOATING PILL & CONTROLE FLUTUANTE (SEM FLASH)
+           ======================================================== */
+        .floating-pill {
+            position: fixed;
+            bottom: 20px;
+            z-index: 100;
+            background: rgba(18, 14, 16, 0.94);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            padding: 7px 14px;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            transform: translateY(0);
+            opacity: 1;
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease, visibility 0.3s;
+        }
+
+        .floating-pill.minimized {
+            transform: translateY(140%);
+            opacity: 0;
+            pointer-events: none;
+            visibility: hidden;
+        }
+
+        .pill-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #e2e8f0;
+            padding: 6px 12px;
+            border-radius: 9999px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.2s ease;
+        }
+
+        .pill-btn:hover {
+            background: rgba(255, 255, 255, 0.18);
+            color: #ffffff;
+        }
+
+        .pill-btn.pill-whatsapp {
+            background: rgba(34, 197, 94, 0.22);
+            border-color: rgba(34, 197, 94, 0.45);
+            color: #86efac;
+        }
+
+        .pill-btn.pill-whatsapp:hover {
+            background: rgba(34, 197, 94, 0.38);
+            color: #ffffff;
+        }
+
+        .pill-close {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: color 0.2s ease;
+        }
+
+        .pill-close:hover {
+            color: #ffffff;
+        }
+
+        .reopen-pill-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 99;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: rgba(18, 14, 16, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            color: #fef08a;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.5);
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .reopen-pill-btn.visible {
+            display: flex;
+        }
+
+        .reopen-pill-btn:hover {
+            transform: scale(1.08);
+            background: rgba(28, 22, 26, 0.95);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.45);
+        }
+
+        body.envelope-closed .floating-pill,
+        body.envelope-closed .reopen-pill-btn {
+            display: none !important;
+        }
+
+        @media (max-width: 540px) {
+            body {
+                background: var(--bg-site);
+            }
+            .envelope-frame {
+                max-width: 100%;
+                box-shadow: none;
+            }
+            .site-container {
+                max-width: 100%;
+                box-shadow: none;
+            }
+            .floating-pill {
+                bottom: 16px;
+                padding: 6px 10px;
+                gap: 6px;
+            }
+            .pill-btn {
+                padding: 5px 9px;
+                font-size: 10.5px;
+            }
+        }
+    </style>
+</head>
+<body class="envelope-closed">
+
+    <!-- ========================================================
+         ETAPA 1: TELA DO ENVELOPE FECHADO (100dvh)
+         ======================================================== -->
+    <div class="envelope-screen" id="envelope-screen">
+        <div class="envelope-ambient-bg" aria-hidden="true">
+            <img src="/dra-emilly-victoria/assets/envelope.png" alt="">
+        </div>
+
+        <div class="envelope-frame">
+            <img src="/dra-emilly-victoria/assets/envelope.png" alt="Envelope Fechado - Dra. Emilly Victoria" class="envelope-img">
+
+            <!-- Faixa Dourada com Animação de Rompimento ao Meio -->
+            <div class="faixa-container" id="faixa-container" aria-hidden="true">
+                <div class="faixa-half faixa-left">
+                    <img src="/dra-emilly-victoria/assets/faixa.png" alt="">
+                </div>
+                <div class="faixa-half faixa-right">
+                    <img src="/dra-emilly-victoria/assets/faixa.png" alt="">
+                </div>
+            </div>
+
+            <!-- Selo de Cera Oficial (EV) -->
+            <button class="seal-button" id="seal-button" title="Clique no selo para abrir o convite" aria-label="Abrir convite">
+                <img src="/dra-emilly-victoria/assets/selo.png" alt="Selo de Cera Oficial" class="seal-img">
+            </button>
+
+            <!-- Flash suave de abertura -->
+            <div class="open-flash" id="open-flash"></div>
+        </div>
+    </div>
+
+    <!-- ========================================================
+         ETAPA 2: O CONVITE COMPLETO (Renderização de Alta Resolução)
+         ======================================================== -->
+    <header class="desktop-topbar">
+        <div class="brand-badge">
+            <span class="dot"></span>
+            <span>Dra. Emilly Victoria &mdash; Baile de Formatura</span>
+        </div>
+        <div class="view-controls">
+            <a href="https://wa.me/559885615421?text=Ol%C3%A1!%20Gostaria%20de%20confirmar%20minha%20presen%C3%A7a%20no%20Baile%20de%20Formatura%20da%20Dra.%20Emilly%20Victoria%20(10%2F02%2F2027).%20Nome(s)%3A%20" 
+               target="_blank" rel="noopener noreferrer" class="control-btn btn-rsvp-top">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                Confirmar no WhatsApp
+            </a>
+            <a href="https://maps.app.goo.gl/Tu2J3Hj5P8Fvrk5v8" target="_blank" rel="noopener noreferrer" class="control-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                Como Chegar
+            </a>
+            <button id="btn-reopen-envelope" class="control-btn" title="Fechar e ver envelope novamente">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                Ver Envelope
+            </button>
+            <button id="btn-share" class="control-btn" title="Compartilhar Convite">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg>
+                Compartilhar
+            </button>
+        </div>
+    </header>
+
+    <main class="site-container" id="site-container">
+        <div class="convite-wrapper">
+            <!-- Imagem Contínua de Alta Fidelidade do Convite Oficial (PNG Original) -->
+            <img src="/dra-emilly-victoria/assets/convite.png" alt="Convite de Formatura - Dra. Emilly Victoria" class="convite-img" loading="eager" decoding="async">
+
+            <!-- Botão Real 1: ACESSE A LOCALIZAÇÃO (Google Maps) -->
+            <a href="https://maps.app.goo.gl/Tu2J3Hj5P8Fvrk5v8" 
+               target="_blank" 
+               rel="noopener noreferrer" 
+               class="hotspot-btn hotspot-location" 
+               title="Abrir localização do New Palace Eventos no Google Maps" 
+               aria-label="Acessar Localização no Google Maps">
+               <span class="hotspot-pulse"></span>
+            </a>
+
+            <!-- Botão Real 2: CLIQUE AQUI E CONFIRME (WhatsApp RSVP) -->
+            <a href="https://wa.me/559885615421?text=Ol%C3%A1!%20Gostaria%20de%20confirmar%20minha%20presen%C3%A7a%20no%20Baile%20de%20Formatura%20da%20Dra.%20Emilly%20Victoria%20(10%2F02%2F2027).%20Nome(s)%3A%20" 
+               target="_blank" 
+               rel="noopener noreferrer" 
+               class="hotspot-btn hotspot-rsvp" 
+               title="Confirmar presença via WhatsApp" 
+               aria-label="Confirmar presença via WhatsApp">
+               <span class="hotspot-pulse"></span>
+            </a>
+
+            <!-- Cronômetro Regressivo Dinâmico Oficial (Fonte Cloud Soft e Gradiente 180º) -->
+            <div class="countdown-card" id="countdown-card" aria-label="Contagem regressiva para a formatura">
+                <div class="countdown-numbers">
+                    <span class="cd-digit" id="cd-days">00</span>
+                    <span class="cd-colon">:</span>
+                    <span class="cd-digit" id="cd-hours">00</span>
+                    <span class="cd-colon">:</span>
+                    <span class="cd-digit" id="cd-minutes">00</span>
+                    <span class="cd-colon">:</span>
+                    <span class="cd-digit" id="cd-seconds">00</span>
+                </div>
+                <div class="countdown-labels">
+                    <span class="cd-label">DIAS</span>
+                    <span class="cd-label">HORAS</span>
+                    <span class="cd-label">MINUTOS</span>
+                    <span class="cd-label">SEGUNDOS</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Floating Pill Oficial (Fechado por padrão sem flash) -->
+    <aside class="floating-pill minimized" id="floating-pill" role="complementary">
+        <a href="https://wa.me/559885615421?text=Ol%C3%A1!%20Gostaria%20de%20confirmar%20minha%20presen%C3%A7a%20no%20Baile%20de%20Formatura%20da%20Dra.%20Emilly%20Victoria%20(10%2F02%2F2027).%20Nome(s)%3A%20" 
+           target="_blank" rel="noopener noreferrer" class="pill-btn pill-whatsapp">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Confirmar
+        </a>
+        <a href="https://maps.app.goo.gl/Tu2J3Hj5P8Fvrk5v8" target="_blank" rel="noopener noreferrer" class="pill-btn">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            Local
+        </a>
+        <button class="pill-btn" id="pill-envelope-btn" title="Ver envelope novamente">
+            ✉️ Carta
+        </button>
+        <button class="pill-btn" id="pill-share-btn" title="Compartilhar convite">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
+        </button>
+        <button class="pill-close" id="pill-close-btn" title="Ocultar aviso" aria-label="Ocultar aviso">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+    </aside>
+
+    <button class="reopen-pill-btn visible" id="reopen-pill-btn" title="Ações rápidas" aria-label="Abrir menu de ações">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/><circle cx="5" cy="12" r="1.5"/></svg>
+    </button>
+
+    <script>
+        const envelopeScreen = document.getElementById('envelope-screen');
+        const sealButton = document.getElementById('seal-button');
+        const faixaContainer = document.getElementById('faixa-container');
+        const openFlash = document.getElementById('open-flash');
+        const btnReopenEnvelope = document.getElementById('btn-reopen-envelope');
+        const pillEnvelopeBtn = document.getElementById('pill-envelope-btn');
+
+        // Acorde harmônico sutil e sofisticado sintetizado via Web Audio API
+        function playChime() {
+            try {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContext) return;
+                const ctx = new AudioContext();
+                
+                // D5, F#5, A5, D6 (Acorde Maior de celebração)
+                const freqs = [587.33, 739.99, 880.00, 1174.66];
+                freqs.forEach((freq, idx) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    const startTime = ctx.currentTime + idx * 0.07;
+                    
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, startTime);
+                    
+                    gain.gain.setValueAtTime(0, startTime);
+                    gain.gain.linearRampToValueAtTime(0.06, startTime + 0.03);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 1.2);
+                    
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    
+                    osc.start(startTime);
+                    osc.stop(startTime + 1.25);
+                });
+            } catch (err) {}
+        }
+
+        // Interação de Abertura do Envelope com rompimento do Selo e da Faixa
+        function openEnvelope() {
+            if (sealButton.classList.contains('breaking')) return;
+            
+            if (navigator.vibrate) {
+                navigator.vibrate([25, 30, 45]);
+            }
+
+            playChime();
+            sealButton.classList.add('breaking');
+            if (faixaContainer) faixaContainer.classList.add('breaking');
+            if (openFlash) openFlash.classList.add('active');
+
+            setTimeout(() => {
+                envelopeScreen.classList.add('opened');
+                document.body.classList.remove('envelope-closed');
+                document.body.classList.add('envelope-opened');
+
+                setTimeout(() => {
+                    window.scrollTo({ top: 1, behavior: 'smooth' });
+                }, 400);
+            }, 450);
+        }
+
+        function closeEnvelope() {
+            document.body.classList.remove('envelope-opened');
+            document.body.classList.add('envelope-closed');
+            sealButton.classList.remove('breaking');
+            if (faixaContainer) faixaContainer.classList.remove('breaking');
+            if (openFlash) openFlash.classList.remove('active');
+            envelopeScreen.classList.remove('opened');
+            window.scrollTo({ top: 0 });
+        }
+
+        if (sealButton) {
+            sealButton.addEventListener('click', openEnvelope);
+        }
+
+        if (btnReopenEnvelope) {
+            btnReopenEnvelope.addEventListener('click', closeEnvelope);
+        }
+
+        if (pillEnvelopeBtn) {
+            pillEnvelopeBtn.addEventListener('click', closeEnvelope);
+        }
+
+        // ========================================================
+        // CRONÔMETRO REGRESSIVO EM TEMPO REAL (Cloud Soft)
+        // Data Alvo: 10 de Fevereiro de 2027 às 19:30 (GMT-03:00)
+        // ========================================================
+        const targetEventDate = new Date('2027-02-10T19:30:00-03:00').getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetEventDate - now;
+
+            const elDays = document.getElementById('cd-days');
+            const elHours = document.getElementById('cd-hours');
+            const elMin = document.getElementById('cd-minutes');
+            const elSec = document.getElementById('cd-seconds');
+
+            if (!elDays) return;
+
+            if (distance < 0) {
+                elDays.textContent = '00';
+                elHours.textContent = '00';
+                elMin.textContent = '00';
+                elSec.textContent = '00';
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            const pad = (n) => String(n).padStart(2, '0');
+
+            elDays.textContent = pad(days);
+            elHours.textContent = pad(hours);
+            elMin.textContent = pad(minutes);
+            elSec.textContent = pad(seconds);
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // Compartilhamento
+        const btnShare = document.getElementById('btn-share');
+        const pillShare = document.getElementById('pill-share-btn');
+        const floatingPill = document.getElementById('floating-pill');
+        const pillClose = document.getElementById('pill-close-btn');
+        const reopenPill = document.getElementById('reopen-pill-btn');
+
+        async function handleShare() {
+            const shareData = {
+                title: 'Dra. Emilly Victoria | Direito',
+                text: 'Você é nosso convidado de honra para o Baile de Formatura da Dra. Emilly Victoria. Acesse o convite:',
+                url: window.location.href
+            };
+
+            if (navigator.share) {
+                try {
+                    await navigator.share(shareData);
+                } catch (err) {
+                    if (err.name !== 'AbortError') {
+                        copyToClipboard();
+                    }
+                }
+            } else {
+                copyToClipboard();
+            }
+        }
+
+        function copyToClipboard() {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                alert('Link do convite copiado com sucesso!');
+            }).catch(() => {
+                prompt('Copie o link do convite:', window.location.href);
+            });
+        }
+
+        if (btnShare) btnShare.addEventListener('click', handleShare);
+        if (pillShare) pillShare.addEventListener('click', handleShare);
+
+        if (pillClose && floatingPill && reopenPill) {
+            pillClose.addEventListener('click', () => {
+                floatingPill.classList.add('minimized');
+                reopenPill.classList.add('visible');
+            });
+
+            reopenPill.addEventListener('click', () => {
+                floatingPill.classList.remove('minimized');
+                reopenPill.classList.remove('visible');
+            });
+        }
+    </script>
+</body>
+</html>

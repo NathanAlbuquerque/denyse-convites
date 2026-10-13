@@ -1,6 +1,7 @@
 {
   "name": "convites-preview",
   "version": "1.0.0",
+  "type": "module",
   "description": "Visualizador de alta fidelidade para prévia de sites e convites em PDF",
   "main": "index.html",
   "scripts": {

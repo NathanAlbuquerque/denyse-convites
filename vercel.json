@@ -17,6 +17,10 @@
     {
       "source": "/dra-mylena-gomes",
       "destination": "/dra-mylena-gomes/index.html"
+    },
+    {
+      "source": "/dra-emilly-victoria",
+      "destination": "/dra-emilly-victoria/index.html"
     }
   ],
   "headers": [
@@ -28,7 +32,17 @@
           "value": "public, max-age=31536000, immutable"
         }
       ]
+    },
+    {
+      "source": "/dra-emilly-victoria/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     }
   ]
 }
+
 
