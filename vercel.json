@@ -1,34 +1,34 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
-  "rewrites": [
+  "redirects": [
     {
       "source": "/dra-mylena-gomes/pdf",
-      "destination": "/dra-mylena-gomes/pdf/index.html"
+      "destination": "/dra-mylena-gomes",
+      "permanent": true
+    },
+    {
+      "source": "/dra-mylena-gomes/pdf/(.*)",
+      "destination": "/dra-mylena-gomes",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/dra-mylena-gomes",
+      "destination": "/dra-mylena-gomes/index.html"
     }
   ],
   "headers": [
     {
-      "source": "/dra-mylena-gomes/pdf/assets/(.*)",
+      "source": "/dra-mylena-gomes/assets/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
           "value": "public, max-age=31536000, immutable"
         }
       ]
-    },
-    {
-      "source": "/dra-mylena-gomes/pdf/(.*)\\.pdf",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "application/pdf"
-        },
-        {
-          "key": "Content-Disposition",
-          "value": "inline; filename=\"Dra-Mylena-Gomes.pdf\""
-        }
-      ]
     }
   ]
 }
+
