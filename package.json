@@ -1,0 +1,18 @@
+{
+  "name": "convites-preview",
+  "version": "1.0.0",
+  "description": "Visualizador de alta fidelidade para prévia de sites e convites em PDF",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "keywords": [
+    "convite",
+    "odontologia",
+    "landing-page",
+    "prototipo",
+    "vercel"
+  ],
+  "author": "Nathan Albuquerque",
+  "license": "MIT"
+}
