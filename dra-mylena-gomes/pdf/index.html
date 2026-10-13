@@ -120,37 +120,34 @@
         .envelope-frame {
             position: relative;
             z-index: 5;
-            width: 100%;
-            max-width: 520px;
-            height: 100%;
-            max-height: 100dvh;
+            /* Trava o container EXATAMENTE na proporção e limites da imagem 9:16 */
+            width: min(520px, 100vw, calc(100dvh * (9 / 16)));
+            height: calc(min(520px, 100vw, calc(100dvh * (9 / 16))) * (16 / 9));
             aspect-ratio: 9 / 16;
-            margin: 0 auto;
+            margin: auto;
             box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.9);
             overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            display: block;
             background-color: transparent;
         }
 
+        .envelope-frame picture,
         .envelope-img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
-            object-position: center;
             display: block;
+            object-fit: fill;
             user-select: none;
             -webkit-user-drag: none;
         }
 
-        /* Botão do Selo de Cera Clicável (Ajustado pelo usuário) */
+        /* Botão do Selo de Cera Clicável (Travado estritamente à geometria da imagem) */
         .seal-button {
             position: absolute;
             left: 41%;
-            top: 80%;
+            top: 76.5%;
             transform: translate(-50%, -50%);
-            width: 28.5%;
+            width: 27%;
             aspect-ratio: 1;
             background: transparent;
             border: none;
@@ -209,7 +206,7 @@
         .open-flash {
             position: absolute;
             inset: 0;
-            background: radial-gradient(circle at 41% 80%, rgba(254, 240, 138, 0.45) 0%, transparent 70%);
+            background: radial-gradient(circle at 41% 76.5%, rgba(254, 240, 138, 0.45) 0%, transparent 70%);
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.4s ease;
