@@ -5,19 +5,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
     <title>Dra. Emilly Victoria | Direito</title>
     
-    <!-- Meta Tags Sociais / WhatsApp / Open Graph -->
-    <meta name="description" content="Convite oficial de formatura em Direito da Dra. Emilly Victoria. Toque para abrir a carta.">
+    <!-- Meta Tags Sociais / WhatsApp / Open Graph (Meta crawler compatível) -->
+    <meta name="description" content="Convite oficial de formatura em Direito da Dra. Emilly Victoria. Toque para abrir o envelope interativo.">
+    <meta property="og:site_name" content="Denyse Convites">
     <meta property="og:title" content="Dra. Emilly Victoria | Direito">
-    <meta property="og:description" content="Você é nosso convidado de honra para a formatura. Toque para abrir o convite oficial.">
-    <meta property="og:image" content="/dra-emilly-victoria/og-image.jpg">
+    <meta property="og:description" content="Você é nosso convidado de honra para a formatura. Toque para abrir o envelope interativo.">
+    <meta property="og:url" content="https://denyse-convites.vercel.app/dra-emilly-victoria">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="pt_BR">
+    <meta property="og:image" content="https://denyse-convites.vercel.app/dra-emilly-victoria/og-image.jpg">
+    <meta property="og:image:secure_url" content="https://denyse-convites.vercel.app/dra-emilly-victoria/og-image.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Convite Oficial de Formatura - Dra. Emilly Victoria">
+    <link rel="image_src" href="https://denyse-convites.vercel.app/dra-emilly-victoria/og-image.jpg">
+    <meta itemprop="image" content="https://denyse-convites.vercel.app/dra-emilly-victoria/og-image.jpg">
     
     <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Dra. Emilly Victoria | Direito">
-    <meta name="twitter:description" content="Você é nosso convidado de honra. Toque para abrir o convite oficial.">
-    <meta name="twitter:image" content="/dra-emilly-victoria/og-image.jpg">
+    <meta name="twitter:description" content="Você é nosso convidado de honra para a formatura. Toque para abrir o envelope interativo.">
+    <meta name="twitter:image" content="https://denyse-convites.vercel.app/dra-emilly-victoria/og-image.jpg">
 
     <!-- Ícones e Favicon Oficial -->
     <link rel="icon" type="image/png" href="/dra-emilly-victoria/favicon.png">
@@ -659,6 +668,84 @@
             display: none !important;
         }
 
+        /* ========================================================
+           CONTROLE DE MÚSICA DE FUNDO (FLUTUANTE & DISCRETO)
+           ======================================================== */
+        .music-float-btn {
+            position: fixed;
+            top: 18px;
+            right: 18px;
+            z-index: 90;
+            background: rgba(18, 14, 16, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            color: #fef08a;
+            border-radius: 9999px;
+            padding: 7px 14px;
+            font-size: 12px;
+            font-weight: 600;
+            display: none;
+            align-items: center;
+            gap: 7px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+            user-select: none;
+        }
+
+        body.envelope-opened .music-float-btn {
+            display: inline-flex;
+        }
+
+        .music-float-btn:hover {
+            transform: scale(1.05);
+            background: rgba(28, 22, 26, 0.96);
+            border-color: rgba(212, 175, 55, 0.75);
+        }
+
+        .music-wave {
+            display: inline-flex;
+            align-items: flex-end;
+            gap: 2px;
+            height: 13px;
+        }
+
+        .music-wave span {
+            width: 3px;
+            background: #d4af37;
+            border-radius: 2px;
+            height: 4px;
+            transition: height 0.2s ease;
+        }
+
+        .music-float-btn.playing .music-wave span:nth-child(1) {
+            animation: waveBar 1.1s ease-in-out infinite 0.1s;
+        }
+        .music-float-btn.playing .music-wave span:nth-child(2) {
+            animation: waveBar 1.1s ease-in-out infinite 0.35s;
+        }
+        .music-float-btn.playing .music-wave span:nth-child(3) {
+            animation: waveBar 1.1s ease-in-out infinite 0.2s;
+        }
+
+        @keyframes waveBar {
+            0%, 100% { height: 3px; }
+            50% { height: 13px; }
+        }
+
+        .music-float-btn.paused {
+            border-color: rgba(255, 255, 255, 0.15);
+            color: #94a3b8;
+            background: rgba(18, 14, 16, 0.75);
+        }
+
+        .music-float-btn.paused .music-wave span {
+            background: #64748b;
+            height: 3px;
+            animation: none;
+        }
+
         @media (max-width: 540px) {
             body {
                 background: var(--bg-site);
@@ -670,6 +757,13 @@
             .site-container {
                 max-width: 100%;
                 box-shadow: none;
+            }
+            .music-float-btn {
+                top: 14px;
+                right: 14px;
+                padding: 6px 11px;
+                font-size: 11px;
+                gap: 5px;
             }
             .floating-pill {
                 bottom: 16px;
@@ -684,6 +778,17 @@
     </style>
 </head>
 <body class="envelope-closed">
+
+    <!-- Trilha Sonora Oficial de Fundo -->
+    <audio id="bg-music" src="/dra-emilly-victoria/assets/som-de-fundo.mp3" preload="auto" loop></audio>
+
+    <!-- Botão Flutuante de Controle de Trilha Sonora -->
+    <button class="music-float-btn playing" id="music-float-btn" title="Pausar ou Tocar Música" aria-label="Controle de Trilha Sonora">
+        <div class="music-wave" aria-hidden="true">
+            <span></span><span></span><span></span>
+        </div>
+        <span id="music-float-label">Música</span>
+    </button>
 
     <!-- ========================================================
          ETAPA 1: TELA DO ENVELOPE FECHADO (100dvh)
@@ -725,6 +830,10 @@
             <span>Dra. Emilly Victoria &mdash; Baile de Formatura</span>
         </div>
         <div class="view-controls">
+            <button id="topbar-music-btn" class="control-btn" title="Pausar / Tocar Música">
+                <div class="music-wave" style="margin-right: 2px;"><span></span><span></span><span></span></div>
+                <span id="topbar-music-text">Música</span>
+            </button>
             <a href="https://wa.me/559885615421?text=Ol%C3%A1!%20Gostaria%20de%20confirmar%20minha%20presen%C3%A7a%20no%20Baile%20de%20Formatura%20da%20Dra.%20Emilly%20Victoria%20(10%2F02%2F2027).%20Nome(s)%3A%20" 
                target="_blank" rel="noopener noreferrer" class="control-btn btn-rsvp-top">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
@@ -802,6 +911,9 @@
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
             Local
         </a>
+        <button class="pill-btn" id="pill-music-btn" title="Pausar / Tocar Música">
+            <span id="pill-music-icon">🎵</span> Música
+        </button>
         <button class="pill-btn" id="pill-envelope-btn" title="Ver envelope novamente">
             ✉️ Carta
         </button>
@@ -824,6 +936,71 @@
         const openFlash = document.getElementById('open-flash');
         const btnReopenEnvelope = document.getElementById('btn-reopen-envelope');
         const pillEnvelopeBtn = document.getElementById('pill-envelope-btn');
+
+        // ========================================================
+        // TRILHA SONORA DE FUNDO & CONTROLE DE ÁUDIO
+        // ========================================================
+        const bgMusic = document.getElementById('bg-music');
+        const musicFloatBtn = document.getElementById('music-float-btn');
+        const topbarMusicBtn = document.getElementById('topbar-music-btn');
+        const pillMusicBtn = document.getElementById('pill-music-btn');
+
+        function updateMusicUI(isPlaying) {
+            if (musicFloatBtn) {
+                if (isPlaying) {
+                    musicFloatBtn.classList.add('playing');
+                    musicFloatBtn.classList.remove('paused');
+                    const label = document.getElementById('music-float-label');
+                    if (label) label.textContent = 'Música';
+                } else {
+                    musicFloatBtn.classList.remove('playing');
+                    musicFloatBtn.classList.add('paused');
+                    const label = document.getElementById('music-float-label');
+                    if (label) label.textContent = 'Pausada';
+                }
+            }
+            if (topbarMusicBtn) {
+                const text = document.getElementById('topbar-music-text');
+                if (text) text.textContent = isPlaying ? 'Música' : 'Música: Pausada';
+            }
+            if (pillMusicBtn) {
+                const icon = document.getElementById('pill-music-icon');
+                if (icon) icon.textContent = isPlaying ? '🔊' : '🔇';
+            }
+        }
+
+        function playMusic() {
+            if (!bgMusic) return;
+            bgMusic.volume = 0.8;
+            const playPromise = bgMusic.play();
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    updateMusicUI(true);
+                }).catch(err => {
+                    console.log('Autoplay restrito pelo navegador:', err);
+                    updateMusicUI(false);
+                });
+            }
+        }
+
+        function pauseMusic() {
+            if (!bgMusic) return;
+            bgMusic.pause();
+            updateMusicUI(false);
+        }
+
+        function toggleMusic() {
+            if (!bgMusic) return;
+            if (bgMusic.paused) {
+                playMusic();
+            } else {
+                pauseMusic();
+            }
+        }
+
+        if (musicFloatBtn) musicFloatBtn.addEventListener('click', toggleMusic);
+        if (topbarMusicBtn) topbarMusicBtn.addEventListener('click', toggleMusic);
+        if (pillMusicBtn) pillMusicBtn.addEventListener('click', toggleMusic);
 
         // Acorde harmônico sutil e sofisticado sintetizado via Web Audio API
         function playChime() {
@@ -864,6 +1041,7 @@
             }
 
             playChime();
+            playMusic();
             sealButton.classList.add('breaking');
             if (faixaContainer) faixaContainer.classList.add('breaking');
             if (openFlash) openFlash.classList.add('active');
@@ -880,6 +1058,7 @@
         }
 
         function closeEnvelope() {
+            pauseMusic();
             document.body.classList.remove('envelope-opened');
             document.body.classList.add('envelope-closed');
             sealButton.classList.remove('breaking');

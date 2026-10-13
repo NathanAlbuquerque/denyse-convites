@@ -3,8 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portal de Convites Oficiais | Prévias de Design</title>
+    <title>Denyse Convites | Central de Convites Digitais</title>
     
+    <!-- Meta Tags Sociais / WhatsApp / Open Graph (Meta crawler compatível) -->
+    <meta name="description" content="Central oficial de convites digitais de formatura interativos e de alta fidelidade.">
+    <meta property="og:site_name" content="Denyse Convites">
+    <meta property="og:title" content="Denyse Convites | Central de Convites Digitais">
+    <meta property="og:description" content="Acesse a central de convites digitais oficiais com abertura interativa de envelopes, confirmação e mapas.">
+    <meta property="og:url" content="https://denyse-convites.vercel.app/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:image" content="https://denyse-convites.vercel.app/og-image.jpg">
+    <meta property="og:image:secure_url" content="https://denyse-convites.vercel.app/og-image.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Denyse Convites - Central de Projetos">
+    <link rel="image_src" href="https://denyse-convites.vercel.app/og-image.jpg">
+    <meta itemprop="image" content="https://denyse-convites.vercel.app/og-image.jpg">
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Denyse Convites | Central de Convites Digitais">
+    <meta name="twitter:description" content="Acesse a central de convites digitais oficiais com abertura interativa de envelopes.">
+    <meta name="twitter:image" content="https://denyse-convites.vercel.app/og-image.jpg">
+
     <link rel="icon" type="image/png" href="/dra-mylena-gomes/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,13 +36,15 @@
     <style>
         :root {
             --bg: #09090b;
-            --surface: #121217;
-            --surface-hover: #181820;
+            --surface: #131014;
+            --surface-hover: #1c161d;
             --border: rgba(255, 255, 255, 0.08);
-            --border-hover: rgba(255, 255, 255, 0.16);
+            --border-hover: rgba(212, 175, 55, 0.4);
             --text-primary: #f8fafc;
             --text-secondary: #94a3b8;
-            --accent: #d4af37;
+            --text-muted: #64748b;
+            --gold: #d4af37;
+            --gold-light: #fef08a;
             --wine: #56070d;
         }
 
@@ -37,26 +62,28 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            overflow-x: hidden;
             background-image: 
-                radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.06) 0%, transparent 50%),
-                radial-gradient(circle at 80% 80%, rgba(86, 7, 13, 0.15) 0%, transparent 40%);
+                radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.08) 0%, transparent 60%),
+                radial-gradient(circle at 85% 90%, rgba(86, 7, 13, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 15% 75%, rgba(212, 175, 55, 0.04) 0%, transparent 40%);
         }
 
         /* ========================================================
-           LOCK SCREEN / SENHA DE 6 DÍGITOS
+           LOCK SCREEN / SENHA NUMÉRICA DE 6 DÍGITOS
            ======================================================== */
         .lock-overlay {
             position: fixed;
             inset: 0;
             z-index: 999;
-            background: rgba(9, 9, 11, 0.85);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
+            background: rgba(9, 9, 11, 0.88);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 24px;
-            transition: opacity 0.4s ease, visibility 0.4s;
+            transition: opacity 0.45s ease, visibility 0.45s;
         }
 
         .lock-overlay.unlocked {
@@ -66,15 +93,15 @@
         }
 
         .lock-card {
-            background: linear-gradient(145deg, rgba(24, 20, 22, 0.95), rgba(14, 12, 14, 0.98));
-            border: 1px solid rgba(212, 175, 55, 0.25);
-            border-radius: 24px;
-            padding: 40px 32px;
-            max-width: 440px;
+            background: linear-gradient(145deg, rgba(26, 20, 24, 0.95), rgba(15, 12, 15, 0.98));
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 28px;
+            padding: 48px 36px;
+            max-width: 450px;
             width: 100%;
             text-align: center;
-            box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.85),
-                        0 0 35px rgba(212, 175, 55, 0.1);
+            box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.9),
+                        0 0 45px rgba(212, 175, 55, 0.12);
             position: relative;
             overflow: hidden;
         }
@@ -86,54 +113,52 @@
             left: 0;
             right: 0;
             height: 2px;
-            background: linear-gradient(90deg, transparent, #d4af37, #fef08a, transparent);
+            background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), transparent);
         }
 
         .lock-icon-box {
-            width: 64px;
-            height: 64px;
-            border-radius: 20px;
-            background: linear-gradient(135deg, rgba(212, 175, 55, 0.18), rgba(86, 7, 13, 0.3));
-            border: 1px solid rgba(212, 175, 55, 0.4);
+            width: 68px;
+            height: 68px;
+            border-radius: 22px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(86, 7, 13, 0.35));
+            border: 1px solid rgba(212, 175, 55, 0.45);
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            color: #fef08a;
-            margin-bottom: 20px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-            transition: transform 0.3s ease;
+            color: var(--gold-light);
+            margin-bottom: 24px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
         }
 
         .lock-card h2 {
-            font-size: 1.5rem;
+            font-size: 1.6rem;
             font-weight: 700;
             letter-spacing: -0.02em;
-            margin-bottom: 8px;
+            margin-bottom: 10px;
             color: #ffffff;
         }
 
         .lock-card p {
-            font-size: 13.5px;
+            font-size: 14px;
             color: var(--text-secondary);
-            line-height: 1.5;
-            margin-bottom: 28px;
+            line-height: 1.6;
+            margin-bottom: 32px;
         }
 
-        /* 6 Caixas de PIN */
         .pin-container {
             display: flex;
-            gap: 10px;
+            gap: 12px;
             justify-content: center;
-            margin-bottom: 20px;
+            margin-bottom: 22px;
         }
 
         .pin-box {
             width: 48px;
-            height: 58px;
+            height: 60px;
             background: rgba(255, 255, 255, 0.04);
             border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 12px;
-            color: #fef08a;
+            border-radius: 14px;
+            color: var(--gold-light);
             font-size: 24px;
             font-weight: 700;
             text-align: center;
@@ -144,9 +169,9 @@
 
         .pin-box:focus {
             background: rgba(212, 175, 55, 0.08);
-            border-color: #d4af37;
-            box-shadow: 0 0 16px rgba(212, 175, 55, 0.35);
-            transform: scale(1.04);
+            border-color: var(--gold);
+            box-shadow: 0 0 18px rgba(212, 175, 55, 0.4);
+            transform: scale(1.05);
         }
 
         .pin-container.shake {
@@ -167,9 +192,9 @@
         }
 
         .pin-feedback {
-            min-height: 22px;
-            font-size: 13px;
-            margin-bottom: 18px;
+            min-height: 24px;
+            font-size: 13.5px;
+            margin-bottom: 20px;
             transition: all 0.2s ease;
         }
 
@@ -178,21 +203,17 @@
         }
 
         .pin-feedback.loading {
-            color: #fef08a;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
+            color: var(--gold-light);
         }
 
         .pin-submit-btn {
             width: 100%;
-            background: linear-gradient(135deg, #d4af37, #b89127);
+            background: linear-gradient(135deg, var(--gold), #b89127);
             color: #09090b;
             border: none;
-            padding: 14px 20px;
-            border-radius: 12px;
-            font-size: 14px;
+            padding: 15px 20px;
+            border-radius: 14px;
+            font-size: 14.5px;
             font-weight: 700;
             cursor: pointer;
             display: inline-flex;
@@ -200,21 +221,17 @@
             justify-content: center;
             gap: 8px;
             transition: all 0.2s ease;
-            box-shadow: 0 4px 16px rgba(212, 175, 55, 0.3);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
         }
 
         .pin-submit-btn:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.45);
-            background: linear-gradient(135deg, #fef08a, #d4af37);
-        }
-
-        .pin-submit-btn:active {
-            transform: scale(0.98);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 26px rgba(212, 175, 55, 0.5);
+            background: linear-gradient(135deg, var(--gold-light), var(--gold));
         }
 
         /* ========================================================
-           PORTAL PRINCIPAL (CONTEÚDO)
+           PORTAL DE PROJETOS — LAYOUT ESPAÇOSO & ELEVADO
            ======================================================== */
         .portal-wrapper {
             display: flex;
@@ -224,8 +241,8 @@
         }
 
         .header {
-            padding: 32px 24px;
-            max-width: 960px;
+            padding: 40px 36px;
+            max-width: 1200px;
             margin: 0 auto;
             width: 100%;
             display: flex;
@@ -236,242 +253,451 @@
         .brand {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 14px;
             text-decoration: none;
             color: var(--text-primary);
         }
 
         .logo-box {
-            width: 38px;
-            height: 38px;
-            border-radius: 10px;
-            background: linear-gradient(135deg, #27272a, #18181b);
-            border: 1px solid var(--border);
+            width: 44px;
+            height: 44px;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #2a2228, #181216);
+            border: 1px solid rgba(212, 175, 55, 0.3);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-weight: 700;
-            font-size: 15px;
-            color: #d4af37;
+            font-weight: 800;
+            font-size: 17px;
+            color: var(--gold);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
         }
 
         .brand-text h1 {
-            font-size: 15px;
-            font-weight: 600;
+            font-size: 16px;
+            font-weight: 700;
             letter-spacing: -0.01em;
         }
 
         .brand-text p {
-            font-size: 12px;
+            font-size: 12.5px;
             color: var(--text-secondary);
+            margin-top: 2px;
         }
 
         .lock-btn {
-            background: rgba(255, 255, 255, 0.05);
+            background: rgba(255, 255, 255, 0.04);
             border: 1px solid var(--border);
             color: var(--text-secondary);
-            padding: 6px 14px;
+            padding: 8px 16px;
             border-radius: 9999px;
-            font-size: 12px;
+            font-size: 12.5px;
             font-weight: 500;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 7px;
             transition: all 0.2s ease;
         }
 
         .lock-btn:hover {
             color: #f87171;
-            border-color: rgba(248, 113, 113, 0.3);
+            border-color: rgba(248, 113, 113, 0.35);
             background: rgba(248, 113, 113, 0.08);
+            transform: translateY(-1px);
         }
 
         .main-content {
-            max-width: 960px;
+            max-width: 1200px;
             margin: 0 auto;
-            padding: 10px 24px 60px;
+            padding: 20px 32px 70px;
             width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
 
         .hero {
-            margin-bottom: 36px;
+            margin-bottom: 50px;
+            text-align: center;
+            max-width: 680px;
         }
 
         .hero-badge {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--border);
-            padding: 6px 14px;
+            background: rgba(212, 175, 55, 0.08);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            padding: 7px 16px;
             border-radius: 9999px;
-            font-size: 12px;
-            font-weight: 500;
-            color: #cbd5e1;
-            margin-bottom: 16px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--gold-light);
+            margin-bottom: 20px;
+            letter-spacing: 0.02em;
         }
 
         .hero-badge .ping {
-            width: 6px;
-            height: 6px;
+            width: 7px;
+            height: 7px;
             border-radius: 50%;
-            background-color: #10b981;
-            box-shadow: 0 0 8px #10b981;
+            background-color: #22c55e;
+            box-shadow: 0 0 10px #22c55e;
         }
 
         .hero h2 {
-            font-size: 2.2rem;
-            font-weight: 700;
-            letter-spacing: -0.03em;
-            line-height: 1.2;
-            margin-bottom: 12px;
+            font-size: 2.6rem;
+            font-weight: 800;
+            letter-spacing: -0.035em;
+            line-height: 1.22;
+            margin-bottom: 16px;
             background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
         .hero p {
-            font-size: 15px;
+            font-size: 15.5px;
             color: var(--text-secondary);
-            max-width: 620px;
-            line-height: 1.6;
+            line-height: 1.65;
         }
 
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-            gap: 22px;
+        /* ========================================================
+           CARROSSEL 3D ESPIRAL / ORBITAL MODERNO
+           ======================================================== */
+        .carousel-outer {
+            width: 100%;
+            max-width: 980px;
+            position: relative;
+            margin-bottom: 40px;
+            perspective: 1200px;
+            perspective-origin: 50% 50%;
         }
 
-        .project-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 26px;
+        .carousel-stage {
+            position: relative;
+            width: 100%;
+            height: 520px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transform-style: preserve-3d;
+        }
+
+        /* Cada Card em 3D Orbit / Spiral */
+        .carousel-card {
+            position: absolute;
+            width: min(440px, 88vw);
+            background: linear-gradient(160deg, rgba(28, 22, 26, 0.94), rgba(16, 12, 15, 0.98));
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 26px;
+            padding: 36px 32px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-            position: relative;
+            min-height: 480px;
+            box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.8);
+            transition: transform 0.65s cubic-bezier(0.23, 1, 0.32, 1),
+                        opacity 0.5s ease,
+                        filter 0.5s ease,
+                        border-color 0.4s ease,
+                        box-shadow 0.4s ease;
+            cursor: pointer;
+            user-select: none;
             overflow: hidden;
         }
 
-        .project-card:hover {
-            background: var(--surface-hover);
-            border-color: rgba(212, 175, 55, 0.4);
-            transform: translateY(-3px);
-            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
-        }
-
-        .project-card::before {
+        .carousel-card::before {
             content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.6), transparent);
-            opacity: 0;
-            transition: opacity 0.25s ease;
+            inset: 0;
+            border-radius: 26px;
+            padding: 1.5px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.5), transparent 60%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
         }
 
-        .project-card:hover::before {
+        /* Estado: Ativo (Centro frontal) */
+        .carousel-card.is-active {
+            transform: translate3d(0, 0, 90px) rotateY(0deg) scale(1.04);
             opacity: 1;
+            filter: blur(0px);
+            z-index: 20;
+            border-color: rgba(212, 175, 55, 0.45);
+            box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.9),
+                        0 0 45px rgba(212, 175, 55, 0.2);
+            cursor: default;
+        }
+
+        /* Estado: Lado Direito (Órbita / Espiral descendo levemente) */
+        .carousel-card.is-next {
+            transform: translate3d(240px, 22px, -110px) rotateY(-26deg) scale(0.88);
+            opacity: 0.62;
+            filter: blur(0.6px);
+            z-index: 10;
+        }
+
+        .carousel-card.is-next:hover {
+            opacity: 0.85;
+            filter: blur(0px);
+            transform: translate3d(250px, 16px, -70px) rotateY(-20deg) scale(0.91);
+        }
+
+        /* Estado: Lado Esquerdo (Órbita / Espiral subindo levemente) */
+        .carousel-card.is-prev {
+            transform: translate3d(-240px, -22px, -110px) rotateY(26deg) scale(0.88);
+            opacity: 0.62;
+            filter: blur(0.6px);
+            z-index: 10;
+        }
+
+        .carousel-card.is-prev:hover {
+            opacity: 0.85;
+            filter: blur(0px);
+            transform: translate3d(-250px, -16px, -70px) rotateY(20deg) scale(0.91);
+        }
+
+        /* Conteúdo Interno do Card */
+        .card-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 22px;
         }
 
         .project-badge {
-            align-self: flex-start;
-            background: rgba(34, 197, 94, 0.15);
-            border: 1px solid rgba(34, 197, 94, 0.35);
+            background: rgba(34, 197, 94, 0.16);
+            border: 1px solid rgba(34, 197, 94, 0.38);
             color: #86efac;
             font-size: 11px;
-            font-weight: 600;
-            padding: 4px 10px;
+            font-weight: 700;
+            padding: 5px 12px;
             border-radius: 9999px;
-            margin-bottom: 16px;
             text-transform: uppercase;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.06em;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .project-badge .badge-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 8px #22c55e;
+        }
+
+        .card-seal-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            background: rgba(0, 0, 0, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+        }
+
+        .card-seal-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .card-body {
+            margin-bottom: 28px;
         }
 
         .project-title {
-            font-size: 18px;
+            font-size: 23px;
             font-weight: 700;
             color: #ffffff;
-            margin-bottom: 8px;
-            letter-spacing: -0.01em;
+            margin-bottom: 6px;
+            letter-spacing: -0.02em;
+        }
+
+        .project-course {
+            font-size: 14.5px;
+            font-weight: 600;
+            color: var(--gold);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
         .project-desc {
-            font-size: 13.5px;
+            font-size: 14px;
             color: var(--text-secondary);
-            line-height: 1.55;
-            margin-bottom: 24px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        /* Tags de Recursos */
+        .feature-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .feature-pill {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #cbd5e1;
+            font-size: 11.5px;
+            font-weight: 500;
+            padding: 4px 10px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
         }
 
         .card-footer {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding-top: 16px;
-            border-top: 1px solid var(--border);
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            margin-top: auto;
         }
 
         .route-label {
             font-family: monospace;
-            font-size: 12px;
-            color: #d4af37;
+            font-size: 12.5px;
+            color: var(--gold-light);
             background: rgba(212, 175, 55, 0.08);
-            padding: 4px 10px;
-            border-radius: 6px;
-            border: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 6px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(212, 175, 55, 0.22);
         }
 
         .cta-btn {
-            background: #ffffff;
+            background: linear-gradient(135deg, #ffffff, #e2e8f0);
             color: #09090b;
             text-decoration: none;
-            padding: 8px 18px;
+            padding: 10px 20px;
             border-radius: 9999px;
-            font-size: 13px;
+            font-size: 13.5px;
             font-weight: 700;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            transition: all 0.2s ease;
+            gap: 8px;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
         }
 
         .cta-btn:hover {
-            background: #d4af37;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold));
             color: #09090b;
-            transform: translateY(-1px);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Controles de Navegação do Carrossel */
+        .carousel-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 12px;
+        }
+
+        .nav-btn {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .nav-btn:hover {
+            background: rgba(212, 175, 55, 0.18);
+            border-color: var(--gold);
+            color: var(--gold-light);
+            transform: scale(1.08);
+        }
+
+        .carousel-dots {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .dot-indicator {
+            width: 28px;
+            height: 6px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.18);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .dot-indicator.active {
+            width: 44px;
+            background: var(--gold);
+            box-shadow: 0 0 14px rgba(212, 175, 55, 0.6);
         }
 
         .footer {
-            padding: 24px;
+            padding: 36px 24px;
             text-align: center;
-            font-size: 12px;
-            color: #64748b;
+            font-size: 13px;
+            color: var(--text-muted);
             border-top: 1px solid var(--border);
-            max-width: 960px;
+            max-width: 1200px;
             margin: 0 auto;
             width: 100%;
         }
 
-        @media (max-width: 640px) {
+        @media (max-width: 680px) {
+            .header {
+                padding: 28px 20px;
+            }
+            .hero {
+                margin-bottom: 35px;
+            }
             .hero h2 {
-                font-size: 1.8rem;
+                font-size: 2rem;
+            }
+            .carousel-stage {
+                height: 540px;
+            }
+            .carousel-card {
+                padding: 28px 22px;
+                min-height: 460px;
+            }
+            .carousel-card.is-next {
+                transform: translate3d(70px, 15px, -80px) rotateY(-18deg) scale(0.85);
+            }
+            .carousel-card.is-prev {
+                transform: translate3d(-70px, -15px, -80px) rotateY(18deg) scale(0.85);
             }
             .pin-box {
-                width: 40px;
-                height: 50px;
-                font-size: 20px;
+                width: 42px;
+                height: 52px;
+                font-size: 21px;
             }
             .lock-card {
-                padding: 30px 20px;
+                padding: 34px 22px;
             }
             .pin-container {
-                gap: 6px;
+                gap: 7px;
             }
         }
     </style>
@@ -484,7 +710,7 @@
     <div class="lock-overlay" id="lock-overlay">
         <div class="lock-card">
             <div class="lock-icon-box" id="lock-icon-box">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
                     <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
                 </svg>
@@ -518,7 +744,7 @@
     <div class="portal-wrapper">
         <header class="header">
             <a href="/" class="brand">
-                <div class="logo-box">&gt;_</div>
+                <div class="logo-box">DC</div>
                 <div class="brand-text">
                     <h1>Denyse Convites</h1>
                     <p>Central de Aprovação de Projetos</p>
@@ -537,50 +763,117 @@
                     <span>Projetos Oficiais Interativos</span>
                 </div>
                 <h2>Central de Convites Digitais</h2>
-                <p>Selecione um dos projetos abaixo para visualizar a experiência de alta fidelidade com envelope interativo, confirmação via WhatsApp e mapa.</p>
+                <p>Navegue pelo carrossel 3D e selecione o projeto desejado para vivenciar a experiência completa com abertura de envelope, trilha sonora e mapa.</p>
             </section>
 
-            <section class="projects-grid">
-                <!-- Projeto 1: Dra. Mylena Gomes -->
-                <article class="project-card">
-                    <div>
-                        <span class="project-badge">Convite Oficial Ativo</span>
-                        <h3 class="project-title">Dra. Mylena Gomes &mdash; Odontologia</h3>
-                        <p class="project-desc">Convite oficial de formatura com abertura de envelope interativo, trilha sonora de fundo, contagem regressiva e confirmação via WhatsApp.</p>
-                    </div>
-                    <div class="card-footer">
-                        <span class="route-label">/dra-mylena-gomes</span>
-                        <a href="/dra-mylena-gomes" class="cta-btn">
-                            Acessar Convite
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                        </a>
-                    </div>
-                </article>
+            <!-- ========================================================
+                 CARROSSEL 3D ESPIRAL / ORBITAL
+                 ======================================================== -->
+            <div class="carousel-outer" id="carousel-outer">
+                <div class="carousel-stage" id="carousel-stage">
+                    
+                    <!-- Card 1: Dra. Mylena Gomes -->
+                    <article class="carousel-card is-active" data-index="0" onclick="handleCardClick(0)">
+                        <div class="card-top">
+                            <span class="project-badge">
+                                <span class="badge-dot"></span>
+                                Convite Ativo
+                            </span>
+                            <div class="card-seal-icon" title="Selo Oficial MG">
+                                <img src="/dra-mylena-gomes/assets/selo.png" alt="Selo Dra. Mylena Gomes">
+                            </div>
+                        </div>
 
-                <!-- Projeto 2: Dra. Emilly Victoria -->
-                <article class="project-card">
-                    <div>
-                        <span class="project-badge">Convite Oficial Ativo</span>
-                        <h3 class="project-title">Dra. Emilly Victoria &mdash; Direito</h3>
-                        <p class="project-desc">Convite oficial de formatura com abertura de envelope, rompimento animado da faixa dourada e selo de cera, mapa e confirmação via WhatsApp.</p>
+                        <div class="card-body">
+                            <h3 class="project-title">Dra. Mylena Gomes</h3>
+                            <div class="project-course">
+                                <span>🦷 Odontologia</span>
+                                <span>&bull;</span>
+                                <span>22 Jan 2027</span>
+                            </div>
+                            <p class="project-desc">Convite interativo de formatura com abertura realista de envelope, selo de cera, trilha sonora oficial de fundo e confirmação de presença via WhatsApp.</p>
+                            
+                            <div class="feature-pills">
+                                <span class="feature-pill">✉️ Envelope Interativo</span>
+                                <span class="feature-pill">🎵 Trilha Sonora</span>
+                                <span class="feature-pill">📍 Google Maps</span>
+                                <span class="feature-pill">⏱️ Contagem Regressiva</span>
+                            </div>
+                        </div>
+
+                        <div class="card-footer">
+                            <span class="route-label">/dra-mylena-gomes</span>
+                            <a href="/dra-mylena-gomes" class="cta-btn" onclick="event.stopPropagation()">
+                                Acessar Convite
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Card 2: Dra. Emilly Victoria -->
+                    <article class="carousel-card is-next" data-index="1" onclick="handleCardClick(1)">
+                        <div class="card-top">
+                            <span class="project-badge">
+                                <span class="badge-dot"></span>
+                                Convite Ativo
+                            </span>
+                            <div class="card-seal-icon" title="Selo Oficial EV">
+                                <img src="/dra-emilly-victoria/assets/selo.png" alt="Selo Dra. Emilly Victoria">
+                            </div>
+                        </div>
+
+                        <div class="card-body">
+                            <h3 class="project-title">Dra. Emilly Victoria</h3>
+                            <div class="project-course">
+                                <span>⚖️ Direito</span>
+                                <span>&bull;</span>
+                                <span>10 Fev 2027</span>
+                            </div>
+                            <p class="project-desc">Convite oficial com abertura animada de envelope, rompimento realista da faixa dourada e do selo de cera EV, música de fundo e mapa interativo.</p>
+                            
+                            <div class="feature-pills">
+                                <span class="feature-pill">🎗️ Faixa Animada</span>
+                                <span class="feature-pill">🎵 João Gomes - Trilha</span>
+                                <span class="feature-pill">📍 New Palace</span>
+                                <span class="feature-pill">⏱️ Cronômetro Ao Vivo</span>
+                            </div>
+                        </div>
+
+                        <div class="card-footer">
+                            <span class="route-label">/dra-emilly-victoria</span>
+                            <a href="/dra-emilly-victoria" class="cta-btn" onclick="event.stopPropagation()">
+                                Acessar Convite
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                            </a>
+                        </div>
+                    </article>
+
+                </div>
+
+                <!-- Controles do Carrossel -->
+                <div class="carousel-controls">
+                    <button class="nav-btn" onclick="prevCard()" title="Projeto Anterior" aria-label="Projeto Anterior">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                    </button>
+
+                    <div class="carousel-dots" id="carousel-dots">
+                        <span class="dot-indicator active" onclick="goToCard(0)"></span>
+                        <span class="dot-indicator" onclick="goToCard(1)"></span>
                     </div>
-                    <div class="card-footer">
-                        <span class="route-label">/dra-emilly-victoria</span>
-                        <a href="/dra-emilly-victoria" class="cta-btn">
-                            Acessar Convite
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                        </a>
-                    </div>
-                </article>
-            </section>
+
+                    <button class="nav-btn" onclick="nextCard()" title="Próximo Projeto" aria-label="Próximo Projeto">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                    </button>
+                </div>
+            </div>
         </main>
 
         <footer class="footer">
-            <p>&copy; 2026 Denyse Convites &bull; Todos os direitos reservados.</p>
+            <p>&copy; 2026 Denyse Convites &bull; Experiências Digitais Exclusivas de Formatura.</p>
         </footer>
     </div>
 
-    <!-- Script de Validação e UX da Senha de 6 Dígitos -->
+    <!-- Script de Validação e UX da Senha de 6 Dígitos e Carrossel 3D -->
     <script>
         const lockOverlay = document.getElementById('lock-overlay');
         const pinContainer = document.getElementById('pin-container');
@@ -588,13 +881,14 @@
         const pinFeedback = document.getElementById('pin-feedback');
         const pinSubmitBtn = document.getElementById('pin-submit-btn');
 
-        // Verifica autenticação prévia salva
+        // ========================================================
+        // AUTENTICAÇÃO E CONTROLE DE ACESSO
+        // ========================================================
         const savedAuth = sessionStorage.getItem('portal_auth_token') || localStorage.getItem('portal_auth_token');
         if (savedAuth) {
             lockOverlay.classList.add('unlocked');
         }
 
-        // Navegação fluida entre os 6 dígitos
         pinBoxes.forEach((box, index) => {
             box.addEventListener('input', (e) => {
                 const val = e.target.value.replace(/\D/g, '');
@@ -604,9 +898,7 @@
                     pinBoxes[index + 1].focus();
                 }
 
-                // Se todos os 6 estiverem preenchidos, dispara validação automática
-                const code = getEnteredCode();
-                if (code.length === 6) {
+                if (getEnteredCode().length === 6) {
                     handlePinSubmit();
                 }
             });
@@ -673,7 +965,6 @@
                     triggerError(data.error || 'Código incorreto. Tente novamente.');
                 }
             } catch (err) {
-                // Fallback de segurança para ambiente offline caso API não responda
                 if (code === '926535') {
                     sessionStorage.setItem('portal_auth_token', 'local_authorized');
                     lockOverlay.classList.add('unlocked');
@@ -707,6 +998,91 @@
             showFeedback('', '');
             lockOverlay.classList.remove('unlocked');
             if (pinBoxes[0]) pinBoxes[0].focus();
+        }
+
+        // ========================================================
+        // CARROSSEL 3D ESPIRAL / ORBITAL CONTROLLER
+        // ========================================================
+        let currentCardIndex = 0;
+        const cards = document.querySelectorAll('.carousel-card');
+        const dots = document.querySelectorAll('.dot-indicator');
+        const totalCards = cards.length;
+
+        function updateCarousel() {
+            cards.forEach((card, idx) => {
+                card.classList.remove('is-active', 'is-next', 'is-prev');
+                
+                if (idx === currentCardIndex) {
+                    card.classList.add('is-active');
+                } else if (idx === (currentCardIndex + 1) % totalCards) {
+                    card.classList.add('is-next');
+                } else {
+                    card.classList.add('is-prev');
+                }
+            });
+
+            dots.forEach((dot, idx) => {
+                if (idx === currentCardIndex) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+
+        function nextCard() {
+            currentCardIndex = (currentCardIndex + 1) % totalCards;
+            updateCarousel();
+        }
+
+        function prevCard() {
+            currentCardIndex = (currentCardIndex - 1 + totalCards) % totalCards;
+            updateCarousel();
+        }
+
+        function goToCard(idx) {
+            currentCardIndex = idx;
+            updateCarousel();
+        }
+
+        function handleCardClick(idx) {
+            if (idx !== currentCardIndex) {
+                goToCard(idx);
+            }
+        }
+
+        // Suporte a teclado
+        window.addEventListener('keydown', (e) => {
+            if (!lockOverlay.classList.contains('unlocked')) return;
+            if (e.key === 'ArrowRight') nextCard();
+            if (e.key === 'ArrowLeft') prevCard();
+        });
+
+        // Suporte a toque / swipe em telas mobile
+        let touchStartX = 0;
+        let touchEndX = 0;
+        const carouselStage = document.getElementById('carousel-stage');
+
+        if (carouselStage) {
+            carouselStage.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            carouselStage.addEventListener('touchend', (e) => {
+                touchEndX = e.changedTouches[0].screenX;
+                handleSwipe();
+            }, { passive: true });
+        }
+
+        function handleSwipe() {
+            const diff = touchEndX - touchStartX;
+            if (Math.abs(diff) > 40) {
+                if (diff < 0) {
+                    nextCard();
+                } else {
+                    prevCard();
+                }
+            }
         }
     </script>
 </body>
