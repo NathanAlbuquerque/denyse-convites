@@ -28,9 +28,44 @@
     <meta name="twitter:description" content="Você é nosso convidado de honra para a formatura. Toque para abrir o envelope interativo.">
     <meta name="twitter:image" content="https://denyse-convites.vercel.app/dra-mylena-gomes/og-image.jpg">
 
+    <!-- Resolução dinâmica universal para file://, servidores locais e Vercel -->
+    <script>
+        (function() {
+            const isFile = window.location.protocol === 'file:';
+            if (!isFile) {
+                const path = window.location.pathname;
+                if (path.endsWith('/dra-mylena-gomes') || path.endsWith('/dra-mylena-gomes/index.html')) {
+                    const base = document.createElement('base');
+                    base.href = '/dra-mylena-gomes/';
+                    document.head.prepend(base);
+                }
+            }
+
+            // Fallback resiliente para imagens e áudios
+            window.addEventListener('error', function(e) {
+                const el = e.target;
+                if (!el) return;
+                const tag = el.tagName;
+                if (tag === 'IMG' || tag === 'AUDIO') {
+                    const currentSrc = el.getAttribute('src');
+                    if (currentSrc && !el.dataset.fallbackTried) {
+                        el.dataset.fallbackTried = '1';
+                        if (currentSrc.includes('/dra-mylena-gomes/assets/')) {
+                            el.src = './assets/' + currentSrc.split('/dra-mylena-gomes/assets/')[1];
+                        } else if (currentSrc.startsWith('/assets/')) {
+                            el.src = './assets/' + currentSrc.substring(8);
+                        } else if (currentSrc.startsWith('assets/')) {
+                            el.src = './' + currentSrc;
+                        }
+                    }
+                }
+            }, true);
+        })();
+    </script>
+
     <!-- Ícones e Favicon Oficial (Selo de Cera Oficial) -->
-    <link rel="icon" type="image/png" href="/dra-mylena-gomes/assets/selo.png">
-    <link rel="apple-touch-icon" href="/dra-mylena-gomes/assets/selo.png">
+    <link rel="icon" type="image/png" href="./assets/selo.png">
+    <link rel="apple-touch-icon" href="./assets/selo.png">
     <meta name="theme-color" content="#56070d">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
@@ -40,14 +75,15 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Preload Prioritário dos Elementos Above-the-Fold (Envelope e Selo) -->
-    <link rel="preload" as="image" href="/dra-mylena-gomes/assets/envelope.png">
-    <link rel="preload" as="image" href="/dra-mylena-gomes/assets/selo.png">
+    <link rel="preload" as="image" href="./assets/envelope.png">
+    <link rel="preload" as="image" href="./assets/selo.png">
 
     <style>
         /* Fonte Cloud Soft Oficial */
         @font-face {
             font-family: 'Cloud Soft';
-            src: url('/dra-mylena-gomes/assets/fonts/CloudSoft-Bold.otf') format('opentype');
+            src: url('./assets/fonts/CloudSoft-Bold.otf') format('opentype'),
+                 url('/dra-mylena-gomes/assets/fonts/CloudSoft-Bold.otf') format('opentype');
             font-weight: 700;
             font-style: normal;
             font-display: swap;
@@ -55,7 +91,8 @@
 
         @font-face {
             font-family: 'Cloud Soft';
-            src: url('/dra-mylena-gomes/assets/fonts/CloudSoft-Light.otf') format('opentype');
+            src: url('./assets/fonts/CloudSoft-Light.otf') format('opentype'),
+                 url('/dra-mylena-gomes/assets/fonts/CloudSoft-Light.otf') format('opentype');
             font-weight: 300;
             font-style: normal;
             font-display: swap;
@@ -497,19 +534,19 @@
         }
 
         .disco-ball-container.active .disco-light-aura {
-            opacity: 1;
+            opacity: 0.65;
         }
 
-        /* Halo Radiante Central Atrás do Globo */
+        /* Halo Radiante Central Atrás do Globo (Suavizado e Elegante) */
         .disco-spotlight-core {
             position: absolute;
             inset: 15%;
             border-radius: 50%;
             background: radial-gradient(
                 circle at 50% 50%,
-                rgba(255, 255, 255, 0.85) 0%,
-                rgba(254, 240, 138, 0.65) 25%,
-                rgba(245, 158, 11, 0.35) 55%,
+                rgba(255, 255, 255, 0.55) 0%,
+                rgba(254, 240, 138, 0.40) 25%,
+                rgba(245, 158, 11, 0.18) 55%,
                 transparent 75%
             );
             filter: blur(10px);
@@ -521,7 +558,7 @@
             100% { transform: scale(1.08); opacity: 1; }
         }
 
-        /* Feixes de Luz Dourados Claros, Nítidos e Volumétricos */
+        /* Feixes de Luz Dourados Suaves, Refinados e Volumétricos */
         .disco-light-beams {
             position: absolute;
             inset: 0;
@@ -529,52 +566,52 @@
             background: conic-gradient(
                 from 0deg,
                 transparent 0deg,
-                rgba(254, 240, 138, 0.75) 8deg,
-                rgba(255, 255, 255, 0.95) 12deg,
-                rgba(251, 191, 36, 0.70) 16deg,
+                rgba(254, 240, 138, 0.42) 8deg,
+                rgba(255, 255, 255, 0.65) 12deg,
+                rgba(251, 191, 36, 0.35) 16deg,
                 transparent 24deg,
                 transparent 42deg,
-                rgba(254, 240, 138, 0.75) 50deg,
-                rgba(255, 255, 255, 0.95) 54deg,
-                rgba(251, 191, 36, 0.70) 58deg,
+                rgba(254, 240, 138, 0.42) 50deg,
+                rgba(255, 255, 255, 0.65) 54deg,
+                rgba(251, 191, 36, 0.35) 58deg,
                 transparent 66deg,
                 transparent 84deg,
-                rgba(254, 240, 138, 0.75) 92deg,
-                rgba(255, 255, 255, 0.95) 96deg,
-                rgba(251, 191, 36, 0.70) 100deg,
+                rgba(254, 240, 138, 0.42) 92deg,
+                rgba(255, 255, 255, 0.65) 96deg,
+                rgba(251, 191, 36, 0.35) 100deg,
                 transparent 108deg,
                 transparent 126deg,
-                rgba(254, 240, 138, 0.75) 134deg,
-                rgba(255, 255, 255, 0.95) 138deg,
-                rgba(251, 191, 36, 0.70) 142deg,
+                rgba(254, 240, 138, 0.42) 134deg,
+                rgba(255, 255, 255, 0.65) 138deg,
+                rgba(251, 191, 36, 0.35) 142deg,
                 transparent 150deg,
                 transparent 168deg,
-                rgba(254, 240, 138, 0.75) 176deg,
-                rgba(255, 255, 255, 0.95) 180deg,
-                rgba(251, 191, 36, 0.70) 184deg,
+                rgba(254, 240, 138, 0.42) 176deg,
+                rgba(255, 255, 255, 0.65) 180deg,
+                rgba(251, 191, 36, 0.35) 184deg,
                 transparent 192deg,
                 transparent 210deg,
-                rgba(254, 240, 138, 0.75) 218deg,
-                rgba(255, 255, 255, 0.95) 222deg,
-                rgba(251, 191, 36, 0.70) 226deg,
+                rgba(254, 240, 138, 0.42) 218deg,
+                rgba(255, 255, 255, 0.65) 222deg,
+                rgba(251, 191, 36, 0.35) 226deg,
                 transparent 234deg,
                 transparent 252deg,
-                rgba(254, 240, 138, 0.75) 260deg,
-                rgba(255, 255, 255, 0.95) 264deg,
-                rgba(251, 191, 36, 0.70) 268deg,
+                rgba(254, 240, 138, 0.42) 260deg,
+                rgba(255, 255, 255, 0.65) 264deg,
+                rgba(251, 191, 36, 0.35) 268deg,
                 transparent 276deg,
                 transparent 294deg,
-                rgba(254, 240, 138, 0.75) 302deg,
-                rgba(255, 255, 255, 0.95) 306deg,
-                rgba(251, 191, 36, 0.70) 310deg,
+                rgba(254, 240, 138, 0.42) 302deg,
+                rgba(255, 255, 255, 0.65) 306deg,
+                rgba(251, 191, 36, 0.35) 310deg,
                 transparent 318deg,
                 transparent 336deg,
-                rgba(254, 240, 138, 0.75) 344deg,
-                rgba(255, 255, 255, 0.95) 348deg,
-                rgba(251, 191, 36, 0.70) 352deg,
+                rgba(254, 240, 138, 0.42) 344deg,
+                rgba(255, 255, 255, 0.65) 348deg,
+                rgba(251, 191, 36, 0.35) 352deg,
                 transparent 360deg
             );
-            filter: drop-shadow(0 0 10px rgba(254, 240, 138, 0.6));
+            filter: drop-shadow(0 0 8px rgba(254, 240, 138, 0.35));
             animation: rotateDiscoBeams 16s linear infinite;
         }
 
@@ -582,54 +619,54 @@
             background: conic-gradient(
                 from 18deg,
                 transparent 0deg,
-                rgba(254, 240, 138, 0.60) 7deg,
-                rgba(255, 255, 255, 0.85) 10deg,
-                rgba(212, 175, 55, 0.55) 13deg,
+                rgba(254, 240, 138, 0.32) 7deg,
+                rgba(255, 255, 255, 0.50) 10deg,
+                rgba(212, 175, 55, 0.28) 13deg,
                 transparent 22deg,
                 transparent 42deg,
-                rgba(254, 240, 138, 0.60) 49deg,
-                rgba(255, 255, 255, 0.85) 52deg,
-                rgba(212, 175, 55, 0.55) 55deg,
+                rgba(254, 240, 138, 0.32) 49deg,
+                rgba(255, 255, 255, 0.50) 52deg,
+                rgba(212, 175, 55, 0.28) 55deg,
                 transparent 64deg,
                 transparent 84deg,
-                rgba(254, 240, 138, 0.60) 91deg,
-                rgba(255, 255, 255, 0.85) 94deg,
-                rgba(212, 175, 55, 0.55) 97deg,
+                rgba(254, 240, 138, 0.32) 91deg,
+                rgba(255, 255, 255, 0.50) 94deg,
+                rgba(212, 175, 55, 0.28) 97deg,
                 transparent 106deg,
                 transparent 126deg,
-                rgba(254, 240, 138, 0.60) 133deg,
-                rgba(255, 255, 255, 0.85) 136deg,
-                rgba(212, 175, 55, 0.55) 139deg,
+                rgba(254, 240, 138, 0.32) 133deg,
+                rgba(255, 255, 255, 0.50) 136deg,
+                rgba(212, 175, 55, 0.28) 139deg,
                 transparent 148deg,
                 transparent 168deg,
-                rgba(254, 240, 138, 0.60) 175deg,
-                rgba(255, 255, 255, 0.85) 178deg,
-                rgba(212, 175, 55, 0.55) 181deg,
+                rgba(254, 240, 138, 0.32) 175deg,
+                rgba(255, 255, 255, 0.50) 178deg,
+                rgba(212, 175, 55, 0.28) 181deg,
                 transparent 190deg,
                 transparent 210deg,
-                rgba(254, 240, 138, 0.60) 217deg,
-                rgba(255, 255, 255, 0.85) 220deg,
-                rgba(212, 175, 55, 0.55) 223deg,
+                rgba(254, 240, 138, 0.32) 217deg,
+                rgba(255, 255, 255, 0.50) 220deg,
+                rgba(212, 175, 55, 0.28) 223deg,
                 transparent 232deg,
                 transparent 252deg,
-                rgba(254, 240, 138, 0.60) 259deg,
-                rgba(255, 255, 255, 0.85) 262deg,
-                rgba(212, 175, 55, 0.55) 265deg,
+                rgba(254, 240, 138, 0.32) 259deg,
+                rgba(255, 255, 255, 0.50) 262deg,
+                rgba(212, 175, 55, 0.28) 265deg,
                 transparent 274deg,
                 transparent 294deg,
-                rgba(254, 240, 138, 0.60) 301deg,
-                rgba(255, 255, 255, 0.85) 304deg,
-                rgba(212, 175, 55, 0.55) 307deg,
+                rgba(254, 240, 138, 0.32) 301deg,
+                rgba(255, 255, 255, 0.50) 304deg,
+                rgba(212, 175, 55, 0.28) 307deg,
                 transparent 316deg,
                 transparent 336deg,
-                rgba(254, 240, 138, 0.60) 343deg,
-                rgba(255, 255, 255, 0.85) 346deg,
-                rgba(212, 175, 55, 0.55) 349deg,
+                rgba(254, 240, 138, 0.32) 343deg,
+                rgba(255, 255, 255, 0.50) 346deg,
+                rgba(212, 175, 55, 0.28) 349deg,
                 transparent 358deg
             );
             animation: rotateDiscoBeamsReverse 22s linear infinite;
             filter: blur(1.5px);
-            opacity: 0.85;
+            opacity: 0.65;
         }
 
         @keyframes rotateDiscoBeams {
@@ -773,7 +810,7 @@
             transform: translate3d(-50%, 35px, 0) scale(0.6);
             opacity: 0;
             pointer-events: none;
-            z-index: 28;
+            z-index: 35;
             transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s,
                         opacity 0.45s ease 0.15s;
             will-change: transform, opacity;
@@ -1225,7 +1262,7 @@
 <body class="envelope-closed">
 
     <!-- Trilha Sonora Oficial de Fundo (Streaming sob demanda ao abrir envelope) -->
-    <audio id="bg-music" src="/dra-mylena-gomes/assets/a-sky-full-of-stars.mp3" preload="none" loop></audio>
+    <audio id="bg-music" src="./assets/a-sky-full-of-stars.mp3" preload="none" loop></audio>
 
     <!-- Botão Flutuante de Controle de Trilha Sonora -->
     <button class="music-float-btn playing" id="music-float-btn" title="Pausar ou Tocar Música" aria-label="Controle de Trilha Sonora">
@@ -1241,15 +1278,15 @@
     <div class="envelope-screen" id="envelope-screen">
         <!-- Fundo ambiente imersivo (elimina as tarjas pretas de qualquer tela de celular) -->
         <div class="envelope-ambient-bg" aria-hidden="true">
-            <img src="/dra-mylena-gomes/assets/envelope.png" alt="">
+            <img src="./assets/envelope.png" alt="">
         </div>
 
         <div class="envelope-frame">
-            <img src="/dra-mylena-gomes/assets/envelope.png" alt="Envelope Fechado - Dra. Mylena Gomes" class="envelope-img">
+            <img src="./assets/envelope.png" alt="Envelope Fechado - Dra. Mylena Gomes" class="envelope-img">
 
             <!-- Selo de Cera Interativo -->
             <button class="seal-button" id="seal-button" title="Clique no selo para abrir o convite" aria-label="Abrir convite">
-                <img src="/dra-mylena-gomes/assets/selo.png" alt="Selo de Cera Oficial" class="seal-img">
+                <img src="./assets/selo.png" alt="Selo de Cera Oficial" class="seal-img">
             </button>
 
             <!-- Flash suave de abertura -->
@@ -1293,7 +1330,7 @@
     <main class="site-container" id="site-container">
         <div class="convite-wrapper">
             <!-- Imagem Contínua de Alta Fidelidade do Convite Oficial -->
-            <img src="/dra-mylena-gomes/assets/convite.png?v=4" alt="Convite de Formatura - Dra. Mylena Gomes" class="convite-img" loading="eager" decoding="async">
+            <img src="./assets/convite.png?v=4" alt="Convite de Formatura - Dra. Mylena Gomes" class="convite-img" loading="eager" decoding="async">
 
             <!-- Botão Real 1: ACESSE A LOCALIZAÇÃO (Google Maps) -->
             <a href="https://maps.app.goo.gl/YeKuh9VDvfhm26b68" 
@@ -1347,7 +1384,7 @@
 
                 <!-- Ponto de Suspensão com Balanço Pendular e Globo de Festa Original -->
                 <div class="disco-ball-pivot" id="disco-ball-pivot">
-                    <img src="/dra-mylena-gomes/assets/globo.png" alt="Globo de Festa" class="disco-ball-img">
+                    <img src="./assets/globo.png" alt="Globo de Festa" class="disco-ball-img">
                 </div>
             </div>
 
@@ -1357,10 +1394,10 @@
             <div class="dancing-mylena-container" id="dancing-mylena-container" aria-label="Dra. Mylena Gomes dançando na pista">
                 <div class="dancing-mylena-body">
                     <div class="dancing-mylena-frames">
-                        <img src="/dra-mylena-gomes/assets/mylena-dance-1.png" alt="Dra. Mylena Gomes Comemorando" class="dance-frame frame-1" loading="eager">
-                        <img src="/dra-mylena-gomes/assets/mylena-dance-2.png" alt="" class="dance-frame frame-2" loading="eager">
-                        <img src="/dra-mylena-gomes/assets/mylena-dance-3.png" alt="" class="dance-frame frame-3" loading="eager">
-                        <img src="/dra-mylena-gomes/assets/mylena-dance-4.png" alt="" class="dance-frame frame-4" loading="eager">
+                        <img src="./assets/mylena-dance-1.png" alt="Dra. Mylena Gomes Comemorando" class="dance-frame frame-1" loading="eager">
+                        <img src="./assets/mylena-dance-2.png" alt="" class="dance-frame frame-2" loading="eager">
+                        <img src="./assets/mylena-dance-3.png" alt="" class="dance-frame frame-3" loading="eager">
+                        <img src="./assets/mylena-dance-4.png" alt="" class="dance-frame frame-4" loading="eager">
                     </div>
                 </div>
                 <!-- Sombra de contato rítmica suave no chão -->
@@ -1371,29 +1408,29 @@
                  COMIDAS FLUTUANTES ANIMADAS (Open Food)
                  ======================================================== -->
             <div class="floating-item food-1" aria-hidden="true">
-                <img src="/dra-mylena-gomes/assets/open-food-1.png" alt="" loading="eager">
+                <img src="./assets/open-food-1.png" alt="" loading="eager">
             </div>
             <div class="floating-item food-2" aria-hidden="true">
-                <img src="/dra-mylena-gomes/assets/open-food-2.png" alt="" loading="eager">
+                <img src="./assets/open-food-2.png" alt="" loading="eager">
             </div>
             <div class="floating-item food-3" aria-hidden="true">
-                <img src="/dra-mylena-gomes/assets/open-food-3.png" alt="" loading="eager">
+                <img src="./assets/open-food-3.png" alt="" loading="eager">
             </div>
             <div class="floating-item food-4" aria-hidden="true">
-                <img src="/dra-mylena-gomes/assets/open-food-4.png" alt="" loading="eager">
+                <img src="./assets/open-food-4.png" alt="" loading="eager">
             </div>
 
             <!-- ========================================================
                  BEBIDAS FLUTUANTES ANIMADAS (Open Bar)
                  ======================================================== -->
             <div class="floating-item bar-1" aria-hidden="true">
-                <img src="/dra-mylena-gomes/assets/open-bar-1.png" alt="" loading="eager">
+                <img src="./assets/open-bar-1.png" alt="" loading="eager">
             </div>
             <div class="floating-item bar-2" aria-hidden="true">
-                <img src="/dra-mylena-gomes/assets/open-bar-2.png" alt="" loading="eager">
+                <img src="./assets/open-bar-2.png" alt="" loading="eager">
             </div>
             <div class="floating-item bar-3" aria-hidden="true">
-                <img src="/dra-mylena-gomes/assets/open-bar-3.png" alt="" loading="eager">
+                <img src="./assets/open-bar-3.png" alt="" loading="eager">
             </div>
         </div>
     </main>
@@ -1707,18 +1744,18 @@
         // Warm-up em segundo plano (baixa prioridade) após a renderização inicial
         window.addEventListener('load', () => {
             const deferredAssets = [
-                '/dra-mylena-gomes/assets/globo.png',
-                '/dra-mylena-gomes/assets/mylena-dance-1.png',
-                '/dra-mylena-gomes/assets/mylena-dance-2.png',
-                '/dra-mylena-gomes/assets/mylena-dance-3.png',
-                '/dra-mylena-gomes/assets/mylena-dance-4.png',
-                '/dra-mylena-gomes/assets/open-food-1.png',
-                '/dra-mylena-gomes/assets/open-food-2.png',
-                '/dra-mylena-gomes/assets/open-food-3.png',
-                '/dra-mylena-gomes/assets/open-food-4.png',
-                '/dra-mylena-gomes/assets/open-bar-1.png',
-                '/dra-mylena-gomes/assets/open-bar-2.png',
-                '/dra-mylena-gomes/assets/open-bar-3.png'
+                './assets/globo.png',
+                './assets/mylena-dance-1.png',
+                './assets/mylena-dance-2.png',
+                './assets/mylena-dance-3.png',
+                './assets/mylena-dance-4.png',
+                './assets/open-food-1.png',
+                './assets/open-food-2.png',
+                './assets/open-food-3.png',
+                './assets/open-food-4.png',
+                './assets/open-bar-1.png',
+                './assets/open-bar-2.png',
+                './assets/open-bar-3.png'
             ];
             setTimeout(() => {
                 deferredAssets.forEach(src => {

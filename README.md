@@ -79,8 +79,35 @@ Para garantir abertura ultra-rápida mesmo em conexões móveis sem degradar a q
 
 ---
 
+## 💻 Execução e Testes Locais
+
+Você pode rodar e testar a Central e os convites em sua máquina localmente de 3 maneiras práticas:
+
+1. **Servidor Node.js Nativo com Zero Dependências (Recomendado)**:
+   ```bash
+   npm start
+   # ou
+   node server.js
+   ```
+   Inicia instantaneamente o servidor de alta performance:
+   - Central de Convites: [http://localhost:3000/](http://localhost:3000/)
+   - Dra. Mylena Gomes: [http://localhost:3000/dra-mylena-gomes](http://localhost:3000/dra-mylena-gomes)
+   - Dra. Emilly Victoria: [http://localhost:3000/dra-emilly-victoria](http://localhost:3000/dra-emilly-victoria)
+   - Código PIN: `926535` (validação local com endpoint `/api/verify` integrado).
+
+2. **Abertura Direta no Navegador (`file://`)**:
+   - Dê um duplo clique no arquivo `index.html` da raiz ou abra qualquer convite diretamente no navegador.
+   - O portal detecta o ambiente offline e desbloqueia instantaneamente com o PIN `926535`.
+   - Todos os assets (imagens PNG, áudios MP3 e fontes) contam com resolução relativa e fallbacks imediatos para nunca apresentar erro de arquivo não encontrado (`ERR_FILE_NOT_FOUND`).
+
+3. **Outros Servidores Estáticos (`npx serve`, `python3 -m http.server`)**:
+   - Totalmente compatível graças à injeção dinâmica de `<base>` e tratamento inteligente de rotas.
+
+---
+
 ## 🚀 Deploy e Infraestrutura
 
 - **Hospedagem**: [Vercel](https://vercel.com)
 - **Domínio de Produção**: `https://denyse-convites.vercel.app`
 - **Configuração de rotas limpas**: Gerenciamento de rotas e segurança via `vercel.json`.
+

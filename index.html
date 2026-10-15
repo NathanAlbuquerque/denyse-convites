@@ -310,57 +310,13 @@
         .main-content {
             max-width: 1200px;
             margin: 0 auto;
-            padding: 20px 32px 70px;
+            padding: 30px 32px 50px;
             width: 100%;
             display: flex;
             flex-direction: column;
             align-items: center;
-        }
-
-        .hero {
-            margin-bottom: 56px;
-            text-align: center;
-            max-width: 680px;
-        }
-
-        .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(212, 175, 55, 0.08);
-            border: 1px solid rgba(212, 175, 55, 0.25);
-            padding: 6px 14px;
-            border-radius: 9999px;
-            font-size: 11.5px;
-            font-weight: 600;
-            color: var(--gold-light);
-            margin-bottom: 16px;
-            letter-spacing: 0.02em;
-        }
-
-        .hero-badge .ping {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background-color: #22c55e;
-            box-shadow: 0 0 10px #22c55e;
-        }
-
-        .hero h2 {
-            font-size: 2.1rem;
-            font-weight: 800;
-            letter-spacing: -0.03em;
-            line-height: 1.2;
-            margin-bottom: 14px;
-            background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero p {
-            font-size: 14px;
-            color: var(--text-secondary);
-            line-height: 1.55;
+            justify-content: center;
+            flex: 1;
         }
 
         /* ========================================================
@@ -683,28 +639,6 @@
             box-shadow: 0 0 14px rgba(212, 175, 55, 0.6);
         }
 
-        .carousel-hint {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            font-size: 12.5px;
-            color: var(--text-muted);
-            margin-top: 16px;
-            letter-spacing: 0.02em;
-        }
-
-        .carousel-hint span {
-            color: var(--gold);
-            font-size: 15px;
-            animation: hintPulse 2.4s ease-in-out infinite;
-        }
-
-        @keyframes hintPulse {
-            0%, 100% { transform: scale(1); opacity: 0.6; }
-            50% { transform: scale(1.2); opacity: 1; color: var(--gold-light); }
-        }
-
         .footer {
             padding: 36px 24px;
             text-align: center;
@@ -719,12 +653,6 @@
         @media (max-width: 680px) {
             .header {
                 padding: 28px 20px;
-            }
-            .hero {
-                margin-bottom: 42px;
-            }
-            .hero h2 {
-                font-size: 2rem;
             }
             .carousel-stage {
                 height: 375px;
@@ -805,15 +733,6 @@
         </header>
 
         <main class="main-content">
-            <section class="hero">
-                <div class="hero-badge">
-                    <span class="ping"></span>
-                    <span>Projetos Oficiais Interativos</span>
-                </div>
-                <h2>Central de Convites Digitais</h2>
-                <p>Navegue pelo carrossel 3D e selecione o projeto desejado para vivenciar a experiência completa com abertura de envelope, trilha sonora e mapa.</p>
-            </section>
-
             <!-- ========================================================
                  CARROSSEL 3D ROLLING GALLERY (CILINDRO ESFÉRICO REACTBITS)
                  ======================================================== -->
@@ -829,7 +748,7 @@
                                     Convite Ativo
                                 </span>
                                 <div class="card-seal-icon" title="Selo Oficial MG">
-                                    <img src="/dra-mylena-gomes/assets/selo.png" alt="Selo Dra. Mylena Gomes">
+                                    <img src="./dra-mylena-gomes/assets/selo.png" alt="Selo Dra. Mylena Gomes">
                                 </div>
                             </div>
 
@@ -852,7 +771,7 @@
 
                             <div class="card-footer">
                                 <span class="route-label">/dra-mylena-gomes</span>
-                                <a href="/dra-mylena-gomes" class="cta-btn" onclick="event.stopPropagation(); window.location.href='/dra-mylena-gomes';">
+                                <a href="./dra-mylena-gomes/index.html" class="cta-btn" onclick="openProject('dra-mylena-gomes', event)">
                                     Acessar Convite
                                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                                 </a>
@@ -867,7 +786,7 @@
                                     Convite Ativo
                                 </span>
                                 <div class="card-seal-icon" title="Selo Oficial EV">
-                                    <img src="/dra-emilly-victoria/assets/selo.png" alt="Selo Dra. Emilly Victoria">
+                                    <img src="./dra-emilly-victoria/assets/selo.png" alt="Selo Dra. Emilly Victoria">
                                 </div>
                             </div>
 
@@ -890,7 +809,7 @@
 
                             <div class="card-footer">
                                 <span class="route-label">/dra-emilly-victoria</span>
-                                <a href="/dra-emilly-victoria" class="cta-btn" onclick="event.stopPropagation(); window.location.href='/dra-emilly-victoria';">
+                                <a href="./dra-emilly-victoria/index.html" class="cta-btn" onclick="openProject('dra-emilly-victoria', event)">
                                     Acessar Convite
                                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                                 </a>
@@ -905,7 +824,7 @@
                                     Convite Ativo
                                 </span>
                                 <div class="card-seal-icon" title="Selo Oficial MG">
-                                    <img src="/dra-mylena-gomes/assets/selo.png" alt="Selo Dra. Mylena Gomes">
+                                    <img src="./dra-mylena-gomes/assets/selo.png" alt="Selo Dra. Mylena Gomes">
                                 </div>
                             </div>
 
@@ -928,7 +847,7 @@
 
                             <div class="card-footer">
                                 <span class="route-label">/dra-mylena-gomes</span>
-                                <a href="/dra-mylena-gomes" class="cta-btn" onclick="event.stopPropagation(); window.location.href='/dra-mylena-gomes';">
+                                <a href="./dra-mylena-gomes/index.html" class="cta-btn" onclick="openProject('dra-mylena-gomes', event)">
                                     Acessar Convite
                                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                                 </a>
@@ -943,7 +862,7 @@
                                     Convite Ativo
                                 </span>
                                 <div class="card-seal-icon" title="Selo Oficial EV">
-                                    <img src="/dra-emilly-victoria/assets/selo.png" alt="Selo Dra. Emilly Victoria">
+                                    <img src="./dra-emilly-victoria/assets/selo.png" alt="Selo Dra. Emilly Victoria">
                                 </div>
                             </div>
 
@@ -966,7 +885,7 @@
 
                             <div class="card-footer">
                                 <span class="route-label">/dra-emilly-victoria</span>
-                                <a href="/dra-emilly-victoria" class="cta-btn" onclick="event.stopPropagation(); window.location.href='/dra-emilly-victoria';">
+                                <a href="./dra-emilly-victoria/index.html" class="cta-btn" onclick="openProject('dra-emilly-victoria', event)">
                                     Acessar Convite
                                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                                 </a>
@@ -981,7 +900,7 @@
                                     Convite Ativo
                                 </span>
                                 <div class="card-seal-icon" title="Selo Oficial MG">
-                                    <img src="/dra-mylena-gomes/assets/selo.png" alt="Selo Dra. Mylena Gomes">
+                                    <img src="./dra-mylena-gomes/assets/selo.png" alt="Selo Dra. Mylena Gomes">
                                 </div>
                             </div>
 
@@ -1004,7 +923,7 @@
 
                             <div class="card-footer">
                                 <span class="route-label">/dra-mylena-gomes</span>
-                                <a href="/dra-mylena-gomes" class="cta-btn" onclick="event.stopPropagation(); window.location.href='/dra-mylena-gomes';">
+                                <a href="./dra-mylena-gomes/index.html" class="cta-btn" onclick="openProject('dra-mylena-gomes', event)">
                                     Acessar Convite
                                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                                 </a>
@@ -1019,7 +938,7 @@
                                     Convite Ativo
                                 </span>
                                 <div class="card-seal-icon" title="Selo Oficial EV">
-                                    <img src="/dra-emilly-victoria/assets/selo.png" alt="Selo Dra. Emilly Victoria">
+                                    <img src="./dra-emilly-victoria/assets/selo.png" alt="Selo Dra. Emilly Victoria">
                                 </div>
                             </div>
 
@@ -1042,7 +961,7 @@
 
                             <div class="card-footer">
                                 <span class="route-label">/dra-emilly-victoria</span>
-                                <a href="/dra-emilly-victoria" class="cta-btn" onclick="event.stopPropagation(); window.location.href='/dra-emilly-victoria';">
+                                <a href="./dra-emilly-victoria/index.html" class="cta-btn" onclick="openProject('dra-emilly-victoria', event)">
                                     Acessar Convite
                                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                                 </a>
@@ -1066,10 +985,6 @@
                     <button class="nav-btn" onclick="nextCard()" title="Girar para o próximo" aria-label="Girar Próximo">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
                     </button>
-                </div>
-
-                <div class="carousel-hint">
-                    <span>✦</span> Arraste para girar em 3D livremente ou use as setas
                 </div>
             </div>
         </main>
@@ -1137,10 +1052,39 @@
             return code;
         }
 
+        function openProject(slug, event) {
+            if (event) {
+                event.stopPropagation();
+                event.preventDefault();
+            }
+            if (window.location.protocol === 'file:') {
+                window.location.href = `./${slug}/index.html`;
+            } else {
+                window.location.href = `/${slug}`;
+            }
+        }
+
         async function handlePinSubmit() {
             const code = getEnteredCode();
             if (code.length < 6) {
                 showFeedback('Digite os 6 dígitos do código de acesso.', 'error');
+                return;
+            }
+
+            const isLocal = window.location.protocol === 'file:' || 
+                            window.location.hostname === 'localhost' || 
+                            window.location.hostname === '127.0.0.1';
+
+            // Suporte imediato e instantâneo para execução local / offline sem precisar de servidor
+            if (isLocal && code === '926535') {
+                sessionStorage.setItem('portal_auth_token', 'local_authorized');
+                localStorage.setItem('portal_auth_token', 'local_authorized');
+                showFeedback('Acesso autorizado!', 'loading');
+                setTimeout(() => {
+                    lockOverlay.classList.add('unlocked');
+                    pinFeedback.textContent = '';
+                    pinFeedback.className = 'pin-feedback';
+                }, 300);
                 return;
             }
 
@@ -1174,6 +1118,7 @@
                 if (code === '926535') {
                     sessionStorage.setItem('portal_auth_token', 'local_authorized');
                     lockOverlay.classList.add('unlocked');
+                    showFeedback('', '');
                 } else {
                     triggerError('Código incorreto. Tente novamente.');
                 }

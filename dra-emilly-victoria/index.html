@@ -28,23 +28,59 @@
     <meta name="twitter:description" content="Você é nosso convidado de honra para a formatura. Toque para abrir o envelope interativo.">
     <meta name="twitter:image" content="https://denyse-convites.vercel.app/dra-emilly-victoria/og-image.jpg">
 
+    <!-- Resolução dinâmica universal para file://, servidores locais e Vercel -->
+    <script>
+        (function() {
+            const isFile = window.location.protocol === 'file:';
+            if (!isFile) {
+                const path = window.location.pathname;
+                if (path.endsWith('/dra-emilly-victoria') || path.endsWith('/dra-emilly-victoria/index.html')) {
+                    const base = document.createElement('base');
+                    base.href = '/dra-emilly-victoria/';
+                    document.head.prepend(base);
+                }
+            }
+
+            // Fallback resiliente para imagens e áudios
+            window.addEventListener('error', function(e) {
+                const el = e.target;
+                if (!el) return;
+                const tag = el.tagName;
+                if (tag === 'IMG' || tag === 'AUDIO') {
+                    const currentSrc = el.getAttribute('src');
+                    if (currentSrc && !el.dataset.fallbackTried) {
+                        el.dataset.fallbackTried = '1';
+                        if (currentSrc.includes('/dra-emilly-victoria/assets/')) {
+                            el.src = './assets/' + currentSrc.split('/dra-emilly-victoria/assets/')[1];
+                        } else if (currentSrc.startsWith('/assets/')) {
+                            el.src = './assets/' + currentSrc.substring(8);
+                        } else if (currentSrc.startsWith('assets/')) {
+                            el.src = './' + currentSrc;
+                        }
+                    }
+                }
+            }, true);
+        })();
+    </script>
+
     <!-- Ícones e Favicon Oficial -->
-    <link rel="icon" type="image/png" href="/dra-emilly-victoria/favicon.png">
-    <link rel="apple-touch-icon" href="/dra-emilly-victoria/favicon.png">
+    <link rel="icon" type="image/png" href="./favicon.png">
+    <link rel="apple-touch-icon" href="./favicon.png">
     <meta name="theme-color" content="#56070d">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
     <!-- Tipografia Externa e Fontes Oficiais -->
     <!-- Preload Prioritário dos Elementos Above-the-Fold (Envelope, Faixa e Selo) -->
-    <link rel="preload" as="image" href="/dra-emilly-victoria/assets/envelope.png">
-    <link rel="preload" as="image" href="/dra-emilly-victoria/assets/faixa.png">
-    <link rel="preload" as="image" href="/dra-emilly-victoria/assets/selo.png">
+    <link rel="preload" as="image" href="./assets/envelope.png">
+    <link rel="preload" as="image" href="./assets/faixa.png">
+    <link rel="preload" as="image" href="./assets/selo.png">
 
     <style>
         /* Fonte Cloud Soft Oficial */
         @font-face {
             font-family: 'Cloud Soft';
-            src: url('/dra-emilly-victoria/assets/fonts/CloudSoft-Bold.otf') format('opentype');
+            src: url('./assets/fonts/CloudSoft-Bold.otf') format('opentype'),
+                 url('/dra-emilly-victoria/assets/fonts/CloudSoft-Bold.otf') format('opentype');
             font-weight: 700;
             font-style: normal;
             font-display: swap;
@@ -52,7 +88,8 @@
 
         @font-face {
             font-family: 'Cloud Soft';
-            src: url('/dra-emilly-victoria/assets/fonts/CloudSoft-Light.otf') format('opentype');
+            src: url('./assets/fonts/CloudSoft-Light.otf') format('opentype'),
+                 url('/dra-emilly-victoria/assets/fonts/CloudSoft-Light.otf') format('opentype');
             font-weight: 300;
             font-style: normal;
             font-display: swap;
@@ -794,7 +831,7 @@
 <body class="envelope-closed">
 
     <!-- Trilha Sonora Oficial de Fundo (Streaming sob demanda ao abrir envelope) -->
-    <audio id="bg-music" src="/dra-emilly-victoria/assets/som-de-fundo.mp3" preload="none" loop></audio>
+    <audio id="bg-music" src="./assets/som-de-fundo.mp3" preload="none" loop></audio>
 
     <!-- Botão Flutuante de Controle de Trilha Sonora -->
     <button class="music-float-btn playing" id="music-float-btn" title="Pausar ou Tocar Música" aria-label="Controle de Trilha Sonora">
@@ -809,25 +846,25 @@
          ======================================================== -->
     <div class="envelope-screen" id="envelope-screen">
         <div class="envelope-ambient-bg" aria-hidden="true">
-            <img src="/dra-emilly-victoria/assets/envelope.png" alt="">
+            <img src="./assets/envelope.png" alt="">
         </div>
 
         <div class="envelope-frame">
-            <img src="/dra-emilly-victoria/assets/envelope.png" alt="Envelope Fechado - Dra. Emilly Victoria" class="envelope-img">
+            <img src="./assets/envelope.png" alt="Envelope Fechado - Dra. Emilly Victoria" class="envelope-img">
 
             <!-- Faixa Dourada com Animação de Rompimento ao Meio -->
             <div class="faixa-container" id="faixa-container" aria-hidden="true">
                 <div class="faixa-half faixa-left">
-                    <img src="/dra-emilly-victoria/assets/faixa.png" alt="">
+                    <img src="./assets/faixa.png" alt="">
                 </div>
                 <div class="faixa-half faixa-right">
-                    <img src="/dra-emilly-victoria/assets/faixa.png" alt="">
+                    <img src="./assets/faixa.png" alt="">
                 </div>
             </div>
 
             <!-- Selo de Cera Oficial (EV) -->
             <button class="seal-button" id="seal-button" title="Clique no selo para abrir o convite" aria-label="Abrir convite">
-                <img src="/dra-emilly-victoria/assets/selo.png" alt="Selo de Cera Oficial" class="seal-img">
+                <img src="./assets/selo.png" alt="Selo de Cera Oficial" class="seal-img">
             </button>
 
             <!-- Flash suave de abertura -->
@@ -871,7 +908,7 @@
     <main class="site-container" id="site-container">
         <div class="convite-wrapper">
             <!-- Imagem Contínua de Alta Fidelidade do Convite Oficial (PNG Original) -->
-            <img src="/dra-emilly-victoria/assets/convite.png" alt="Convite de Formatura - Dra. Emilly Victoria" class="convite-img" loading="eager" decoding="async">
+            <img src="./assets/convite.png" alt="Convite de Formatura - Dra. Emilly Victoria" class="convite-img" loading="eager" decoding="async">
 
             <!-- Botão Real 1: ACESSE A LOCALIZAÇÃO (Google Maps) -->
             <a href="https://maps.app.goo.gl/Tu2J3Hj5P8Fvrk5v8" 
