@@ -12,6 +12,7 @@ Plataforma de apresentação, homologação e experiência imersiva de convites 
   - Envelope digital com lacre de cera personalizado.
   - Animação de quebra de lacre com abertura realista e transição fluida para o convite completo.
   - Trilha sonora integrada (*A Sky Full of Stars — Coldplay*) com reprodução automática ao abrir e controles de áudio (botão flutuante com ondas sonoras douradas).
+  - Animação imersiva com globo de festa espelhado pendular descendo suavemente e projetando feixes de luz volumétricos e brilhos cintilantes ao rolar até a seção de Open Bar / Comemoração.
   - Contador regressivo dinâmico para a data do evento (22/01/2027 às 20h) com degradê vertical (#7e0000 – #bd0e0e – #7e0000) e tipografia Cloud Soft sobre base de proteção visual.
   - Botões de ação direta: Confirmação de Presença via WhatsApp ((98) 98888-9333), Localização via Google Maps, Adicionar ao Calendário e Manual do Convidado.
 
@@ -38,8 +39,13 @@ A página inicial (`/`) conta com uma camada de proteção por PIN numérico de 
 
 ## 🎠 Visual da Central de Convites
 
-- **Carrossel 3D Espiral Orbital**: Apresentação tridimensional dos convites com profundidade (`perspective: 1200px`), rotação orbital e elevação gradual.
-- **Interatividade Completa**: Navegação por setas, indicadores de paginação, toque/swipe em dispositivos móveis, teclas de seta do teclado e clique direto nos cards.
+- **Rolling Gallery 3D Cilíndrico/Esférico Reativo (Estilo ReactBits)**: Apresentação panorâmica contínua com múltiplos cards visíveis simultaneamente dispostos em um anel tridimensional (`perspective: 1200px`).
+- **Física & Interatividade Fluida**:
+  - Rotação contínua com arrasto (mouse e touch), inércia com momentum e atrito suave.
+  - *Spring snapping* magnético automático para centralizar o card mais próximo.
+  - *Tilt 3D reativo*: inclinação e rotação orgânica da galeria acompanhando o movimento do cursor.
+  - *Reflexo especular dinâmico*: ponto de luz que se desloca na superfície do vidro dos cards conforme o ponteiro se move.
+  - Navegação por setas, botões de projeto, atalhos de teclado (`←` e `→`) e clique para focar qualquer card lateral.
 - **Estética Ultra-Elevada**: Paleta com dourados metálicos, vidro fosco (*glassmorphism*), sombras cinematográficas e tipografia clássica (Cinzel & Montserrat).
 
 ---

@@ -415,6 +415,152 @@
             text-transform: uppercase;
         }
 
+        /* ========================================================
+           GLOBO DE FESTA & FEIXES DE LUZ (Seção Open Bar)
+           ======================================================== */
+        .disco-ball-container {
+            position: absolute;
+            left: 50%;
+            top: 60.44%;
+            width: 17%;
+            max-width: 145px;
+            transform: translate3d(-50%, -140px, 0);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 30;
+            transition: transform 1.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        opacity 0.6s ease;
+        }
+
+        .disco-ball-container.active {
+            transform: translate3d(-50%, 0, 0);
+            opacity: 1;
+        }
+
+        /* Ponto de Suspensão com Balanço Pendular Suave */
+        .disco-ball-pivot {
+            position: relative;
+            width: 100%;
+            transform-origin: 50% 0%;
+            animation: discoSwing 4.2s ease-in-out infinite alternate;
+        }
+
+        @keyframes discoSwing {
+            0% {
+                transform: rotate(-6.5deg);
+            }
+            100% {
+                transform: rotate(6.5deg);
+            }
+        }
+
+        .disco-ball-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.3))
+                    drop-shadow(0 0 16px rgba(254, 240, 138, 0.4));
+            user-select: none;
+        }
+
+        /* Feixes de Luz Rotativos e Aura de Balada */
+        .disco-light-aura {
+            position: absolute;
+            top: 70%;
+            left: 50%;
+            width: clamp(280px, 75vw, 480px);
+            height: clamp(280px, 75vw, 480px);
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        .disco-ball-container.active .disco-light-aura {
+            opacity: 1;
+        }
+
+        /* Feixes de Luz Dourados e Brilhantes */
+        .disco-light-beams {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: conic-gradient(
+                from 0deg,
+                transparent 0deg,
+                rgba(212, 175, 55, 0.35) 12deg,
+                transparent 22deg,
+                transparent 45deg,
+                rgba(254, 240, 138, 0.45) 55deg,
+                transparent 68deg,
+                transparent 90deg,
+                rgba(212, 175, 55, 0.32) 102deg,
+                transparent 114deg,
+                transparent 135deg,
+                rgba(251, 191, 36, 0.4) 146deg,
+                transparent 158deg,
+                transparent 180deg,
+                rgba(254, 240, 138, 0.5) 192deg,
+                transparent 204deg,
+                transparent 225deg,
+                rgba(212, 175, 55, 0.35) 236deg,
+                transparent 248deg,
+                transparent 270deg,
+                rgba(254, 240, 138, 0.45) 282deg,
+                transparent 294deg,
+                transparent 315deg,
+                rgba(212, 175, 55, 0.38) 327deg,
+                transparent 339deg
+            );
+            mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 20%, rgba(0, 0, 0, 0.4) 60%, transparent 85%);
+            -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 20%, rgba(0, 0, 0, 0.4) 60%, transparent 85%);
+            animation: rotateDiscoBeams 16s linear infinite;
+        }
+
+        .disco-light-beams.beams-reverse {
+            animation: rotateDiscoBeamsReverse 22s linear infinite;
+            filter: blur(1px);
+            opacity: 0.75;
+        }
+
+        @keyframes rotateDiscoBeams {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes rotateDiscoBeamsReverse {
+            from { transform: rotate(360deg) scale(0.92); }
+            to { transform: rotate(0deg) scale(0.92); }
+        }
+
+        /* Brilhos Cintilantes Estelares (Sparkles) */
+        .disco-sparkle {
+            position: absolute;
+            color: #ffffff;
+            font-size: 14px;
+            text-shadow: 0 0 10px #fef08a, 0 0 20px #d4af37;
+            pointer-events: none;
+            opacity: 0;
+            animation: discoSparkle 2.4s ease-in-out infinite;
+        }
+
+        .sparkle-1 { top: 58%; left: 35%; animation-delay: 0.1s; }
+        .sparkle-2 { top: 72%; left: 62%; animation-delay: 0.7s; font-size: 16px; }
+        .sparkle-3 { top: 82%; left: 40%; animation-delay: 1.4s; font-size: 11px; }
+        .sparkle-4 { top: 64%; left: 68%; animation-delay: 1.9s; font-size: 13px; }
+
+        @keyframes discoSparkle {
+            0%, 100% {
+                opacity: 0;
+                transform: scale(0.3) rotate(0deg);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.3) rotate(45deg);
+            }
+        }
+
         /* Barra Superior no Desktop */
         .desktop-topbar {
             display: none;
@@ -831,6 +977,27 @@
                     <span class="cd-label">SEGUNDOS</span>
                 </div>
             </div>
+
+            <!-- ========================================================
+                 GLOBO DE FESTA INTERATIVO (Seção Open Bar / Comemoração)
+                 ======================================================== -->
+            <div class="disco-ball-container" id="disco-ball-container" aria-hidden="true">
+                <!-- Feixes de Luz Rotativos / Volumetric Party Rays -->
+                <div class="disco-light-aura">
+                    <div class="disco-light-beams"></div>
+                    <div class="disco-light-beams beams-reverse"></div>
+                </div>
+
+                <!-- Ponto de Suspensão / Cabo e Globo de Espelhos -->
+                <div class="disco-ball-pivot" id="disco-ball-pivot">
+                    <img src="/dra-mylena-gomes/assets/globo.png" alt="Globo de Festa" class="disco-ball-img">
+                    <!-- Brilhos e Reflexos Estelares (Sparkles / Glints) -->
+                    <span class="disco-sparkle sparkle-1">✦</span>
+                    <span class="disco-sparkle sparkle-2">✦</span>
+                    <span class="disco-sparkle sparkle-3">✦</span>
+                    <span class="disco-sparkle sparkle-4">✦</span>
+                </div>
+            </div>
         </div>
     </main>
 
@@ -1102,6 +1269,33 @@
                 floatingPill.classList.remove('minimized');
                 reopenPill.classList.remove('visible');
             });
+        }
+
+        // ========================================================
+        // ANIMAÇÃO DO GLOBO DE FESTA NA SEÇÃO OPEN BAR
+        // Desce suavemente e balança projetando feixes de luz
+        // ========================================================
+        const discoContainer = document.getElementById('disco-ball-container');
+        if (discoContainer && 'IntersectionObserver' in window) {
+            const discoObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        discoContainer.classList.add('active');
+                    } else {
+                        const rect = entry.boundingClientRect;
+                        // Se saiu do campo de visão (acima ou abaixo), desativa suavemente
+                        if (rect.top > window.innerHeight || rect.bottom < 0) {
+                            discoContainer.classList.remove('active');
+                        }
+                    }
+                });
+            }, {
+                root: null,
+                threshold: 0.1,
+                rootMargin: '120px 0px 120px 0px'
+            });
+
+            discoObserver.observe(discoContainer);
         }
     </script>
 </body>

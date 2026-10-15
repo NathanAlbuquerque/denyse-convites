@@ -364,48 +364,83 @@
         }
 
         /* ========================================================
-           CARROSSEL 3D ESPIRAL / ORBITAL MODERNO
+           CARROSSEL 3D ROLLING GALLERY & CILINDRO ESFÉRICO (REACTBITS)
            ======================================================== */
         .carousel-outer {
             width: 100%;
-            max-width: 980px;
+            max-width: 1080px;
             position: relative;
-            margin-bottom: 40px;
+            margin-bottom: 25px;
             perspective: 1200px;
             perspective-origin: 50% 50%;
+            user-select: none;
+            touch-action: pan-y;
         }
 
         .carousel-stage {
             position: relative;
             width: 100%;
-            height: 520px;
+            height: 540px;
             display: flex;
             justify-content: center;
             align-items: center;
             transform-style: preserve-3d;
+            cursor: grab;
         }
 
-        /* Cada Card em 3D Orbit / Spiral */
+        .carousel-stage:active,
+        .carousel-stage.is-dragging {
+            cursor: grabbing;
+        }
+
+        /* O cilindro / anel 3D rotativo */
+        .carousel-cylinder {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transform-style: preserve-3d;
+            will-change: transform;
+        }
+
+        /* Cada Card no cilindro 3D esférico */
         .carousel-card {
             position: absolute;
-            width: min(440px, 88vw);
+            width: min(390px, 84vw);
             background: linear-gradient(160deg, rgba(28, 22, 26, 0.94), rgba(16, 12, 15, 0.98));
             border: 1px solid rgba(255, 255, 255, 0.12);
             border-radius: 26px;
-            padding: 36px 32px;
+            padding: 34px 30px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            min-height: 480px;
-            box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.8);
-            transition: transform 0.65s cubic-bezier(0.23, 1, 0.32, 1),
-                        opacity 0.5s ease,
-                        filter 0.5s ease,
-                        border-color 0.4s ease,
-                        box-shadow 0.4s ease;
+            min-height: 470px;
+            box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.85);
+            transform-style: preserve-3d;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            transition: border-color 0.4s ease, box-shadow 0.4s ease;
             cursor: pointer;
-            user-select: none;
             overflow: hidden;
+            will-change: transform, opacity, filter;
+        }
+
+        /* Reflexo especular dinâmico que segue o ponteiro */
+        .carousel-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                circle 240px at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                rgba(254, 240, 138, 0.14),
+                transparent 70%
+            );
+            pointer-events: none;
+            border-radius: 26px;
+            opacity: 0.85;
+            transition: opacity 0.3s ease;
         }
 
         .carousel-card::before {
@@ -422,44 +457,11 @@
             pointer-events: none;
         }
 
-        /* Estado: Ativo (Centro frontal) */
-        .carousel-card.is-active {
-            transform: translate3d(0, 0, 90px) rotateY(0deg) scale(1.04);
-            opacity: 1;
-            filter: blur(0px);
-            z-index: 20;
-            border-color: rgba(212, 175, 55, 0.45);
-            box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.9),
-                        0 0 45px rgba(212, 175, 55, 0.2);
-            cursor: default;
-        }
-
-        /* Estado: Lado Direito (Órbita / Espiral descendo levemente) */
-        .carousel-card.is-next {
-            transform: translate3d(240px, 22px, -110px) rotateY(-26deg) scale(0.88);
-            opacity: 0.62;
-            filter: blur(0.6px);
-            z-index: 10;
-        }
-
-        .carousel-card.is-next:hover {
-            opacity: 0.85;
-            filter: blur(0px);
-            transform: translate3d(250px, 16px, -70px) rotateY(-20deg) scale(0.91);
-        }
-
-        /* Estado: Lado Esquerdo (Órbita / Espiral subindo levemente) */
-        .carousel-card.is-prev {
-            transform: translate3d(-240px, -22px, -110px) rotateY(26deg) scale(0.88);
-            opacity: 0.62;
-            filter: blur(0.6px);
-            z-index: 10;
-        }
-
-        .carousel-card.is-prev:hover {
-            opacity: 0.85;
-            filter: blur(0px);
-            transform: translate3d(-250px, -16px, -70px) rotateY(20deg) scale(0.91);
+        /* Destaque frontal do card focado */
+        .carousel-card.is-focused {
+            border-color: rgba(212, 175, 55, 0.55);
+            box-shadow: 0 30px 75px -15px rgba(0, 0, 0, 0.95),
+                        0 0 50px rgba(212, 175, 55, 0.22);
         }
 
         /* Conteúdo Interno do Card */
@@ -654,6 +656,28 @@
             box-shadow: 0 0 14px rgba(212, 175, 55, 0.6);
         }
 
+        .carousel-hint {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 12.5px;
+            color: var(--text-muted);
+            margin-top: 16px;
+            letter-spacing: 0.02em;
+        }
+
+        .carousel-hint span {
+            color: var(--gold);
+            font-size: 15px;
+            animation: hintPulse 2.4s ease-in-out infinite;
+        }
+
+        @keyframes hintPulse {
+            0%, 100% { transform: scale(1); opacity: 0.6; }
+            50% { transform: scale(1.2); opacity: 1; color: var(--gold-light); }
+        }
+
         .footer {
             padding: 36px 24px;
             text-align: center;
@@ -676,17 +700,11 @@
                 font-size: 2rem;
             }
             .carousel-stage {
-                height: 540px;
+                height: 500px;
             }
             .carousel-card {
-                padding: 28px 22px;
-                min-height: 460px;
-            }
-            .carousel-card.is-next {
-                transform: translate3d(70px, 15px, -80px) rotateY(-18deg) scale(0.85);
-            }
-            .carousel-card.is-prev {
-                transform: translate3d(-70px, -15px, -80px) rotateY(18deg) scale(0.85);
+                padding: 26px 20px;
+                min-height: 440px;
             }
             .pin-box {
                 width: 42px;
@@ -767,103 +785,261 @@
             </section>
 
             <!-- ========================================================
-                 CARROSSEL 3D ESPIRAL / ORBITAL
+                 CARROSSEL 3D ROLLING GALLERY (CILINDRO ESFÉRICO REACTBITS)
                  ======================================================== -->
             <div class="carousel-outer" id="carousel-outer">
                 <div class="carousel-stage" id="carousel-stage">
-                    
-                    <!-- Card 1: Dra. Mylena Gomes -->
-                    <article class="carousel-card is-active" data-index="0" onclick="handleCardClick(0)">
-                        <div class="card-top">
-                            <span class="project-badge">
-                                <span class="badge-dot"></span>
-                                Convite Ativo
-                            </span>
-                            <div class="card-seal-icon" title="Selo Oficial MG">
-                                <img src="/dra-mylena-gomes/assets/selo.png" alt="Selo Dra. Mylena Gomes">
+                    <div class="carousel-cylinder" id="carousel-cylinder">
+                        
+                        <!-- Card 0: Dra. Mylena Gomes -->
+                        <article class="carousel-card is-focused" data-index="0" onclick="handleCardClick(0)">
+                            <div class="card-top">
+                                <span class="project-badge">
+                                    <span class="badge-dot"></span>
+                                    Convite Ativo
+                                </span>
+                                <div class="card-seal-icon" title="Selo Oficial MG">
+                                    <img src="/dra-mylena-gomes/assets/selo.png" alt="Selo Dra. Mylena Gomes">
+                                </div>
                             </div>
-                        </div>
 
-                        <div class="card-body">
-                            <h3 class="project-title">Dra. Mylena Gomes</h3>
-                            <div class="project-course">
-                                <span>🦷 Odontologia</span>
-                                <span>&bull;</span>
-                                <span>22 Jan 2027</span>
+                            <div class="card-body">
+                                <h3 class="project-title">Dra. Mylena Gomes</h3>
+                                <div class="project-course">
+                                    <span>🦷 Odontologia</span>
+                                    <span>&bull;</span>
+                                    <span>22 Jan 2027</span>
+                                </div>
+                                <p class="project-desc">Convite interativo de formatura com abertura realista de envelope, selo de cera, trilha sonora oficial de fundo (Coldplay) e confirmação de presença via WhatsApp.</p>
+                                
+                                <div class="feature-pills">
+                                    <span class="feature-pill">✉️ Envelope Interativo</span>
+                                    <span class="feature-pill">🎵 Trilha Sonora</span>
+                                    <span class="feature-pill">📍 Google Maps</span>
+                                    <span class="feature-pill">⏱️ Contagem Regressiva</span>
+                                </div>
                             </div>
-                            <p class="project-desc">Convite interativo de formatura com abertura realista de envelope, selo de cera, trilha sonora oficial de fundo e confirmação de presença via WhatsApp.</p>
-                            
-                            <div class="feature-pills">
-                                <span class="feature-pill">✉️ Envelope Interativo</span>
-                                <span class="feature-pill">🎵 Trilha Sonora</span>
-                                <span class="feature-pill">📍 Google Maps</span>
-                                <span class="feature-pill">⏱️ Contagem Regressiva</span>
+
+                            <div class="card-footer">
+                                <span class="route-label">/dra-mylena-gomes</span>
+                                <a href="/dra-mylena-gomes" class="cta-btn" onclick="event.stopPropagation()">
+                                    Acessar Convite
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                                </a>
                             </div>
-                        </div>
+                        </article>
 
-                        <div class="card-footer">
-                            <span class="route-label">/dra-mylena-gomes</span>
-                            <a href="/dra-mylena-gomes" class="cta-btn" onclick="event.stopPropagation()">
-                                Acessar Convite
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                            </a>
-                        </div>
-                    </article>
-
-                    <!-- Card 2: Dra. Emilly Victoria -->
-                    <article class="carousel-card is-next" data-index="1" onclick="handleCardClick(1)">
-                        <div class="card-top">
-                            <span class="project-badge">
-                                <span class="badge-dot"></span>
-                                Convite Ativo
-                            </span>
-                            <div class="card-seal-icon" title="Selo Oficial EV">
-                                <img src="/dra-emilly-victoria/assets/selo.png" alt="Selo Dra. Emilly Victoria">
+                        <!-- Card 1: Dra. Emilly Victoria -->
+                        <article class="carousel-card" data-index="1" onclick="handleCardClick(1)">
+                            <div class="card-top">
+                                <span class="project-badge">
+                                    <span class="badge-dot"></span>
+                                    Convite Ativo
+                                </span>
+                                <div class="card-seal-icon" title="Selo Oficial EV">
+                                    <img src="/dra-emilly-victoria/assets/selo.png" alt="Selo Dra. Emilly Victoria">
+                                </div>
                             </div>
-                        </div>
 
-                        <div class="card-body">
-                            <h3 class="project-title">Dra. Emilly Victoria</h3>
-                            <div class="project-course">
-                                <span>⚖️ Direito</span>
-                                <span>&bull;</span>
-                                <span>10 Fev 2027</span>
+                            <div class="card-body">
+                                <h3 class="project-title">Dra. Emilly Victoria</h3>
+                                <div class="project-course">
+                                    <span>🩺 Medicina</span>
+                                    <span>&bull;</span>
+                                    <span>10 Fev 2027</span>
+                                </div>
+                                <p class="project-desc">Convite oficial com abertura animada de envelope, rompimento realista da faixa dourada e do selo de cera EV, música de fundo e mapa interativo.</p>
+                                
+                                <div class="feature-pills">
+                                    <span class="feature-pill">🎗️ Faixa Animada</span>
+                                    <span class="feature-pill">🎵 João Gomes - Trilha</span>
+                                    <span class="feature-pill">📍 New Palace</span>
+                                    <span class="feature-pill">⏱️ Cronômetro Ao Vivo</span>
+                                </div>
                             </div>
-                            <p class="project-desc">Convite oficial com abertura animada de envelope, rompimento realista da faixa dourada e do selo de cera EV, música de fundo e mapa interativo.</p>
-                            
-                            <div class="feature-pills">
-                                <span class="feature-pill">🎗️ Faixa Animada</span>
-                                <span class="feature-pill">🎵 João Gomes - Trilha</span>
-                                <span class="feature-pill">📍 New Palace</span>
-                                <span class="feature-pill">⏱️ Cronômetro Ao Vivo</span>
+
+                            <div class="card-footer">
+                                <span class="route-label">/dra-emilly-victoria</span>
+                                <a href="/dra-emilly-victoria" class="cta-btn" onclick="event.stopPropagation()">
+                                    Acessar Convite
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                                </a>
                             </div>
-                        </div>
+                        </article>
 
-                        <div class="card-footer">
-                            <span class="route-label">/dra-emilly-victoria</span>
-                            <a href="/dra-emilly-victoria" class="cta-btn" onclick="event.stopPropagation()">
-                                Acessar Convite
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                            </a>
-                        </div>
-                    </article>
+                        <!-- Card 2: Dra. Mylena Gomes -->
+                        <article class="carousel-card" data-index="2" onclick="handleCardClick(2)">
+                            <div class="card-top">
+                                <span class="project-badge">
+                                    <span class="badge-dot"></span>
+                                    Convite Ativo
+                                </span>
+                                <div class="card-seal-icon" title="Selo Oficial MG">
+                                    <img src="/dra-mylena-gomes/assets/selo.png" alt="Selo Dra. Mylena Gomes">
+                                </div>
+                            </div>
 
+                            <div class="card-body">
+                                <h3 class="project-title">Dra. Mylena Gomes</h3>
+                                <div class="project-course">
+                                    <span>🦷 Odontologia</span>
+                                    <span>&bull;</span>
+                                    <span>22 Jan 2027</span>
+                                </div>
+                                <p class="project-desc">Convite interativo de formatura com abertura realista de envelope, selo de cera, trilha sonora oficial de fundo (Coldplay) e confirmação de presença via WhatsApp.</p>
+                                
+                                <div class="feature-pills">
+                                    <span class="feature-pill">✉️ Envelope Interativo</span>
+                                    <span class="feature-pill">🎵 Trilha Sonora</span>
+                                    <span class="feature-pill">📍 Google Maps</span>
+                                    <span class="feature-pill">⏱️ Contagem Regressiva</span>
+                                </div>
+                            </div>
+
+                            <div class="card-footer">
+                                <span class="route-label">/dra-mylena-gomes</span>
+                                <a href="/dra-mylena-gomes" class="cta-btn" onclick="event.stopPropagation()">
+                                    Acessar Convite
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                                </a>
+                            </div>
+                        </article>
+
+                        <!-- Card 3: Dra. Emilly Victoria -->
+                        <article class="carousel-card" data-index="3" onclick="handleCardClick(3)">
+                            <div class="card-top">
+                                <span class="project-badge">
+                                    <span class="badge-dot"></span>
+                                    Convite Ativo
+                                </span>
+                                <div class="card-seal-icon" title="Selo Oficial EV">
+                                    <img src="/dra-emilly-victoria/assets/selo.png" alt="Selo Dra. Emilly Victoria">
+                                </div>
+                            </div>
+
+                            <div class="card-body">
+                                <h3 class="project-title">Dra. Emilly Victoria</h3>
+                                <div class="project-course">
+                                    <span>🩺 Medicina</span>
+                                    <span>&bull;</span>
+                                    <span>10 Fev 2027</span>
+                                </div>
+                                <p class="project-desc">Convite oficial com abertura animada de envelope, rompimento realista da faixa dourada e do selo de cera EV, música de fundo e mapa interativo.</p>
+                                
+                                <div class="feature-pills">
+                                    <span class="feature-pill">🎗️ Faixa Animada</span>
+                                    <span class="feature-pill">🎵 João Gomes - Trilha</span>
+                                    <span class="feature-pill">📍 New Palace</span>
+                                    <span class="feature-pill">⏱️ Cronômetro Ao Vivo</span>
+                                </div>
+                            </div>
+
+                            <div class="card-footer">
+                                <span class="route-label">/dra-emilly-victoria</span>
+                                <a href="/dra-emilly-victoria" class="cta-btn" onclick="event.stopPropagation()">
+                                    Acessar Convite
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                                </a>
+                            </div>
+                        </article>
+
+                        <!-- Card 4: Dra. Mylena Gomes -->
+                        <article class="carousel-card" data-index="4" onclick="handleCardClick(4)">
+                            <div class="card-top">
+                                <span class="project-badge">
+                                    <span class="badge-dot"></span>
+                                    Convite Ativo
+                                </span>
+                                <div class="card-seal-icon" title="Selo Oficial MG">
+                                    <img src="/dra-mylena-gomes/assets/selo.png" alt="Selo Dra. Mylena Gomes">
+                                </div>
+                            </div>
+
+                            <div class="card-body">
+                                <h3 class="project-title">Dra. Mylena Gomes</h3>
+                                <div class="project-course">
+                                    <span>🦷 Odontologia</span>
+                                    <span>&bull;</span>
+                                    <span>22 Jan 2027</span>
+                                </div>
+                                <p class="project-desc">Convite interativo de formatura com abertura realista de envelope, selo de cera, trilha sonora oficial de fundo (Coldplay) e confirmação de presença via WhatsApp.</p>
+                                
+                                <div class="feature-pills">
+                                    <span class="feature-pill">✉️ Envelope Interativo</span>
+                                    <span class="feature-pill">🎵 Trilha Sonora</span>
+                                    <span class="feature-pill">📍 Google Maps</span>
+                                    <span class="feature-pill">⏱️ Contagem Regressiva</span>
+                                </div>
+                            </div>
+
+                            <div class="card-footer">
+                                <span class="route-label">/dra-mylena-gomes</span>
+                                <a href="/dra-mylena-gomes" class="cta-btn" onclick="event.stopPropagation()">
+                                    Acessar Convite
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                                </a>
+                            </div>
+                        </article>
+
+                        <!-- Card 5: Dra. Emilly Victoria -->
+                        <article class="carousel-card" data-index="5" onclick="handleCardClick(5)">
+                            <div class="card-top">
+                                <span class="project-badge">
+                                    <span class="badge-dot"></span>
+                                    Convite Ativo
+                                </span>
+                                <div class="card-seal-icon" title="Selo Oficial EV">
+                                    <img src="/dra-emilly-victoria/assets/selo.png" alt="Selo Dra. Emilly Victoria">
+                                </div>
+                            </div>
+
+                            <div class="card-body">
+                                <h3 class="project-title">Dra. Emilly Victoria</h3>
+                                <div class="project-course">
+                                    <span>🩺 Medicina</span>
+                                    <span>&bull;</span>
+                                    <span>10 Fev 2027</span>
+                                </div>
+                                <p class="project-desc">Convite oficial com abertura animada de envelope, rompimento realista da faixa dourada e do selo de cera EV, música de fundo e mapa interativo.</p>
+                                
+                                <div class="feature-pills">
+                                    <span class="feature-pill">🎗️ Faixa Animada</span>
+                                    <span class="feature-pill">🎵 João Gomes - Trilha</span>
+                                    <span class="feature-pill">📍 New Palace</span>
+                                    <span class="feature-pill">⏱️ Cronômetro Ao Vivo</span>
+                                </div>
+                            </div>
+
+                            <div class="card-footer">
+                                <span class="route-label">/dra-emilly-victoria</span>
+                                <a href="/dra-emilly-victoria" class="cta-btn" onclick="event.stopPropagation()">
+                                    Acessar Convite
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                                </a>
+                            </div>
+                        </article>
+
+                    </div>
                 </div>
 
                 <!-- Controles do Carrossel -->
                 <div class="carousel-controls">
-                    <button class="nav-btn" onclick="prevCard()" title="Projeto Anterior" aria-label="Projeto Anterior">
+                    <button class="nav-btn" onclick="prevCard()" title="Girar para o anterior" aria-label="Girar Anterior">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
                     </button>
 
                     <div class="carousel-dots" id="carousel-dots">
-                        <span class="dot-indicator active" onclick="goToCard(0)"></span>
-                        <span class="dot-indicator" onclick="goToCard(1)"></span>
+                        <span class="dot-indicator active" onclick="goToProject(0)" title="Dra. Mylena Gomes"></span>
+                        <span class="dot-indicator" onclick="goToProject(1)" title="Dra. Emilly Victoria"></span>
                     </div>
 
-                    <button class="nav-btn" onclick="nextCard()" title="Próximo Projeto" aria-label="Próximo Projeto">
+                    <button class="nav-btn" onclick="nextCard()" title="Girar para o próximo" aria-label="Girar Próximo">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
                     </button>
+                </div>
+
+                <div class="carousel-hint">
+                    <span>✦</span> Arraste para girar em 3D livremente ou use as setas
                 </div>
             </div>
         </main>
@@ -1001,54 +1177,241 @@
         }
 
         // ========================================================
-        // CARROSSEL 3D ESPIRAL / ORBITAL CONTROLLER
+        // CARROSSEL 3D ROLLING GALLERY & CILINDRO ESFÉRICO (REACTBITS)
+        // Rotação contínua, física de momentum, arrasto fluido e tilt reativo
         // ========================================================
-        let currentCardIndex = 0;
-        const cards = document.querySelectorAll('.carousel-card');
-        const dots = document.querySelectorAll('.dot-indicator');
+        const carouselStage = document.getElementById('carousel-stage');
+        const cylinder = document.getElementById('carousel-cylinder');
+        const cards = Array.from(document.querySelectorAll('.carousel-card'));
         const totalCards = cards.length;
+        const angleStep = 360 / totalCards; // 60 graus para 6 cards
 
-        function updateCarousel() {
-            cards.forEach((card, idx) => {
-                card.classList.remove('is-active', 'is-next', 'is-prev');
-                
-                if (idx === currentCardIndex) {
-                    card.classList.add('is-active');
-                } else if (idx === (currentCardIndex + 1) % totalCards) {
-                    card.classList.add('is-next');
+        let currentRotation = 0;
+        let velocity = 0;
+        let isDragging = false;
+        let hasMoved = false;
+        let startX = 0;
+        let lastX = 0;
+        let lastTime = 0;
+        let tiltX = 0;
+        let tiltZ = 0;
+        let targetTiltX = 0;
+        let targetTiltZ = 0;
+        let isHovering = false;
+        let animationFrameId = null;
+
+        function getRadius() {
+            return window.innerWidth < 768 ? 260 : 390;
+        }
+
+        // Posiciona cada card no anel cilíndrico / esférico 3D
+        function setupCards() {
+            const radius = getRadius();
+            cards.forEach((card, i) => {
+                const baseAngle = i * angleStep;
+                const rad = (baseAngle * Math.PI) / 180;
+                // Leve espiral / ondulação vertical esférica
+                const spiralY = Math.sin(rad) * 14;
+                card.dataset.baseAngle = baseAngle;
+                card.style.transform = `rotateY(${baseAngle}deg) translateZ(${radius}px) translateY(${spiralY}px)`;
+            });
+        }
+
+        setupCards();
+        window.addEventListener('resize', setupCards);
+
+        // Loop de Animação e Física (60/120 FPS Contínuo)
+        function animate() {
+            if (!isDragging) {
+                // Inércia de momentum com desaceleração exponencial
+                if (Math.abs(velocity) > 0.04) {
+                    currentRotation += velocity;
+                    velocity *= 0.93; // Atrito fluido
                 } else {
-                    card.classList.add('is-prev');
+                    // Atração elástica suave para alinhar o card frontal
+                    const snapAngle = Math.round(currentRotation / angleStep) * angleStep;
+                    currentRotation += (snapAngle - currentRotation) * 0.085;
+
+                    // Giro suave ambiente quando ocioso
+                    if (!isHovering && Math.abs(snapAngle - currentRotation) < 0.08) {
+                        currentRotation += 0.025;
+                    }
+                }
+            }
+
+            // Suavização do tilt 3D reativo ao cursor
+            tiltX += (targetTiltX - tiltX) * 0.08;
+            tiltZ += (targetTiltZ - tiltZ) * 0.08;
+
+            // Transforma o cilindro principal no espaço 3D
+            if (cylinder) {
+                cylinder.style.transform = `rotateX(${tiltX.toFixed(2)}deg) rotateZ(${tiltZ.toFixed(2)}deg) rotateY(${currentRotation.toFixed(2)}deg)`;
+            }
+
+            // Atualização contínua de profundidade, foco e opacidade
+            let closestIndex = 0;
+            let minDiff = Infinity;
+
+            cards.forEach((card, i) => {
+                const baseAngle = parseFloat(card.dataset.baseAngle || (i * angleStep));
+                // Ângulo relativo à câmera entre -180 e +180
+                const relAngle = ((baseAngle + currentRotation) % 360 + 540) % 360 - 180;
+                const absAngle = Math.abs(relAngle);
+
+                if (absAngle < minDiff) {
+                    minDiff = absAngle;
+                    closestIndex = i;
+                }
+
+                if (absAngle < 35) {
+                    // Card Frontal em Destaque
+                    card.classList.add('is-focused');
+                    card.style.opacity = '1';
+                    card.style.filter = 'blur(0px)';
+                    card.style.pointerEvents = 'auto';
+                    card.style.zIndex = '25';
+                } else if (absAngle < 95) {
+                    // Cards Laterais Flanqueando em Curva 3D
+                    card.classList.remove('is-focused');
+                    const flankOpacity = Math.max(0.62, 1 - (absAngle / 135));
+                    card.style.opacity = flankOpacity.toFixed(2);
+                    card.style.filter = 'blur(0.3px)';
+                    card.style.pointerEvents = 'auto';
+                    card.style.zIndex = '10';
+                } else {
+                    // Cards Traseiros no fundo do anel
+                    card.classList.remove('is-focused');
+                    card.style.opacity = '0.12';
+                    card.style.filter = 'blur(2px)';
+                    card.style.pointerEvents = 'none';
+                    card.style.zIndex = '1';
                 }
             });
 
+            // Atualiza indicadores de projeto (0: Mylena, 1: Emilly)
+            const activeProject = closestIndex % 2;
+            const dots = document.querySelectorAll('.dot-indicator');
             dots.forEach((dot, idx) => {
-                if (idx === currentCardIndex) {
+                if (idx === activeProject) {
                     dot.classList.add('active');
                 } else {
                     dot.classList.remove('active');
                 }
             });
+
+            animationFrameId = requestAnimationFrame(animate);
+        }
+
+        animationFrameId = requestAnimationFrame(animate);
+
+        // ========================================================
+        // INTERATIVIDADE: ARRASTO COM MOUSE / TOUCH & TILT REATIVO
+        // ========================================================
+        if (carouselStage) {
+            carouselStage.addEventListener('pointerdown', (e) => {
+                isDragging = true;
+                hasMoved = false;
+                startX = e.clientX;
+                lastX = e.clientX;
+                lastTime = performance.now();
+                velocity = 0;
+                carouselStage.classList.add('is-dragging');
+                try {
+                    carouselStage.setPointerCapture(e.pointerId);
+                } catch (_) {}
+            });
+
+            carouselStage.addEventListener('pointermove', (e) => {
+                const rect = carouselStage.getBoundingClientRect();
+                const centerX = rect.left + rect.width / 2;
+                const centerY = rect.top + rect.height / 2;
+
+                // Tilt 3D reativo acompanhando o cursor
+                targetTiltX = ((e.clientY - centerY) / (rect.height / 2)) * -6.5;
+                targetTiltZ = ((e.clientX - centerX) / (rect.width / 2)) * 3.5;
+
+                // Brilho especular no vidro de cada card
+                cards.forEach(card => {
+                    const cRect = card.getBoundingClientRect();
+                    const mouseX = e.clientX - cRect.left;
+                    const mouseY = e.clientY - cRect.top;
+                    card.style.setProperty('--mouse-x', `${mouseX}px`);
+                    card.style.setProperty('--mouse-y', `${mouseY}px`);
+                });
+
+                if (!isDragging) return;
+
+                const now = performance.now();
+                const deltaX = e.clientX - lastX;
+                const dt = Math.max(1, now - lastTime);
+
+                if (Math.abs(e.clientX - startX) > 6) {
+                    hasMoved = true;
+                }
+
+                const sensitivity = window.innerWidth < 768 ? 0.32 : 0.22;
+                currentRotation += deltaX * sensitivity;
+                velocity = (deltaX / dt) * 12;
+
+                lastX = e.clientX;
+                lastTime = now;
+            });
+
+            function endDrag(e) {
+                if (!isDragging) return;
+                isDragging = false;
+                carouselStage.classList.remove('is-dragging');
+                try {
+                    carouselStage.releasePointerCapture(e.pointerId);
+                } catch (_) {}
+            }
+
+            carouselStage.addEventListener('pointerup', endDrag);
+            carouselStage.addEventListener('pointercancel', endDrag);
+
+            carouselStage.addEventListener('mouseenter', () => { isHovering = true; });
+            carouselStage.addEventListener('mouseleave', () => {
+                isHovering = false;
+                targetTiltX = 0;
+                targetTiltZ = 0;
+            });
+        }
+
+        // Clique em card traz suavemente para o centro
+        function handleCardClick(index) {
+            if (hasMoved) return; // Se foi gesto de arrasto, ignora clique
+            const baseAngle = parseFloat(cards[index].dataset.baseAngle || (index * angleStep));
+            const relAngle = ((baseAngle + currentRotation) % 360 + 540) % 360 - 180;
+            currentRotation -= relAngle;
+            velocity = 0;
         }
 
         function nextCard() {
-            currentCardIndex = (currentCardIndex + 1) % totalCards;
-            updateCarousel();
+            currentRotation -= angleStep;
+            velocity = 0;
         }
 
         function prevCard() {
-            currentCardIndex = (currentCardIndex - 1 + totalCards) % totalCards;
-            updateCarousel();
+            currentRotation += angleStep;
+            velocity = 0;
         }
 
-        function goToCard(idx) {
-            currentCardIndex = idx;
-            updateCarousel();
-        }
-
-        function handleCardClick(idx) {
-            if (idx !== currentCardIndex) {
-                goToCard(idx);
-            }
+        function goToProject(projectIndex) {
+            let bestDiff = Infinity;
+            let targetCardAngle = 0;
+            cards.forEach((card, i) => {
+                if (i % 2 === projectIndex) {
+                    const baseAngle = parseFloat(card.dataset.baseAngle || (i * angleStep));
+                    const relAngle = ((baseAngle + currentRotation) % 360 + 540) % 360 - 180;
+                    if (Math.abs(relAngle) < bestDiff) {
+                        bestDiff = Math.abs(relAngle);
+                        targetCardAngle = baseAngle;
+                    }
+                }
+            });
+            const rel = ((targetCardAngle + currentRotation) % 360 + 540) % 360 - 180;
+            currentRotation -= rel;
+            velocity = 0;
         }
 
         // Suporte a teclado
@@ -1057,33 +1420,6 @@
             if (e.key === 'ArrowRight') nextCard();
             if (e.key === 'ArrowLeft') prevCard();
         });
-
-        // Suporte a toque / swipe em telas mobile
-        let touchStartX = 0;
-        let touchEndX = 0;
-        const carouselStage = document.getElementById('carousel-stage');
-
-        if (carouselStage) {
-            carouselStage.addEventListener('touchstart', (e) => {
-                touchStartX = e.changedTouches[0].screenX;
-            }, { passive: true });
-
-            carouselStage.addEventListener('touchend', (e) => {
-                touchEndX = e.changedTouches[0].screenX;
-                handleSwipe();
-            }, { passive: true });
-        }
-
-        function handleSwipe() {
-            const diff = touchEndX - touchStartX;
-            if (Math.abs(diff) > 40) {
-                if (diff < 0) {
-                    nextCard();
-                } else {
-                    prevCard();
-                }
-            }
-        }
     </script>
 </body>
 </html>
