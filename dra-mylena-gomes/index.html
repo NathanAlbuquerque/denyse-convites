@@ -330,16 +330,16 @@
         /* Posições dos Botões no convite.png (w=808, h=8000) */
         .hotspot-location {
             left: 24.63%;
-            top: 20.725%;
-            width: 50.62%;
-            height: 0.525%;
+            top: 20.21%;
+            width: 50.74%;
+            height: 0.50%;
         }
 
         .hotspot-rsvp {
             left: 24.63%;
-            top: 21.875%;
-            width: 50.62%;
-            height: 0.525%;
+            top: 21.36%;
+            width: 50.74%;
+            height: 0.50%;
         }
 
         /* ========================================================
@@ -349,7 +349,7 @@
             position: absolute;
             left: 6%;
             width: 88%;
-            top: 24.25%; /* Cobre perfeitamente o contador estático anterior */
+            top: 23.90%; /* Cobre perfeitamente o contador estático */
             background: #ffffff;
             border-radius: 12px;
             padding: 10px 8px 12px;
@@ -723,7 +723,7 @@
 <body class="envelope-closed">
 
     <!-- Trilha Sonora Oficial de Fundo -->
-    <audio id="bg-music" src="/dra-mylena-gomes/assets/som-de-fundo.mp3" preload="auto" loop></audio>
+    <audio id="bg-music" src="/dra-mylena-gomes/assets/a-sky-full-of-stars.mp3" preload="auto" loop></audio>
 
     <!-- Botão Flutuante de Controle de Trilha Sonora -->
     <button class="music-float-btn playing" id="music-float-btn" title="Pausar ou Tocar Música" aria-label="Controle de Trilha Sonora">
@@ -791,7 +791,7 @@
     <main class="site-container" id="site-container">
         <div class="convite-wrapper">
             <!-- Imagem Contínua de Alta Fidelidade do Convite Oficial -->
-            <img src="/dra-mylena-gomes/assets/convite.png" alt="Convite de Formatura - Dra. Mylena Gomes" class="convite-img" loading="eager" decoding="async">
+            <img src="/dra-mylena-gomes/assets/convite.png?v=2" alt="Convite de Formatura - Dra. Mylena Gomes" class="convite-img" loading="eager" decoding="async">
 
             <!-- Botão Real 1: ACESSE A LOCALIZAÇÃO (Google Maps) -->
             <a href="https://maps.app.goo.gl/YeKuh9VDvfhm26b68" 
@@ -1015,9 +1015,9 @@
 
         // ========================================================
         // CRONÔMETRO REGRESSIVO EM TEMPO REAL (Cloud Soft)
-        // Data Alvo: 22 de Janeiro de 2027 às 19:30 (GMT-03:00)
+        // Data Alvo: 22 de Janeiro de 2027 às 20:00 (GMT-03:00)
         // ========================================================
-        const targetEventDate = new Date('2027-01-22T19:30:00-03:00').getTime();
+        const targetEventDate = new Date('2027-01-22T20:00:00-03:00').getTime();
 
         function updateCountdown() {
             const now = new Date().getTime();

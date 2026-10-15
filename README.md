@@ -11,8 +11,8 @@ Plataforma de apresentação, homologação e experiência imersiva de convites 
 - **Experiência Interativa**:
   - Envelope digital com lacre de cera personalizado.
   - Animação de quebra de lacre com abertura realista e transição fluida para o convite completo.
-  - Trilha sonora integrada com reprodução automática ao abrir e controles de áudio (botão flutuante com ondas sonoras douradas).
-  - Contador regressivo dinâmico para a data do evento (22/01/2027) com degradê vertical (#7e0000 – #bd0e0e – #7e0000) e tipografia Cloud Soft sobre base de proteção visual.
+  - Trilha sonora integrada (*A Sky Full of Stars — Coldplay*) com reprodução automática ao abrir e controles de áudio (botão flutuante com ondas sonoras douradas).
+  - Contador regressivo dinâmico para a data do evento (22/01/2027 às 20h) com degradê vertical (#7e0000 – #bd0e0e – #7e0000) e tipografia Cloud Soft sobre base de proteção visual.
   - Botões de ação direta: Confirmação de Presença via WhatsApp ((98) 98888-9333), Localização via Google Maps, Adicionar ao Calendário e Manual do Convidado.
 
 ### 2. Dra. Emilly Victoria — Medicina
