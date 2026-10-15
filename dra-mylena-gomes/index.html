@@ -28,9 +28,9 @@
     <meta name="twitter:description" content="Você é nosso convidado de honra para a formatura. Toque para abrir o envelope interativo.">
     <meta name="twitter:image" content="https://denyse-convites.vercel.app/dra-mylena-gomes/og-image.jpg">
 
-    <!-- Ícones e Favicon Oficial -->
-    <link rel="icon" type="image/png" href="/dra-mylena-gomes/favicon.png">
-    <link rel="apple-touch-icon" href="/dra-mylena-gomes/favicon.png">
+    <!-- Ícones e Favicon Oficial (Selo de Cera Oficial) -->
+    <link rel="icon" type="image/png" href="/dra-mylena-gomes/assets/selo.png">
+    <link rel="apple-touch-icon" href="/dra-mylena-gomes/assets/selo.png">
     <meta name="theme-color" content="#56070d">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
@@ -39,20 +39,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Preload dos Quadros de Animação da Dra. Mylena Dançando -->
-    <link rel="preload" as="image" href="/dra-mylena-gomes/assets/mylena-dance-1.png">
-    <link rel="preload" as="image" href="/dra-mylena-gomes/assets/mylena-dance-2.png">
-    <link rel="preload" as="image" href="/dra-mylena-gomes/assets/mylena-dance-3.png">
-    <link rel="preload" as="image" href="/dra-mylena-gomes/assets/mylena-dance-4.png">
-
-    <!-- Preload dos Itens Flutuantes de Comida e Bebida -->
-    <link rel="preload" as="image" href="/dra-mylena-gomes/assets/open-food-1.png">
-    <link rel="preload" as="image" href="/dra-mylena-gomes/assets/open-food-2.png">
-    <link rel="preload" as="image" href="/dra-mylena-gomes/assets/open-food-3.png">
-    <link rel="preload" as="image" href="/dra-mylena-gomes/assets/open-food-4.png">
-    <link rel="preload" as="image" href="/dra-mylena-gomes/assets/open-bar-1.png">
-    <link rel="preload" as="image" href="/dra-mylena-gomes/assets/open-bar-2.png">
-    <link rel="preload" as="image" href="/dra-mylena-gomes/assets/open-bar-3.png">
+    <!-- Preload Prioritário dos Elementos Above-the-Fold (Envelope e Selo) -->
+    <link rel="preload" as="image" href="/dra-mylena-gomes/assets/envelope.png">
+    <link rel="preload" as="image" href="/dra-mylena-gomes/assets/selo.png">
 
     <style>
         /* Fonte Cloud Soft Oficial */
@@ -92,12 +81,16 @@
             background-color: var(--bg-outer);
             color: var(--text-light);
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow-x: hidden;
+            width: 100%;
         }
 
         body {
             min-height: 100vh;
             min-height: 100dvh;
             overflow-x: hidden;
+            width: 100%;
+            max-width: 100vw;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -108,10 +101,13 @@
             overflow: hidden;
             height: 100vh;
             height: 100dvh;
+            width: 100%;
         }
 
         body.envelope-opened {
             overflow-y: auto;
+            overflow-x: hidden;
+            width: 100%;
             height: auto;
         }
 
@@ -432,15 +428,15 @@
         }
 
         /* ========================================================
-           GLOBO DE FESTA & ILUMINAÇÃO ATMOSFÉRICA REALISTA
+           GLOBO DE FESTA & FEIXES DE LUZ DOURADOS (Seção Open Bar)
            ======================================================== */
         .disco-ball-container {
             position: absolute;
             left: 50%;
-            top: 59.80%;
-            width: 17%;
-            max-width: 145px;
-            transform: translate3d(-50%, -150px, 0);
+            top: 58.70%;
+            width: 16%;
+            max-width: 138px;
+            transform: translate3d(-50%, -140px, 0);
             opacity: 0;
             pointer-events: none;
             z-index: 30;
@@ -453,39 +449,21 @@
             opacity: 1;
         }
 
-        /* Ponto de Suspensão com Balanço Pendular Rápido e Haste/Corrente Longa */
+        /* Ponto de Suspensão com Balanço Pendular Rápido e Natural */
         .disco-ball-pivot {
             position: relative;
             width: 100%;
             transform-origin: 50% 0%;
-            animation: discoSwing 1.5s ease-in-out infinite alternate;
+            animation: discoSwing 1.4s ease-in-out infinite alternate;
         }
 
         @keyframes discoSwing {
             0% {
-                transform: rotate(-8deg);
+                transform: rotate(-7.5deg);
             }
             100% {
-                transform: rotate(8deg);
+                transform: rotate(7.5deg);
             }
-        }
-
-        /* Haste / Corrente Metálica Dourada Estendida */
-        .disco-chain {
-            width: 3.5px;
-            height: 65px;
-            margin: 0 auto -8px;
-            background: repeating-linear-gradient(
-                180deg,
-                #d4af37 0px,
-                #fef08a 4px,
-                #855b14 8px,
-                #e2e8f0 12px
-            );
-            box-shadow: 0 0 8px rgba(212, 175, 55, 0.4);
-            border-radius: 2px;
-            position: relative;
-            z-index: 2;
         }
 
         .disco-ball-img {
@@ -493,131 +471,87 @@
             height: auto;
             display: block;
             filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.35))
-                    drop-shadow(0 0 18px rgba(254, 240, 138, 0.35));
+                    drop-shadow(0 0 16px rgba(254, 240, 138, 0.35));
             user-select: none;
             position: relative;
             z-index: 3;
         }
 
-        /* Brilhos Cintilantes Especulares (Sparkles) no Globo */
-        .disco-sparkle {
+        /* Feixes de Luz Rotativos e Aura de Balada Dourada (Versão 1 Original) */
+        .disco-light-aura {
             position: absolute;
-            font-size: 14px;
-            pointer-events: none;
-            opacity: 0;
-            z-index: 4;
-            animation: discoSparkle 1.8s ease-in-out infinite;
-        }
-
-        .sparkle-1 { top: 58%; left: 34%; animation-delay: 0.1s; color: #fef08a; text-shadow: 0 0 10px #f59e0b, 0 0 20px #d4af37; }
-        .sparkle-2 { top: 72%; left: 63%; animation-delay: 0.5s; font-size: 16px; color: #ffffff; text-shadow: 0 0 12px #ffffff, 0 0 22px #fef08a; }
-        .sparkle-3 { top: 82%; left: 40%; animation-delay: 1.0s; font-size: 12px; color: #fde047; text-shadow: 0 0 10px #eab308, 0 0 18px #ca8a04; }
-        .sparkle-4 { top: 64%; left: 68%; animation-delay: 1.4s; font-size: 15px; color: #fed7aa; text-shadow: 0 0 10px #f97316, 0 0 20px #ea580c; }
-
-        @keyframes discoSparkle {
-            0%, 100% {
-                opacity: 0;
-                transform: scale(0.2) rotate(0deg);
-            }
-            50% {
-                opacity: 1;
-                transform: scale(1.35) rotate(45deg);
-            }
-        }
-
-        /* Feixes de Luz Volumétricos Naturais (Sem Máscara Circular) */
-        .disco-lights-system {
-            position: absolute;
-            top: 45%;
+            top: 70%;
             left: 50%;
-            transform: translate(-50%, -15%);
-            width: 100vw;
-            max-width: 600px;
-            height: 480px;
+            width: min(92vw, 440px);
+            height: min(92vw, 440px);
+            max-width: 100%;
+            transform: translate(-50%, -50%);
             pointer-events: none;
             z-index: -1;
             opacity: 0;
             transition: opacity 0.8s ease;
         }
 
-        .disco-ball-container.active .disco-lights-system {
+        .disco-ball-container.active .disco-light-aura {
             opacity: 1;
         }
 
-        .disco-beam {
+        /* Feixes de Luz Dourados e Brilhantes */
+        .disco-light-beams {
             position: absolute;
-            top: 0;
-            pointer-events: none;
-            transform-origin: 50% 0%;
-            filter: blur(16px);
+            inset: 0;
+            border-radius: 50%;
+            background: conic-gradient(
+                from 0deg,
+                transparent 0deg,
+                rgba(212, 175, 55, 0.35) 12deg,
+                transparent 22deg,
+                transparent 45deg,
+                rgba(254, 240, 138, 0.45) 55deg,
+                transparent 68deg,
+                transparent 90deg,
+                rgba(212, 175, 55, 0.32) 102deg,
+                transparent 114deg,
+                transparent 135deg,
+                rgba(251, 191, 36, 0.4) 146deg,
+                transparent 158deg,
+                transparent 180deg,
+                rgba(254, 240, 138, 0.5) 192deg,
+                transparent 204deg,
+                transparent 225deg,
+                rgba(212, 175, 55, 0.35) 236deg,
+                transparent 248deg,
+                transparent 270deg,
+                rgba(254, 240, 138, 0.45) 282deg,
+                transparent 294deg,
+                transparent 315deg,
+                rgba(212, 175, 55, 0.38) 327deg,
+                transparent 339deg
+            );
+            mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 20%, rgba(0, 0, 0, 0.4) 60%, transparent 85%);
+            -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 20%, rgba(0, 0, 0, 0.4) 60%, transparent 85%);
+            animation: rotateDiscoBeams 14s linear infinite;
         }
 
-        .beam-left {
-            left: 12%;
-            width: 150px;
-            height: 440px;
-            background: linear-gradient(160deg, rgba(254, 240, 138, 0.35) 0%, rgba(244, 114, 182, 0.18) 50%, transparent 88%);
-            animation: sweepBeamLeft 4.2s ease-in-out infinite alternate;
+        .disco-light-beams.beams-reverse {
+            animation: rotateDiscoBeamsReverse 20s linear infinite;
+            filter: blur(1px);
+            opacity: 0.75;
         }
 
-        .beam-center {
-            left: 50%;
-            transform: translateX(-50%);
-            width: 190px;
-            height: 460px;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(254, 240, 138, 0.24) 45%, rgba(165, 243, 252, 0.15) 70%, transparent 92%);
-            animation: sweepBeamCenter 3.0s ease-in-out infinite alternate;
+        @keyframes rotateDiscoBeams {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
         }
 
-        .beam-right {
-            right: 12%;
-            width: 150px;
-            height: 440px;
-            background: linear-gradient(200deg, rgba(254, 240, 138, 0.35) 0%, rgba(165, 243, 252, 0.22) 50%, transparent 88%);
-            animation: sweepBeamRight 4.6s ease-in-out infinite alternate;
-        }
-
-        @keyframes sweepBeamLeft {
-            0% { transform: rotate(-24deg) scaleX(0.85); opacity: 0.5; }
-            100% { transform: rotate(-7deg) scaleX(1.15); opacity: 0.75; }
-        }
-
-        @keyframes sweepBeamCenter {
-            0% { transform: translateX(-50%) rotate(-5deg) scale(0.95); opacity: 0.55; }
-            100% { transform: translateX(-50%) rotate(5deg) scale(1.05); opacity: 0.8; }
-        }
-
-        @keyframes sweepBeamRight {
-            0% { transform: rotate(7deg) scaleX(1.15); opacity: 0.75; }
-            100% { transform: rotate(24deg) scaleX(0.85); opacity: 0.5; }
-        }
-
-        /* Pontos Especulares de Reflexo de Espelho (Glints que Flutuam) */
-        .glint {
-            position: absolute;
-            background: #ffffff;
-            border-radius: 1px;
-            box-shadow: 0 0 10px #fef08a, 0 0 20px rgba(254, 240, 138, 0.7);
-            opacity: 0;
-            pointer-events: none;
-            animation: glintPulse 2.8s ease-in-out infinite;
-        }
-
-        .glint-1 { width: 5px; height: 5px; top: 20%; left: 24%; animation-delay: 0.2s; }
-        .glint-2 { width: 7px; height: 7px; top: 48%; left: 74%; animation-delay: 0.7s; }
-        .glint-3 { width: 5px; height: 5px; top: 68%; left: 38%; animation-delay: 1.2s; }
-        .glint-4 { width: 6px; height: 6px; top: 38%; left: 62%; animation-delay: 1.7s; }
-        .glint-5 { width: 8px; height: 8px; top: 78%; left: 22%; animation-delay: 0.9s; }
-        .glint-6 { width: 6px; height: 6px; top: 30%; left: 80%; animation-delay: 2.1s; }
-
-        @keyframes glintPulse {
-            0%, 100% { opacity: 0; transform: scale(0.3) rotate(0deg); }
-            50% { opacity: 0.9; transform: scale(1.25) rotate(45deg); }
+        @keyframes rotateDiscoBeamsReverse {
+            from { transform: rotate(360deg) scale(0.92); }
+            to { transform: rotate(0deg) scale(0.92); }
         }
 
         /* ========================================================
            COMIDAS E BEBIDAS FLUTUANTES ANIMADAS (OPEN BAR & OPEN FOOD)
-           Movimento de rotação alternada suave e flutuação orgânica
+           Movimento de rotação dinâmico, rápido e alternado
            ======================================================== */
         .floating-item {
             position: absolute;
@@ -634,14 +568,14 @@
             user-select: none;
         }
 
-        /* Coordenadas e Animações Específicas para Cada Item */
+        /* Coordenadas e Animações Rápidas e Vivas para Cada Item */
         /* Open Food 1 (Esquerda superior) */
         .food-1 {
             left: -4.5%;
             top: 61.42%;
             width: 12%;
             transform-origin: 30% 50%;
-            animation: floatRock1 3.4s ease-in-out infinite alternate;
+            animation: floatRock1 1.20s ease-in-out infinite alternate;
         }
 
         /* Open Bar 1 (Direita superior) */
@@ -650,7 +584,7 @@
             top: 61.68%;
             width: 6.8%;
             transform-origin: 70% 50%;
-            animation: floatRock2 4.1s ease-in-out 0.4s infinite alternate;
+            animation: floatRock2 1.35s ease-in-out 0.12s infinite alternate;
         }
 
         /* Open Food 2 (Esquerda centro-superior) */
@@ -659,7 +593,7 @@
             top: 62.72%;
             width: 12%;
             transform-origin: 25% 60%;
-            animation: floatRock3 3.8s ease-in-out 0.8s infinite alternate;
+            animation: floatRock3 1.25s ease-in-out 0.25s infinite alternate;
         }
 
         /* Open Bar 2 (Direita centro) */
@@ -668,7 +602,7 @@
             top: 62.72%;
             width: 9.2%;
             transform-origin: 80% 40%;
-            animation: floatRock4 4.5s ease-in-out 0.2s infinite alternate;
+            animation: floatRock4 1.40s ease-in-out 0.08s infinite alternate;
         }
 
         /* Open Food 3 (Esquerda centro-inferior) */
@@ -677,7 +611,7 @@
             top: 63.73%;
             width: 10.5%;
             transform-origin: 35% 50%;
-            animation: floatRock5 3.5s ease-in-out 0.6s infinite alternate;
+            animation: floatRock5 1.18s ease-in-out 0.20s infinite alternate;
         }
 
         /* Open Bar 3 (Direita inferior) */
@@ -686,7 +620,7 @@
             top: 64.18%;
             width: 7.8%;
             transform-origin: 75% 60%;
-            animation: floatRock6 3.9s ease-in-out 0.1s infinite alternate;
+            animation: floatRock6 1.30s ease-in-out 0.05s infinite alternate;
         }
 
         /* Open Food 4 (Esquerda inferior) */
@@ -695,42 +629,42 @@
             top: 64.58%;
             width: 12.5%;
             transform-origin: 20% 50%;
-            animation: floatRock7 4.3s ease-in-out 0.5s infinite alternate;
+            animation: floatRock7 1.45s ease-in-out 0.18s infinite alternate;
         }
 
         @keyframes floatRock1 {
-            0% { transform: translateY(0px) rotate(-5.5deg); }
-            100% { transform: translateY(-4px) rotate(5deg); }
+            0% { transform: translateY(0px) rotate(-6.5deg); }
+            100% { transform: translateY(-5px) rotate(6deg); }
         }
 
         @keyframes floatRock2 {
-            0% { transform: translateY(-3px) rotate(6deg); }
-            100% { transform: translateY(4px) rotate(-4.5deg); }
-        }
-
-        @keyframes floatRock3 {
-            0% { transform: translateY(3px) rotate(-4deg); }
-            100% { transform: translateY(-3.5px) rotate(6.5deg); }
-        }
-
-        @keyframes floatRock4 {
-            0% { transform: translateY(-2px) rotate(5deg); }
+            0% { transform: translateY(-4px) rotate(7deg); }
             100% { transform: translateY(4px) rotate(-5.5deg); }
         }
 
+        @keyframes floatRock3 {
+            0% { transform: translateY(4px) rotate(-5.5deg); }
+            100% { transform: translateY(-4px) rotate(7deg); }
+        }
+
+        @keyframes floatRock4 {
+            0% { transform: translateY(-3px) rotate(6.5deg); }
+            100% { transform: translateY(5px) rotate(-6.5deg); }
+        }
+
         @keyframes floatRock5 {
-            0% { transform: translateY(3.5px) rotate(-6deg); }
-            100% { transform: translateY(-3px) rotate(4.5deg); }
+            0% { transform: translateY(4px) rotate(-7deg); }
+            100% { transform: translateY(-4px) rotate(6deg); }
         }
 
         @keyframes floatRock6 {
-            0% { transform: translateY(-3.5px) rotate(4.5deg); }
-            100% { transform: translateY(3px) rotate(-6deg); }
+            0% { transform: translateY(-4px) rotate(6deg); }
+            100% { transform: translateY(4px) rotate(-7deg); }
         }
 
         @keyframes floatRock7 {
-            0% { transform: translateY(2px) rotate(-5deg); }
-            100% { transform: translateY(-4px) rotate(5.5deg); }
+            0% { transform: translateY(3px) rotate(-6.5deg); }
+            100% { transform: translateY(-5px) rotate(7deg); }
         }
 
         /* ========================================================
@@ -1197,8 +1131,8 @@
 </head>
 <body class="envelope-closed">
 
-    <!-- Trilha Sonora Oficial de Fundo -->
-    <audio id="bg-music" src="/dra-mylena-gomes/assets/a-sky-full-of-stars.mp3" preload="auto" loop></audio>
+    <!-- Trilha Sonora Oficial de Fundo (Streaming sob demanda ao abrir envelope) -->
+    <audio id="bg-music" src="/dra-mylena-gomes/assets/a-sky-full-of-stars.mp3" preload="none" loop></audio>
 
     <!-- Botão Flutuante de Controle de Trilha Sonora -->
     <button class="music-float-btn playing" id="music-float-btn" title="Pausar ou Tocar Música" aria-label="Controle de Trilha Sonora">
@@ -1311,28 +1245,15 @@
                  GLOBO DE FESTA INTERATIVO (Seção Open Bar / Comemoração)
                  ======================================================== -->
             <div class="disco-ball-container" id="disco-ball-container" aria-hidden="true">
-                <!-- Feixes de Luz Volumétricos Naturais e Reflexos Especulares -->
-                <div class="disco-lights-system">
-                    <div class="disco-beam beam-left"></div>
-                    <div class="disco-beam beam-center"></div>
-                    <div class="disco-beam beam-right"></div>
-                    <div class="glint glint-1"></div>
-                    <div class="glint glint-2"></div>
-                    <div class="glint glint-3"></div>
-                    <div class="glint glint-4"></div>
-                    <div class="glint glint-5"></div>
-                    <div class="glint glint-6"></div>
+                <!-- Feixes de Luz Volumétricos Dourados Rotativos (Versão 1 Original) -->
+                <div class="disco-light-aura">
+                    <div class="disco-light-beams"></div>
+                    <div class="disco-light-beams beams-reverse"></div>
                 </div>
 
-                <!-- Ponto de Suspensão com Haste / Corrente Longa e Globo de Espelhos -->
+                <!-- Ponto de Suspensão com Balanço Pendular e Globo de Festa Original -->
                 <div class="disco-ball-pivot" id="disco-ball-pivot">
-                    <div class="disco-chain"></div>
                     <img src="/dra-mylena-gomes/assets/globo.png" alt="Globo de Festa" class="disco-ball-img">
-                    <!-- Brilhos e Reflexos Estelares no Globo -->
-                    <span class="disco-sparkle sparkle-1">✦</span>
-                    <span class="disco-sparkle sparkle-2">✦</span>
-                    <span class="disco-sparkle sparkle-3">✦</span>
-                    <span class="disco-sparkle sparkle-4">✦</span>
                 </div>
             </div>
 
@@ -1688,6 +1609,30 @@
             window.addEventListener('resize', checkDiscoVisibility, { passive: true });
             checkDiscoVisibility();
         }
+
+        // Warm-up em segundo plano (baixa prioridade) após a renderização inicial
+        window.addEventListener('load', () => {
+            const deferredAssets = [
+                '/dra-mylena-gomes/assets/globo.png',
+                '/dra-mylena-gomes/assets/mylena-dance-1.png',
+                '/dra-mylena-gomes/assets/mylena-dance-2.png',
+                '/dra-mylena-gomes/assets/mylena-dance-3.png',
+                '/dra-mylena-gomes/assets/mylena-dance-4.png',
+                '/dra-mylena-gomes/assets/open-food-1.png',
+                '/dra-mylena-gomes/assets/open-food-2.png',
+                '/dra-mylena-gomes/assets/open-food-3.png',
+                '/dra-mylena-gomes/assets/open-food-4.png',
+                '/dra-mylena-gomes/assets/open-bar-1.png',
+                '/dra-mylena-gomes/assets/open-bar-2.png',
+                '/dra-mylena-gomes/assets/open-bar-3.png'
+            ];
+            setTimeout(() => {
+                deferredAssets.forEach(src => {
+                    const img = new Image();
+                    img.src = src;
+                });
+            }, 800);
+        });
     </script>
 </body>
 </html>
