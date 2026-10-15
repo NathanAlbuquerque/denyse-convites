@@ -39,6 +39,12 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+    <!-- Preload dos Quadros de Animação da Dra. Mylena Dançando -->
+    <link rel="preload" as="image" href="/dra-mylena-gomes/assets/mylena-dance-1.png">
+    <link rel="preload" as="image" href="/dra-mylena-gomes/assets/mylena-dance-2.png">
+    <link rel="preload" as="image" href="/dra-mylena-gomes/assets/mylena-dance-3.png">
+    <link rel="preload" as="image" href="/dra-mylena-gomes/assets/mylena-dance-4.png">
+
     <style>
         /* Fonte Cloud Soft Oficial */
         @font-face {
@@ -587,6 +593,157 @@
             }
         }
 
+        /* ========================================================
+           DRA. MYLENA DANÇANDO (Simulação Fluida de GIF na Pista)
+           ======================================================== */
+        .dancing-mylena-container {
+            position: absolute;
+            left: 50%;
+            top: 63.75%;
+            width: 15.2%;
+            max-width: 130px;
+            aspect-ratio: 475 / 1024;
+            transform: translate3d(-50%, 35px, 0) scale(0.6);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 28;
+            transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s,
+                        opacity 0.45s ease 0.15s;
+            will-change: transform, opacity;
+        }
+
+        .dancing-mylena-container.active {
+            transform: translate3d(-50%, 0, 0) scale(1);
+            opacity: 1;
+        }
+
+        .dancing-mylena-body {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-origin: 50% 100%;
+        }
+
+        /* Balanço e Quique no Ritmo da Música (Beat Bounce 125 BPM) */
+        .dancing-mylena-container.active .dancing-mylena-body {
+            animation: danceBeatBounce 0.48s cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
+        }
+
+        @keyframes danceBeatBounce {
+            0%, 100% {
+                transform: translateY(0px) scale(1, 1) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-5px) scale(0.98, 1.025) rotate(-1.5deg);
+            }
+            50% {
+                transform: translateY(0px) scale(1.02, 0.985) rotate(0deg);
+            }
+            75% {
+                transform: translateY(-4px) scale(0.985, 1.02) rotate(1.5deg);
+            }
+        }
+
+        /* Ciclo Rítmico das 4 Poses (Simulando GIF de Alta Definição) */
+        .dancing-mylena-frames {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .dance-frame {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            will-change: opacity, visibility;
+            filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.14))
+                    drop-shadow(0 0 16px rgba(236, 72, 153, 0.28));
+        }
+
+        /* Quando ativo, executa a troca ritmada dos 4 frames */
+        .dancing-mylena-container.active .frame-1 {
+            animation: danceFrame1 0.76s step-end infinite;
+        }
+
+        .dancing-mylena-container.active .frame-2 {
+            animation: danceFrame2 0.76s step-end infinite;
+        }
+
+        .dancing-mylena-container.active .frame-3 {
+            animation: danceFrame3 0.76s step-end infinite;
+        }
+
+        .dancing-mylena-container.active .frame-4 {
+            animation: danceFrame4 0.76s step-end infinite;
+        }
+
+        @keyframes danceFrame1 {
+            0%, 100% { opacity: 1; visibility: visible; }
+            25% { opacity: 0; visibility: hidden; }
+        }
+
+        @keyframes danceFrame2 {
+            0%, 24.99% { opacity: 0; visibility: hidden; }
+            25%, 49.99% { opacity: 1; visibility: visible; }
+            50%, 100% { opacity: 0; visibility: hidden; }
+        }
+
+        @keyframes danceFrame3 {
+            0%, 49.99% { opacity: 0; visibility: hidden; }
+            50%, 74.99% { opacity: 1; visibility: visible; }
+            75%, 100% { opacity: 0; visibility: hidden; }
+        }
+
+        @keyframes danceFrame4 {
+            0%, 74.99% { opacity: 0; visibility: hidden; }
+            75%, 99.99% { opacity: 1; visibility: visible; }
+            100% { opacity: 0; visibility: hidden; }
+        }
+
+        /* Sombra de Contato Suave no Chão */
+        .dance-contact-shadow {
+            position: absolute;
+            bottom: -3px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 62%;
+            height: 9px;
+            background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.22) 0%, transparent 75%);
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.5s ease 0.2s;
+        }
+
+        .dancing-mylena-container.active .dance-contact-shadow {
+            opacity: 1;
+            animation: shadowPulse 0.48s ease-in-out infinite;
+        }
+
+        @keyframes shadowPulse {
+            0%, 100% {
+                transform: translateX(-50%) scale(1);
+                opacity: 0.24;
+            }
+            25% {
+                transform: translateX(-50%) scale(0.82);
+                opacity: 0.14;
+            }
+            50% {
+                transform: translateX(-50%) scale(1.06);
+                opacity: 0.28;
+            }
+            75% {
+                transform: translateX(-50%) scale(0.86);
+                opacity: 0.16;
+            }
+        }
+
         /* Barra Superior no Desktop */
         .desktop-topbar {
             display: none;
@@ -969,7 +1126,7 @@
     <main class="site-container" id="site-container">
         <div class="convite-wrapper">
             <!-- Imagem Contínua de Alta Fidelidade do Convite Oficial -->
-            <img src="/dra-mylena-gomes/assets/convite.png?v=2" alt="Convite de Formatura - Dra. Mylena Gomes" class="convite-img" loading="eager" decoding="async">
+            <img src="/dra-mylena-gomes/assets/convite.png?v=3" alt="Convite de Formatura - Dra. Mylena Gomes" class="convite-img" loading="eager" decoding="async">
 
             <!-- Botão Real 1: ACESSE A LOCALIZAÇÃO (Google Maps) -->
             <a href="https://maps.app.goo.gl/YeKuh9VDvfhm26b68" 
@@ -1029,6 +1186,22 @@
                     <span class="disco-sparkle sparkle-3">✦</span>
                     <span class="disco-sparkle sparkle-4">✦</span>
                 </div>
+            </div>
+
+            <!-- ========================================================
+                 DRA. MYLENA DANÇANDO (Animação Rítmica Sincronizada com o Globo)
+                 ======================================================== -->
+            <div class="dancing-mylena-container" id="dancing-mylena-container" aria-label="Dra. Mylena Gomes dançando na pista">
+                <div class="dancing-mylena-body">
+                    <div class="dancing-mylena-frames">
+                        <img src="/dra-mylena-gomes/assets/mylena-dance-1.png" alt="Dra. Mylena Gomes Comemorando" class="dance-frame frame-1" loading="eager">
+                        <img src="/dra-mylena-gomes/assets/mylena-dance-2.png" alt="" class="dance-frame frame-2" loading="eager">
+                        <img src="/dra-mylena-gomes/assets/mylena-dance-3.png" alt="" class="dance-frame frame-3" loading="eager">
+                        <img src="/dra-mylena-gomes/assets/mylena-dance-4.png" alt="" class="dance-frame frame-4" loading="eager">
+                    </div>
+                </div>
+                <!-- Sombra de contato rítmica suave no chão -->
+                <div class="dance-contact-shadow"></div>
             </div>
         </div>
     </main>
@@ -1304,10 +1477,11 @@
         }
 
         // ========================================================
-        // ANIMAÇÃO DO GLOBO DE FESTA NA SEÇÃO OPEN BAR
-        // Ativa quando o elemento chega próximo ao centro da tela
+        // ANIMAÇÃO DO GLOBO DE FESTA & DRA. MYLENA DANÇANDO
+        // Ativa sincronizado quando o elemento chega próximo ao centro da tela
         // ========================================================
         const discoContainer = document.getElementById('disco-ball-container');
+        const dancerContainer = document.getElementById('dancing-mylena-container');
         if (discoContainer) {
             let discoActive = false;
 
@@ -1321,12 +1495,14 @@
                     if (!discoActive) {
                         discoActive = true;
                         discoContainer.classList.add('active');
+                        if (dancerContainer) dancerContainer.classList.add('active');
                     }
                 } else {
                     // Se rolou bem para cima ou bem para baixo da seção, reseta para ver novamente
                     if (rect.top > windowHeight * 0.90 || rect.bottom < -80) {
                         discoActive = false;
                         discoContainer.classList.remove('active');
+                        if (dancerContainer) dancerContainer.classList.remove('active');
                     }
                 }
             }
