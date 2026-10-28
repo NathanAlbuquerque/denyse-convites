@@ -21,6 +21,10 @@
     {
       "source": "/dra-emilly-victoria",
       "destination": "/dra-emilly-victoria/index.html"
+    },
+    {
+      "source": "/dra-amanda-sousa",
+      "destination": "/dra-amanda-sousa/index.html"
     }
   ],
   "headers": [

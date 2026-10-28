@@ -28,6 +28,23 @@ Plataforma de apresentação, homologação e experiência imersiva de convites 
   - **Ações Rápidas**: Confirmação via WhatsApp (+55 98 8561-5421) e Localização no Google Maps.
   - **Fidelidade Visual 100%**: Exibição nítida dos assets originais em alta resolução.
 
+### 3. Dra. Amanda Sousa — Odontologia
+- **Rota**: [`/dra-amanda-sousa`](https://denyse-convites.vercel.app/dra-amanda-sousa)
+- **Favicon Oficial**: Selo de cera oficial AS (`/dra-amanda-sousa/favicon.png`).
+- **Banner Open Graph**: Imagem social de alta resolução (`/dra-amanda-sousa/og-image.jpg`).
+- **Arquitetura Segmentada de Alta Fidelidade (Zero Perda de Nitidez)**:
+  - Construído com composição de elementos modulares em HTML5/CSS3 (em vez de imagem PNG única monolítica), garantindo renderização vetorial cristalina em telas Retina e 4K.
+  - Tipografias oficiais em fontes dedicadas (*Angelitta*, *The Seasons*, *Heartland Sans*, *Buffalo*, *Allura*, *Poppins*, *Anton*, *Glacial Indifference*).
+  - Cores com degradês metálicos dourados (`#b67d1a`, `#f4e7a8`, `#c89116`) e vinho (`#bb1818` – `#6a0100`).
+- **Experiência Interativa Completa**:
+  - **Capa com Lacre de Cera AS e Faixa**: Animação de rompimento do lacre com abertura cinematográfica do envelope.
+  - **Trilha Sonora Exclusiva de Fundo**: Executada automaticamente ao romper o lacre, com botão flutuante e equalizador de ondas douradas.
+  - **Cronômetro Regressivo Dinâmico**: Contagem regressiva ao vivo para 22/01/2027 às 20h no New Palace Eventos.
+  - **Chave PIX com Cópia em 1 Clique**: Botão interativo que copia a chave `99992196594` para a área de transferência com notificação elegante toast e feedback háptico.
+  - **Botões Diretos**: Confirmação de presença via WhatsApp ((99) 99219-6594) e Rota no Google Maps.
+  - **Galeria com Lightbox**: Toca em qualquer uma das fotos do ensaio para visualizar em tela cheia de alta definição.
+  - **Performance Avançada**: Lazy loading (`loading="lazy"`, `decoding="async"`), animações de scroll reveal com `IntersectionObserver` e otimização das fotografias de 37 MB para 1.7 MB mantendo resolução 2x.
+
 ---
 
 ## 🛡️ Segurança e Acesso ao Portal
@@ -93,6 +110,7 @@ Você pode rodar e testar a Central e os convites em sua máquina localmente de 
    - Central de Convites: [http://localhost:3000/](http://localhost:3000/)
    - Dra. Mylena Gomes: [http://localhost:3000/dra-mylena-gomes](http://localhost:3000/dra-mylena-gomes)
    - Dra. Emilly Victoria: [http://localhost:3000/dra-emilly-victoria](http://localhost:3000/dra-emilly-victoria)
+   - Dra. Amanda Sousa: [http://localhost:3000/dra-amanda-sousa](http://localhost:3000/dra-amanda-sousa)
    - Código PIN: `926535` (validação local com endpoint `/api/verify` integrado).
 
 2. **Abertura Direta no Navegador (`file://`)**:

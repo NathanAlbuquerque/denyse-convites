@@ -1,0 +1,12 @@
+cores:
+
+dourado gradiente texto:
+- (amarelo escuro) #b67d1a
+- (amarelo claro) #f4e7a8
+- (amarelo escuro2) #c89116
+
+textos:
+
+"Dra. Amanda Sousa" - fonte Angeletta
+"Cirurgiã-Dentista" - fonte Quicksand
+"Clique no selo para abrir o convite" - fonte Quicksand

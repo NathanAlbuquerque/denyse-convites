@@ -73,6 +73,8 @@ const server = http.createServer((req, res) => {
         pathname = '/dra-mylena-gomes/index.html';
     } else if (pathname === '/dra-emilly-victoria' || pathname === '/dra-emilly-victoria/') {
         pathname = '/dra-emilly-victoria/index.html';
+    } else if (pathname === '/dra-amanda-sousa' || pathname === '/dra-amanda-sousa/') {
+        pathname = '/dra-amanda-sousa/index.html';
     }
 
     // Prevenção de Path Traversal
@@ -133,6 +135,7 @@ server.listen(PORT, () => {
     console.log(`  \x1b[32m➜\x1b[0m Central de Projetos:   \x1b[36mhttp://localhost:${PORT}/\x1b[0m`);
     console.log(`  \x1b[32m➜\x1b[0m Dra. Mylena Gomes:     \x1b[36mhttp://localhost:${PORT}/dra-mylena-gomes\x1b[0m`);
     console.log(`  \x1b[32m➜\x1b[0m Dra. Emilly Victoria:  \x1b[36mhttp://localhost:${PORT}/dra-emilly-victoria\x1b[0m`);
+    console.log(`  \x1b[32m➜\x1b[0m Dra. Amanda Sousa:     \x1b[36mhttp://localhost:${PORT}/dra-amanda-sousa\x1b[0m`);
     console.log(`  \x1b[33m🔑\x1b[0m Senha / PIN de Acesso: \x1b[1m\x1b[33m926535\x1b[0m`);
     console.log(`\x1b[90m-------------------------------------------------------------\x1b[0m\n`);
 });
