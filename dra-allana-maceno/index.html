@@ -484,8 +484,8 @@
       width: 43.90%;
       aspect-ratio: 709 / 118;
       background-color: var(--wine);
-      border-radius: 2.95cqw;
-      box-shadow: 0 0.7cqw 1.3cqw rgba(0, 0, 0, 0.24);
+      border-radius: 2.4cqw;
+      box-shadow: 0 1.05cqw 1.85cqw rgba(0, 0, 0, 0.44), 0 0.35cqw 0.75cqw rgba(73, 4, 4, 0.32);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -499,7 +499,6 @@
       line-height: 1;
       color: var(--off-white);
       margin: 0;
-      transform: translateY(0.13em);
     }
 
     .txt-missa-title {
@@ -760,7 +759,7 @@
       background-color: var(--wine);
       border: 0.37cqw solid var(--wine);
       border-radius: 3.85cqw;
-      box-shadow: 0 0.85cqw 1.60cqw rgba(0, 0, 0, 0.26);
+      box-shadow: 0 1.25cqw 2.25cqw rgba(0, 0, 0, 0.45), 0 0.45cqw 0.90cqw rgba(73, 4, 4, 0.32);
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -780,11 +779,10 @@
     .txt-cnt-title {
       font-family: 'Belgiano Serif', Georgia, serif;
       font-weight: 400;
-      font-size: 5.20cqw;
+      font-size: 5.75cqw;
       line-height: 1;
       color: var(--wine);
       margin: 0;
-      transform: translateY(0.15em);
     }
 
     .countdown-body {
@@ -794,7 +792,7 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       column-gap: 4.30cqw;
-      padding: 3.15cqw 5.85cqw 0;
+      padding: 2.35cqw 5.85cqw 0;
       align-items: start;
       justify-items: center;
     }
@@ -834,11 +832,11 @@
     }
 
     .cnt-lbl {
-      margin-top: 1.15cqw;
+      margin-top: 1.05cqw;
       text-align: center;
       font-family: 'The Seasons', 'Belgiano Serif', serif;
       font-weight: 700;
-      font-size: 2.15cqw;
+      font-size: 2.55cqw;
       line-height: 1;
       color: var(--white);
       letter-spacing: 0.02em;
@@ -846,7 +844,7 @@
     }
 
     .cnt-lbl-s {
-      font-size: 2.05cqw;
+      font-size: 2.35cqw;
     }
 
     /* ==========================================================================
@@ -920,8 +918,8 @@
       width: 58.91%;
       aspect-ratio: 950 / 120;
       background-color: var(--wine);
-      border-radius: 2.95cqw;
-      box-shadow: 0 0.7cqw 1.3cqw rgba(0, 0, 0, 0.24);
+      border-radius: 2.4cqw;
+      box-shadow: 0 1.05cqw 1.85cqw rgba(0, 0, 0, 0.44), 0 0.35cqw 0.75cqw rgba(73, 4, 4, 0.32);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -935,7 +933,6 @@
       line-height: 1;
       color: var(--off-white);
       margin: 0;
-      transform: translateY(0.11em);
     }
 
     .el-14-avatar-dra {
@@ -1001,262 +998,194 @@
     }
 
     /* ==========================================================================
-       SECTION 7: 4 CARDS (TRAJES, INGRESSOS, CHAVE PIX, CONFIRME SUA PRESENÇA)
+       SECTION 7: 4 CARDS (PURE HTML/CSS — REPLACES 18-fundo-borda-infos-adicionais.png)
        ========================================================================== */
-    /* Card 1: Trajes */
-    .el-18-card-trajes {
-      left: 14.60%;
-      top: 72.64%;
+    .info-card {
+      position: absolute;
       width: 32.30%;
-      z-index: 2;
-    }
-
-    .el-19-icone-trajes {
-      left: 17.20%;
-      top: 72.86%;
-      width: 3.34%;
+      aspect-ratio: 522 / 304;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: transparent;
+      border: none;
+      padding: 0;
+      text-decoration: none;
       z-index: 4;
     }
 
-    .txt-trajes-title {
-      position: absolute;
-      left: 20.20%;
-      top: 72.74%;
-      width: 25.40%;
+    .info-card-trajes {
+      left: 14.60%;
+      top: 72.64%;
+    }
+
+    .info-card-ingressos {
+      left: 52.97%;
+      top: 72.64%;
+    }
+
+    .info-card-pix {
+      left: 14.60%;
+      top: 76.14%;
+      cursor: pointer;
+      pointer-events: auto;
+      z-index: 6;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.25s ease;
+    }
+
+    .info-card-rsvp {
+      left: 53.59%;
+      top: 76.14%;
+      cursor: pointer;
+      pointer-events: auto;
+      z-index: 6;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.25s ease;
+    }
+
+    .info-card-pix:hover,
+    .info-card-pix:focus-visible,
+    .info-card-rsvp:hover,
+    .info-card-rsvp:focus-visible {
+      transform: translateY(-2px) scale(1.02);
+      filter: drop-shadow(0 6px 14px rgba(73, 4, 4, 0.22));
+      outline: none;
+    }
+
+    .info-card-pix:active,
+    .info-card-rsvp:active {
+      transform: scale(0.98);
+    }
+
+    .info-card-header {
+      width: 100%;
+      height: 39.14%;
+      background-color: var(--wine);
+      border-radius: 1.55cqw;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.05cqw;
+      padding: 0 1.2cqw;
+      position: relative;
+      z-index: 2;
+      flex-shrink: 0;
+    }
+
+    .info-card-body {
+      width: 92.15%;
+      flex: 1;
+      margin-top: -0.35cqw;
+      padding: 0.55cqw 0.8cqw 0.35cqw;
+      border: 0.15cqw solid var(--wine);
+      border-top: none;
+      border-radius: 0 0 1.35cqw 1.35cqw;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .info-card-icon {
+      display: block;
+      height: auto;
+      flex-shrink: 0;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .icon-trajes { width: 3.34cqw; }
+    .icon-ingressos { width: 2.23cqw; }
+    .icon-pix { width: 2.97cqw; }
+    .icon-rsvp { width: 2.85cqw; margin-bottom: 0.35cqw; }
+
+    .txt-trajes-title {
       font-family: 'CMU Serif', Georgia, serif;
       font-weight: 400;
       font-size: 5.15cqw;
       line-height: 1;
       color: var(--off-white);
-      z-index: 4;
+      margin: 0;
     }
 
     .txt-trajes-body {
-      position: absolute;
-      left: 15.20%;
-      top: 73.95%;
-      width: 31.10%;
-      text-align: center;
       font-family: 'Belgiano Serif', Georgia, serif;
       font-weight: 400;
       font-size: 2.48cqw;
       line-height: 1.18;
       color: var(--wine);
-      z-index: 4;
-    }
-
-    /* Card 2: Ingressos */
-    .el-18-card-ingressos {
-      left: 52.97%;
-      top: 72.64%;
-      width: 32.30%;
-      z-index: 2;
-    }
-
-    .el-20-icone-ingressos {
-      left: 54.95%;
-      top: 72.96%;
-      width: 2.23%;
-      z-index: 4;
+      margin: 0;
     }
 
     .txt-ingressos-title {
-      position: absolute;
-      left: 57.50%;
-      top: 72.86%;
-      width: 26.80%;
-      text-align: center;
       font-family: 'CMU Serif', Georgia, serif;
       font-weight: 400;
       font-size: 3.80cqw;
       line-height: 1;
       color: var(--off-white);
-      z-index: 4;
+      margin: 0;
     }
 
     .txt-ingressos-price {
-      position: absolute;
-      left: 53.50%;
-      top: 73.98%;
-      width: 31.20%;
-      text-align: center;
       font-family: 'Glacial Indifference', sans-serif;
       font-weight: 700;
       font-size: 4.25cqw;
       line-height: 1;
       color: var(--wine-dark);
-      z-index: 4;
+      margin: 0 0 0.30cqw;
     }
 
     .txt-ingressos-sub {
-      position: absolute;
-      left: 53.50%;
-      top: 74.82%;
-      width: 31.20%;
-      text-align: center;
       font-family: 'Belgiano Serif', Georgia, serif;
       font-weight: 400;
       font-size: 2.18cqw;
       line-height: 1.05;
       color: var(--wine);
-      z-index: 4;
+      margin: 0;
     }
 
-    /* Card 3: Interactive Chave PIX Button */
-    .btn-card-pix {
-      position: absolute;
-      left: 14.60%;
-      top: 76.14%;
-      width: 32.30%;
-      aspect-ratio: 522 / 304;
-      background: transparent;
-      border: none;
-      padding: 0;
-      cursor: pointer;
-      z-index: 6;
-      pointer-events: auto;
-      display: block;
-      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.25s ease;
-    }
-
-    .btn-card-pix:hover,
-    .btn-card-pix:focus-visible {
-      transform: translateY(-2px) scale(1.02);
-      filter: drop-shadow(0 6px 14px rgba(73, 4, 4, 0.22));
-      outline: none;
-    }
-
-    .btn-card-pix:active {
-      transform: scale(0.98);
-    }
-
-    .btn-card-pix .card-bg {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-
-    .btn-card-pix .pix-icon {
-      position: absolute;
-      left: 8.05%;
-      top: 11.84%;
-      width: 9.20%;
-      height: auto;
-      pointer-events: none;
-    }
-
-    .btn-card-pix .pix-title {
-      position: absolute;
-      left: 17.50%;
-      top: 10.50%;
-      width: 79.50%;
-      text-align: center;
+    .pix-title {
       font-family: 'CMU Serif', Georgia, serif;
       font-weight: 400;
       font-size: 3.48cqw;
       line-height: 1;
       color: var(--off-white);
-      pointer-events: none;
     }
 
-    .btn-card-pix .pix-key {
-      position: absolute;
-      left: 2%;
-      top: 42.00%;
-      width: 96%;
-      text-align: center;
+    .pix-key {
       font-family: 'Belgiano Serif', Georgia, serif;
       font-weight: 400;
       font-size: 3.05cqw;
       line-height: 1;
       color: var(--wine);
-      pointer-events: none;
+      margin-bottom: 0.45cqw;
     }
 
-    .btn-card-pix .pix-hint {
-      position: absolute;
-      left: 2%;
-      top: 64.00%;
-      width: 96%;
-      text-align: center;
+    .pix-hint {
       font-family: 'Belgiano Serif', Georgia, serif;
       font-weight: 400;
       font-size: 2.08cqw;
       line-height: 1.08;
       color: var(--wine);
-      pointer-events: none;
     }
 
-    /* Card 4: Interactive Confirme sua Presença Link (WhatsApp) */
-    .btn-card-rsvp {
-      position: absolute;
-      left: 53.59%;
-      top: 76.14%;
-      width: 32.30%;
-      aspect-ratio: 522 / 304;
-      text-decoration: none;
-      cursor: pointer;
-      z-index: 6;
-      pointer-events: auto;
-      display: block;
-      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.25s ease;
-    }
-
-    .btn-card-rsvp:hover,
-    .btn-card-rsvp:focus-visible {
-      transform: translateY(-2px) scale(1.02);
-      filter: drop-shadow(0 6px 14px rgba(73, 4, 4, 0.22));
-      outline: none;
-    }
-
-    .btn-card-rsvp:active {
-      transform: scale(0.98);
-    }
-
-    .btn-card-rsvp .card-bg {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-
-    .btn-card-rsvp .rsvp-title {
-      position: absolute;
-      left: 2%;
-      top: 6.80%;
-      width: 96%;
-      text-align: center;
+    .rsvp-title {
       font-family: 'CMU Serif', Georgia, serif;
       font-weight: 400;
       font-size: 2.36cqw;
       line-height: 1.15;
       color: var(--off-white);
-      pointer-events: none;
-    }
-
-    .btn-card-rsvp .rsvp-icon {
-      position: absolute;
-      left: 45.60%;
-      top: 44.08%;
-      width: 8.81%;
-      height: auto;
-      pointer-events: none;
-    }
-
-    .btn-card-rsvp .rsvp-hint {
-      position: absolute;
-      left: 2%;
-      top: 60.00%;
-      width: 96%;
       text-align: center;
+    }
+
+    .rsvp-hint {
       font-family: 'Belgiano Serif', Georgia, serif;
       font-weight: 400;
       font-size: 1.84cqw;
       line-height: 1.08;
       color: var(--wine);
-      pointer-events: none;
     }
 
     /* ==========================================================================
@@ -1794,78 +1723,73 @@
         >
       </div>
 
-      <!-- GROUP 7: 4 CARDS (TRAJES, INGRESSOS, CHAVE PIX, CONFIRME SUA PRESENÇA) -->
+      <!-- GROUP 7: 4 CARDS (TRAJES, INGRESSOS, CHAVE PIX, CONFIRME SUA PRESENÇA — CONSTRUÍDOS EM HTML/CSS) -->
       <div class="reveal-group" data-reveal>
         <!-- Card 1: Trajes -->
-        <img
-          src="./convite/18-fundo-borda-infos-adicionais.png"
-          alt=""
-          class="el-img el-18-card-trajes"
-          loading="lazy"
-          decoding="async"
-        >
-        <img
-          src="./convite/19-icone-trajes.png"
-          alt=""
-          class="el-img el-19-icone-trajes"
-          loading="lazy"
-          decoding="async"
-        >
-        <h3 class="txt-trajes-title">TRAJES</h3>
-        <p class="txt-trajes-body">
-          Esporte fino / social<br>
-          (não usar vermelho /<br>
-          marsala)
-        </p>
+        <div class="info-card info-card-trajes">
+          <div class="info-card-header">
+            <img
+              src="./convite/19-icone-trajes.png"
+              alt=""
+              class="info-card-icon icon-trajes"
+              loading="lazy"
+              decoding="async"
+            >
+            <h3 class="txt-trajes-title">TRAJES</h3>
+          </div>
+          <div class="info-card-body">
+            <p class="txt-trajes-body">
+              Esporte fino / social<br>
+              (não usar vermelho /<br>
+              marsala)
+            </p>
+          </div>
+        </div>
 
         <!-- Card 2: Ingressos -->
-        <img
-          src="./convite/18-fundo-borda-infos-adicionais.png"
-          alt=""
-          class="el-img el-18-card-ingressos"
-          loading="lazy"
-          decoding="async"
-        >
-        <img
-          src="./convite/20-icone-ingressos.png"
-          alt=""
-          class="el-img el-20-icone-ingressos"
-          loading="lazy"
-          decoding="async"
-        >
-        <h3 class="txt-ingressos-title">INGRESSOS</h3>
-        <p class="txt-ingressos-price">R$ 300,00</p>
-        <p class="txt-ingressos-sub">
-          crianças de 0 a 5 anos<br>
-          não pagam
-        </p>
+        <div class="info-card info-card-ingressos">
+          <div class="info-card-header">
+            <img
+              src="./convite/20-icone-ingressos.png"
+              alt=""
+              class="info-card-icon icon-ingressos"
+              loading="lazy"
+              decoding="async"
+            >
+            <h3 class="txt-ingressos-title">INGRESSOS</h3>
+          </div>
+          <div class="info-card-body">
+            <p class="txt-ingressos-price">R$ 300,00</p>
+            <p class="txt-ingressos-sub">
+              crianças de 0 a 5 anos<br>
+              não pagam
+            </p>
+          </div>
+        </div>
 
         <!-- Card 3: Interactive Chave PIX Button -->
         <button
           type="button"
-          class="btn-card-pix"
+          class="info-card info-card-pix"
           id="btn-copy-pix"
           aria-label="Copiar Chave PIX (99) 98201-3830"
         >
-          <img
-            src="./convite/18-fundo-borda-infos-adicionais.png"
-            alt=""
-            class="card-bg"
-            loading="lazy"
-            decoding="async"
-          >
-          <img
-            src="./convite/21-icone-pix.png"
-            alt=""
-            class="pix-icon"
-            loading="lazy"
-            decoding="async"
-          >
-          <span class="pix-title">CHAVE PIX</span>
-          <span class="pix-key">(99) 98201-3830</span>
-          <span class="pix-hint" id="pix-hint-text">
-            Clique para<br>copiar a chave
-          </span>
+          <div class="info-card-header">
+            <img
+              src="./convite/21-icone-pix.png"
+              alt=""
+              class="info-card-icon icon-pix"
+              loading="lazy"
+              decoding="async"
+            >
+            <span class="pix-title">CHAVE PIX</span>
+          </div>
+          <div class="info-card-body">
+            <span class="pix-key">(99) 98201-3830</span>
+            <span class="pix-hint" id="pix-hint-text">
+              Clique para<br>copiar a chave
+            </span>
+          </div>
         </button>
 
         <!-- Card 4: Interactive Confirme sua Presença Link (WhatsApp) -->
@@ -1873,31 +1797,28 @@
           href="https://wa.me/5599982013830?text=Ol%C3%A1%2C%20Dra.%20Allana%20Maceno!%20Gostaria%20de%20confirmar%20minha%20presen%C3%A7a%20na%20sua%20Formatura%20em%20Odontologia!"
           target="_blank"
           rel="noopener noreferrer"
-          class="btn-card-rsvp"
+          class="info-card info-card-rsvp"
           aria-label="Confirmar presença pelo WhatsApp até dia 15 de novembro"
         >
-          <img
-            src="./convite/18-fundo-borda-infos-adicionais.png"
-            alt=""
-            class="card-bg"
-            loading="lazy"
-            decoding="async"
-          >
-          <span class="rsvp-title">
-            CONFIRME SUA<br>PRESENÇA
-          </span>
-          <img
-            src="./convite/22-icone-zap-confirmacao.png"
-            alt=""
-            class="rsvp-icon"
-            loading="lazy"
-            decoding="async"
-          >
-          <span class="rsvp-hint">
-            Clique aqui e confirme<br>
-            sua presença até dia 15 de<br>
-            novembro.
-          </span>
+          <div class="info-card-header">
+            <span class="rsvp-title">
+              CONFIRME SUA<br>PRESENÇA
+            </span>
+          </div>
+          <div class="info-card-body">
+            <img
+              src="./convite/22-icone-zap-confirmacao.png"
+              alt=""
+              class="info-card-icon icon-rsvp"
+              loading="lazy"
+              decoding="async"
+            >
+            <span class="rsvp-hint">
+              Clique aqui e confirme<br>
+              sua presença até dia 15 de<br>
+              novembro.
+            </span>
+          </div>
         </a>
       </div>
 
