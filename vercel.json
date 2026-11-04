@@ -25,6 +25,10 @@
     {
       "source": "/dra-amanda-sousa",
       "destination": "/dra-amanda-sousa/index.html"
+    },
+    {
+      "source": "/dra-allana-maceno",
+      "destination": "/dra-allana-maceno/index.html"
     }
   ],
   "headers": [
