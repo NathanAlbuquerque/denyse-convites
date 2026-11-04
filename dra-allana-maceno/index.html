@@ -428,7 +428,8 @@
 
     .reveal-group.in-view {
       opacity: 1;
-      transform: translateY(0);
+      transform: none;
+      z-index: auto;
     }
 
     /* ==========================================================================
@@ -935,11 +936,46 @@
       margin: 0;
     }
 
+    /* ==========================================================================
+       AVATAR DA DOUTORA (MODO VÍDEO ANIMADO vs MODO IMAGEM 14 ESTÁTICA)
+       Para voltar para a imagem 14 antiga, basta trocar a classe no HTML de
+       "mode-video" para "mode-image" na div #avatar-dra-slot!
+       ========================================================================== */
+    .avatar-dra-slot.mode-video .el-14-avatar-dra {
+      display: none !important;
+    }
+
+    .avatar-dra-slot.mode-image .el-14-avatar-video {
+      display: none !important;
+    }
+
     .el-14-avatar-dra {
       left: 23.64%;
       top: 59.60%;
       width: 53.59%;
       z-index: 3;
+    }
+
+    .el-14-avatar-video {
+      left: 2.80%;
+      top: 59.05%;
+      width: 95.00%;
+      aspect-ratio: 1280 / 720;
+      object-fit: cover;
+      z-index: 3;
+      pointer-events: none;
+      /* Remove o fundo branco fundindo com a textura do papel do convite */
+      mix-blend-mode: multiply;
+      filter: brightness(1.03) contrast(1.04);
+      /* Suaviza o recorte inferior e as bordas laterais igual à arte original */
+      -webkit-mask-image:
+        linear-gradient(to bottom, #000 0%, #000 79%, rgba(0, 0, 0, 0.45) 89%, transparent 96%),
+        linear-gradient(to right, transparent 0%, #000 15%, #000 85%, transparent 100%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(to bottom, #000 0%, #000 79%, rgba(0, 0, 0, 0.45) 89%, transparent 96%),
+        linear-gradient(to right, transparent 0%, #000 15%, #000 85%, transparent 100%);
+      mask-composite: intersect;
     }
 
     .el-15-icone-tacas {
@@ -1690,13 +1726,32 @@
           <h2 class="txt-infos-adicionais-title">INFORMAÇÕES ADICIONAIS</h2>
         </div>
 
-        <img
-          src="./convite/14-avatar-dra-openbar-openfood.png"
-          alt="Ilustração Dra. Allana Maceno brindando"
-          class="el-img el-14-avatar-dra"
-          loading="lazy"
-          decoding="async"
-        >
+        <!--
+          AVATAR DA DOUTORA:
+          - "mode-video" exibe o vídeo animado (./convite/avatar-animado.mp4)
+          - Para voltar para a imagem 14 antiga, basta trocar "mode-video" por "mode-image" abaixo!
+        -->
+        <div id="avatar-dra-slot" class="avatar-dra-slot mode-video">
+          <video
+            id="avatar-dra-video"
+            src="./convite/avatar-animado.mp4"
+            class="el-img el-14-avatar-video"
+            autoplay
+            loop
+            muted
+            playsinline
+            webkit-playsinline
+            preload="auto"
+            aria-label="Animação Dra. Allana Maceno brindando"
+          ></video>
+          <img
+            src="./convite/14-avatar-dra-openbar-openfood.png"
+            alt="Ilustração Dra. Allana Maceno brindando"
+            class="el-img el-14-avatar-dra"
+            loading="lazy"
+            decoding="async"
+          >
+        </div>
 
         <img
           src="./convite/15-icone1-openbar.png"
@@ -2060,7 +2115,31 @@
       btnCopyPix.addEventListener('click', copyPix);
 
       // ==========================================================================
-      // INTERACTIVE POLAROID HANDHELD VIEWER + PAPER/ADHESIVE SOUND EFFECT
+      // AVATAR DA DOUTORA (VÍDEO ANIMADO + FALLBACK AUTOMÁTICO PARA IMAGEM 14)
+      // ==========================================================================
+      const avatarSlot = document.getElementById('avatar-dra-slot');
+      const avatarVideo = document.getElementById('avatar-dra-video');
+
+      if (avatarVideo && avatarSlot) {
+        avatarVideo.muted = true;
+        avatarVideo.defaultMuted = true;
+        avatarVideo.playsInline = true;
+
+        avatarVideo.addEventListener('error', () => {
+          avatarSlot.classList.remove('mode-video');
+          avatarSlot.classList.add('mode-image');
+        });
+
+        if (avatarSlot.classList.contains('mode-video')) {
+          const playPromise = avatarVideo.play();
+          if (playPromise !== undefined) {
+            playPromise.catch(() => {});
+          }
+        }
+      }
+
+      // ==========================================================================
+      // INTERACTIVE POLAROID HANDHELD VIEWER + STUDIO FOLEY SOUND EFFECT
       // ==========================================================================
       const polaroidViewer = document.getElementById('polaroid-viewer');
       const polaroidHandheldStage = document.getElementById('polaroid-handheld-stage');
@@ -2072,22 +2151,37 @@
       let isClosingPolaroid = false;
       let settleTimer = null;
 
-      // Web Audio API fallback for crisp paper/adhesive sound
+      // Web Audio API fallback: soft tactile Polaroid pop + card glide
       function playFallbackPaperSound(isPickup) {
         try {
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
           if (!AudioCtx) return;
           const ctx = new AudioCtx();
-          const dur = isPickup ? 0.24 : 0.16;
+          const now = ctx.currentTime;
+
+          // 1. Soft tactile card click/pop
+          const osc = ctx.createOscillator();
+          const oscGain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(isPickup ? 240 : 180, now);
+          osc.frequency.exponentialRampToValueAtTime(isPickup ? 85 : 65, now + 0.045);
+          oscGain.gain.setValueAtTime(isPickup ? 0.22 : 0.14, now);
+          oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+          osc.connect(oscGain);
+          oscGain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.05);
+
+          // 2. Smooth warm cardstock air whoosh
+          const dur = isPickup ? 0.18 : 0.14;
           const bufferSize = Math.floor(ctx.sampleRate * dur);
           const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
           const data = buffer.getChannelData(0);
 
           for (let i = 0; i < bufferSize; i++) {
             const t = i / ctx.sampleRate;
-            const env = Math.sin(Math.min(1, t / dur) * Math.PI);
-            const crackle = isPickup && t < 0.05 && Math.random() > 0.82 ? (Math.random() * 2 - 1) * 0.9 : 0;
-            data[i] = ((Math.random() * 2 - 1) * 0.45 + crackle) * env;
+            const env = Math.pow(Math.sin((t / dur) * Math.PI), 1.6);
+            data[i] = (Math.random() * 2 - 1) * 0.28 * env;
           }
 
           const noise = ctx.createBufferSource();
@@ -2095,18 +2189,18 @@
 
           const filter = ctx.createBiquadFilter();
           filter.type = 'bandpass';
-          filter.frequency.setValueAtTime(isPickup ? 950 : 1400, ctx.currentTime);
-          filter.frequency.exponentialRampToValueAtTime(isPickup ? 2400 : 750, ctx.currentTime + dur);
-          filter.Q.value = 1.4;
+          filter.frequency.setValueAtTime(isPickup ? 650 : 900, now);
+          filter.frequency.exponentialRampToValueAtTime(isPickup ? 1450 : 520, now + dur);
+          filter.Q.value = 1.8;
 
           const gain = ctx.createGain();
-          gain.gain.setValueAtTime(isPickup ? 0.32 : 0.20, ctx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + dur);
+          gain.gain.setValueAtTime(isPickup ? 0.20 : 0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.005, now + dur);
 
           noise.connect(filter);
           filter.connect(gain);
           gain.connect(ctx.destination);
-          noise.start();
+          noise.start(now + 0.01);
         } catch (_) {}
       }
 
@@ -2114,15 +2208,16 @@
         if (isPickup && polaroidSfx) {
           polaroidSfx.currentTime = 0;
           polaroidSfx.playbackRate = 1.0;
-          polaroidSfx.volume = 0.85;
+          polaroidSfx.volume = 0.72;
           const p = polaroidSfx.play();
           if (p !== undefined) {
             p.catch(() => playFallbackPaperSound(true));
           }
         } else if (!isPickup && polaroidSfx) {
-          polaroidSfx.currentTime = 0.03;
-          polaroidSfx.playbackRate = 1.35;
-          polaroidSfx.volume = 0.55;
+          // No fechamento, toca apenas o final suave de ar/papel pousando
+          polaroidSfx.currentTime = 0.20;
+          polaroidSfx.playbackRate = 0.92;
+          polaroidSfx.volume = 0.42;
           const p = polaroidSfx.play();
           if (p !== undefined) {
             p.catch(() => playFallbackPaperSound(false));
