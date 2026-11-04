@@ -53,7 +53,7 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Belleza&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
   <!-- Glacial Indifference CDN -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/typeface-glacial-indifference@1.1.14/index.min.css">
 
@@ -476,25 +476,30 @@
       z-index: 2;
     }
 
-    .el-3-titulo-solenidades {
+    /* Pure CSS Wine Pill for "SOLENIDADES" (replaces 3-fundo-titulo-infos.png) */
+    .pill-solenidades {
+      position: absolute;
       left: 28.43%;
       top: 17.39%;
       width: 43.90%;
-      z-index: 3;
+      aspect-ratio: 709 / 118;
+      background-color: var(--wine);
+      border-radius: 2.95cqw;
+      box-shadow: 0 0.7cqw 1.3cqw rgba(0, 0, 0, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 4;
     }
 
     .txt-solenidades-title {
-      position: absolute;
-      left: 28.43%;
-      top: 17.50%;
-      width: 43.90%;
-      text-align: center;
       font-family: 'Belgiano Serif', Georgia, serif;
       font-weight: 400;
       font-size: 4.92cqw;
       line-height: 1;
       color: var(--off-white);
-      z-index: 4;
+      margin: 0;
+      transform: translateY(0.13em);
     }
 
     .txt-missa-title {
@@ -525,24 +530,44 @@
       z-index: 4;
     }
 
-    .el-4-relogio-missa {
-      left: 35.40%;
-      top: 20.94%;
-      width: 3.71%;
+    /* Unified Centered Flex Container for Clock Icon + Time Text */
+    .hora-row {
+      position: absolute;
+      left: 10.15%;
+      width: 80.32%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.35cqw;
       z-index: 4;
     }
 
-    .txt-missa-hora {
-      position: absolute;
-      left: 40.48%;
-      top: 20.98%;
+    .hora-row-missa {
+      top: 20.92%;
+    }
+
+    .hora-row-baile {
+      top: 28.60%;
+    }
+
+    .hora-icon {
+      width: 3.71cqw;
+      height: auto;
+      display: block;
+      flex-shrink: 0;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .hora-text {
       font-family: 'Belgiano Serif', Georgia, serif;
       font-weight: 400;
       font-size: 3.25cqw;
       line-height: 1;
       color: var(--wine);
       white-space: nowrap;
-      z-index: 4;
+      margin: 0;
+      transform: translateY(0.11em);
     }
 
     /* Interactive Location Pill: Missa */
@@ -653,26 +678,6 @@
       z-index: 4;
     }
 
-    .el-4-relogio-baile {
-      left: 35.40%;
-      top: 28.62%;
-      width: 3.71%;
-      z-index: 4;
-    }
-
-    .txt-baile-hora {
-      position: absolute;
-      left: 40.59%;
-      top: 28.66%;
-      font-family: 'Belgiano Serif', Georgia, serif;
-      font-weight: 400;
-      font-size: 3.25cqw;
-      line-height: 1;
-      color: var(--wine);
-      white-space: nowrap;
-      z-index: 4;
-    }
-
     /* Interactive Location Pill: Baile */
     .btn-local-baile {
       position: absolute;
@@ -744,71 +749,105 @@
     }
 
     /* ==========================================================================
-       SECTION 4: CONTAGEM REGRESSIVA (21/01/2027 ÀS 18H)
+       SECTION 4: CONTAGEM REGRESSIVA (PURE HTML/CSS COMPONENT)
        ========================================================================== */
-    .el-9-contagem-bg {
+    .countdown-card {
+      position: absolute;
       left: 10.02%;
       top: 34.72%;
-      width: 80.32%;
-      z-index: 2;
+      width: 80.10%;
+      aspect-ratio: 1296 / 505;
+      background-color: var(--wine);
+      border: 0.37cqw solid var(--wine);
+      border-radius: 3.85cqw;
+      box-shadow: 0 0.85cqw 1.60cqw rgba(0, 0, 0, 0.26);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 3;
+    }
+
+    .countdown-header {
+      width: 100%;
+      height: 30.8%;
+      background-color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
     .txt-cnt-title {
-      position: absolute;
-      left: 10%;
-      top: 35.04%;
-      width: 80%;
-      text-align: center;
       font-family: 'Belgiano Serif', Georgia, serif;
       font-weight: 400;
       font-size: 5.20cqw;
       line-height: 1;
       color: var(--wine);
-      z-index: 4;
+      margin: 0;
+      transform: translateY(0.15em);
+    }
+
+    .countdown-body {
+      flex: 1;
+      width: 100%;
+      background-color: var(--wine);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      column-gap: 4.30cqw;
+      padding: 3.15cqw 5.85cqw 0;
+      align-items: start;
+      justify-items: center;
+    }
+
+    .cnt-col {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .cnt-box {
+      width: 100%;
+      aspect-ratio: 221 / 193;
+      background-color: var(--white);
+      border-radius: 2.35cqw;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06);
     }
 
     .cnt-num {
-      position: absolute;
-      top: 36.75%;
-      width: 13.49%;
-      text-align: center;
-      font-family: 'Belleza', 'Belgiano Serif', serif;
-      font-weight: 400;
-      font-size: 9.60cqw;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 500;
+      font-size: 8.20cqw;
       line-height: 1;
       color: var(--wine);
-      z-index: 4;
+      font-variant-numeric: tabular-nums lining-nums;
+      letter-spacing: -0.02em;
+      display: block;
+      text-align: center;
     }
 
     .cnt-num.three-digits {
-      font-size: 7.40cqw;
-      top: 36.95%;
+      font-size: 6.40cqw;
     }
 
-    .cnt-num-d { left: 17.23%; }
-    .cnt-num-h { left: 35.25%; }
-    .cnt-num-m { left: 53.35%; }
-    .cnt-num-s { left: 71.52%; }
-
     .cnt-lbl {
-      position: absolute;
-      top: 39.04%;
-      width: 15.00%;
-      transform: translateX(-50%);
+      margin-top: 1.15cqw;
       text-align: center;
       font-family: 'The Seasons', 'Belgiano Serif', serif;
       font-weight: 700;
-      font-size: 2.30cqw;
+      font-size: 2.15cqw;
       line-height: 1;
       color: var(--white);
       letter-spacing: 0.02em;
-      z-index: 4;
+      white-space: nowrap;
     }
 
-    .cnt-lbl-d { left: 23.97%; }
-    .cnt-lbl-h { left: 41.99%; }
-    .cnt-lbl-m { left: 60.09%; }
-    .cnt-lbl-s { left: 78.27%; font-size: 1.95cqw; }
+    .cnt-lbl-s {
+      font-size: 2.05cqw;
+    }
 
     /* ==========================================================================
        SECTION 5: AGRADECIMENTOS & POLAROIDS 10 & 11
@@ -873,25 +912,30 @@
     /* ==========================================================================
        SECTION 6: INFORMAÇÕES ADICIONAIS, AVATAR & OPEN FOOD / OPEN BAR
        ========================================================================== */
-    .el-13-titulo-infos-bg {
+    /* Pure CSS Wine Pill for "INFORMAÇÕES ADICIONAIS" (replaces 13-fundo-titulo-infos-adicionais.png) */
+    .pill-infos-adicionais {
+      position: absolute;
       left: 20.42%;
       top: 58.00%;
       width: 58.91%;
-      z-index: 3;
+      aspect-ratio: 950 / 120;
+      background-color: var(--wine);
+      border-radius: 2.95cqw;
+      box-shadow: 0 0.7cqw 1.3cqw rgba(0, 0, 0, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 4;
     }
 
     .txt-infos-adicionais-title {
-      position: absolute;
-      left: 20.42%;
-      top: 58.10%;
-      width: 58.91%;
-      text-align: center;
       font-family: 'Belgiano Serif', Georgia, serif;
       font-weight: 400;
       font-size: 4.25cqw;
       line-height: 1;
       color: var(--off-white);
-      z-index: 4;
+      margin: 0;
+      transform: translateY(0.11em);
     }
 
     .el-14-avatar-dra {
@@ -1268,6 +1312,124 @@
     }
 
     /* ==========================================================================
+       INTERACTIVE POLAROID PHOTOS & HANDHELD LIGHTBOX OVERLAY
+       ========================================================================== */
+    .polaroid-interactive {
+      pointer-events: auto;
+      cursor: zoom-in;
+      transition:
+        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.32s ease,
+        opacity 0.2s ease;
+      will-change: transform;
+    }
+
+    .polaroid-interactive:hover,
+    .polaroid-interactive:focus-visible {
+      transform: translateY(-2.5px) scale(1.025);
+      filter: drop-shadow(0 8px 18px rgba(73, 4, 4, 0.22));
+      outline: none;
+    }
+
+    .polaroid-interactive:active {
+      transform: scale(0.985);
+    }
+
+    .polaroid-interactive.is-picked-up {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .polaroid-viewer {
+      position: fixed;
+      inset: 0;
+      z-index: 1500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(24, 2, 3, 0.36);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition:
+        opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        backdrop-filter 0.38s ease,
+        -webkit-backdrop-filter 0.38s ease,
+        visibility 0.38s;
+      cursor: zoom-out;
+      perspective: 1100px;
+    }
+
+    .polaroid-viewer.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .polaroid-handheld-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+      transition: transform 0.46s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .polaroid-viewer.active .polaroid-handheld-stage.settled {
+      animation: handheldFloat 4.2s ease-in-out infinite;
+    }
+
+    @keyframes handheldFloat {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) rotate(-0.8deg);
+      }
+      50% {
+        transform: translate3d(0, -6px, 12px) rotate(0.8deg);
+      }
+    }
+
+    .polaroid-viewer-img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: min(88vw, 430px);
+      max-height: 76dvh;
+      object-fit: contain;
+      user-select: none;
+      pointer-events: auto;
+      filter: drop-shadow(0 26px 48px rgba(0, 0, 0, 0.62))
+              drop-shadow(0 6px 16px rgba(73, 4, 4, 0.35));
+      transition: transform 0.18s ease-out;
+    }
+
+    .polaroid-viewer-hint {
+      margin-top: 16px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(73, 4, 4, 0.86);
+      border: 1px solid rgba(244, 231, 168, 0.45);
+      color: #f4e7a8;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.3s ease 0.12s, transform 0.3s ease 0.12s;
+      pointer-events: none;
+    }
+
+    .polaroid-viewer.active .polaroid-viewer-hint {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
        TOAST NOTIFICATION (COPIAR CHAVE PIX)
        ========================================================================== */
     .toast-pix {
@@ -1305,6 +1467,11 @@
   <!-- Efeito Sonoro de Abertura (Sem música contínua de fundo) -->
   <audio id="open-sfx" preload="auto">
     <source src="./efeito-abertura.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Efeito Sonoro de Papel / Adesivo ao pegar Polaroid na mão -->
+  <audio id="polaroid-sfx" preload="auto">
+    <source src="./efeito-polaroid.mp3" type="audio/mpeg">
   </audio>
 
   <!-- ==========================================================================
@@ -1404,25 +1571,22 @@
           loading="lazy"
           decoding="async"
         >
-        <img
-          src="./convite/3-fundo-titulo-infos.png"
-          alt=""
-          class="el-img el-3-titulo-solenidades"
-          loading="lazy"
-          decoding="async"
-        >
-        <h2 class="txt-solenidades-title">SOLENIDADES</h2>
+        <div class="pill-solenidades">
+          <h2 class="txt-solenidades-title">SOLENIDADES</h2>
+        </div>
         <h3 class="txt-missa-title">MISSA</h3>
         <p class="txt-missa-date">21 - JAN - 2027</p>
 
-        <img
-          src="./convite/4-icone-relogio-infos-missa-baile.png"
-          alt=""
-          class="el-img el-4-relogio-missa"
-          loading="lazy"
-          decoding="async"
-        >
-        <p class="txt-missa-hora">ÀS 18 HORAS</p>
+        <div class="hora-row hora-row-missa">
+          <img
+            src="./convite/4-icone-relogio-infos-missa-baile.png"
+            alt=""
+            class="hora-icon"
+            loading="lazy"
+            decoding="async"
+          >
+          <p class="hora-text">ÀS 18 HORAS</p>
+        </div>
 
         <a
           href="https://maps.app.goo.gl/KZHKS2jkZNa4JPce9"
@@ -1464,14 +1628,16 @@
         <h3 class="txt-baile-title">BAILE DE<br>FORMATURA</h3>
         <p class="txt-baile-date">22 - JAN - 2027</p>
 
-        <img
-          src="./convite/4-icone-relogio-infos-missa-baile.png"
-          alt=""
-          class="el-img el-4-relogio-baile"
-          loading="lazy"
-          decoding="async"
-        >
-        <p class="txt-baile-hora">ÀS 19 HORAS</p>
+        <div class="hora-row hora-row-baile">
+          <img
+            src="./convite/4-icone-relogio-infos-missa-baile.png"
+            alt=""
+            class="hora-icon"
+            loading="lazy"
+            decoding="async"
+          >
+          <p class="hora-text">ÀS 19 HORAS</p>
+        </div>
 
         <a
           href="https://maps.app.goo.gl/YeKuh9VDvfhm26b68"
@@ -1499,26 +1665,39 @@
         </a>
       </div>
 
-      <!-- GROUP 4: CONTAGEM REGRESSIVA -->
+      <!-- GROUP 4: CONTAGEM REGRESSIVA (CONSTRUÍDO EM HTML/CSS) -->
       <div class="reveal-group" data-reveal>
-        <img
-          src="./convite/9-fundo-contagem-regressiva.png"
-          alt=""
-          class="el-img el-9-contagem-bg"
-          loading="lazy"
-          decoding="async"
-        >
-        <h2 class="txt-cnt-title">CONTAGEM REGRESSIVA</h2>
-
-        <span class="cnt-num cnt-num-d" id="cd-days">00</span>
-        <span class="cnt-num cnt-num-h" id="cd-hours">00</span>
-        <span class="cnt-num cnt-num-m" id="cd-mins">00</span>
-        <span class="cnt-num cnt-num-s" id="cd-secs">00</span>
-
-        <span class="cnt-lbl cnt-lbl-d">DIAS</span>
-        <span class="cnt-lbl cnt-lbl-h">HORAS</span>
-        <span class="cnt-lbl cnt-lbl-m">MINUTOS</span>
-        <span class="cnt-lbl cnt-lbl-s">SEGUNDOS</span>
+        <div class="countdown-card">
+          <div class="countdown-header">
+            <h2 class="txt-cnt-title">CONTAGEM REGRESSIVA</h2>
+          </div>
+          <div class="countdown-body">
+            <div class="cnt-col">
+              <div class="cnt-box">
+                <span class="cnt-num" id="cd-days">00</span>
+              </div>
+              <span class="cnt-lbl">DIAS</span>
+            </div>
+            <div class="cnt-col">
+              <div class="cnt-box">
+                <span class="cnt-num" id="cd-hours">00</span>
+              </div>
+              <span class="cnt-lbl">HORAS</span>
+            </div>
+            <div class="cnt-col">
+              <div class="cnt-box">
+                <span class="cnt-num" id="cd-mins">00</span>
+              </div>
+              <span class="cnt-lbl">MINUTOS</span>
+            </div>
+            <div class="cnt-col">
+              <div class="cnt-box">
+                <span class="cnt-num" id="cd-secs">00</span>
+              </div>
+              <span class="cnt-lbl cnt-lbl-s">SEGUNDOS</span>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- GROUP 5: AGRADECIMENTOS & POLAROIDS 10 & 11 -->
@@ -1550,14 +1729,20 @@
         <img
           src="./convite/10-foto-polaroid-agradecimentos-1.png"
           alt="Dra. Allana Maceno com seus pais"
-          class="el-img el-10-polaroid-1"
+          class="el-img el-10-polaroid-1 polaroid-interactive"
+          role="button"
+          tabindex="0"
+          aria-label="Ver foto polaroid com os pais em detalhes"
           loading="lazy"
           decoding="async"
         >
         <img
           src="./convite/11-foto-polaroid-agradecimentos-2.png"
           alt="Dra. Allana Maceno com sua família"
-          class="el-img el-11-polaroid-2"
+          class="el-img el-11-polaroid-2 polaroid-interactive"
+          role="button"
+          tabindex="0"
+          aria-label="Ver foto polaroid com a família em detalhes"
           loading="lazy"
           decoding="async"
         >
@@ -1572,14 +1757,9 @@
 
       <!-- GROUP 6: INFORMAÇÕES ADICIONAIS, AVATAR & OPEN FOOD / OPEN BAR -->
       <div class="reveal-group" data-reveal>
-        <img
-          src="./convite/13-fundo-titulo-infos-adicionais.png"
-          alt=""
-          class="el-img el-13-titulo-infos-bg"
-          loading="lazy"
-          decoding="async"
-        >
-        <h2 class="txt-infos-adicionais-title">INFORMAÇÕES ADICIONAIS</h2>
+        <div class="pill-infos-adicionais">
+          <h2 class="txt-infos-adicionais-title">INFORMAÇÕES ADICIONAIS</h2>
+        </div>
 
         <img
           src="./convite/14-avatar-dra-openbar-openfood.png"
@@ -1735,7 +1915,10 @@
         <img
           src="./convite/24-foto-polaroid-final-1.png"
           alt="Dra. Allana Maceno - Foto 1"
-          class="el-img el-24-polaroid-final-1"
+          class="el-img el-24-polaroid-final-1 polaroid-interactive"
+          role="button"
+          tabindex="0"
+          aria-label="Ver foto polaroid 1 em detalhes"
           loading="lazy"
           decoding="async"
         >
@@ -1749,7 +1932,10 @@
         <img
           src="./convite/25-foto-polaroid-final-2.png"
           alt="Dra. Allana Maceno - Foto 2"
-          class="el-img el-25-polaroid-final-2"
+          class="el-img el-25-polaroid-final-2 polaroid-interactive"
+          role="button"
+          tabindex="0"
+          aria-label="Ver foto polaroid 2 em detalhes"
           loading="lazy"
           decoding="async"
         >
@@ -1765,6 +1951,19 @@
 
     </article>
   </main>
+
+  <!-- Handheld Polaroid Lightbox Overlay (Blurs background without hiding invite) -->
+  <div class="polaroid-viewer" id="polaroid-viewer" role="dialog" aria-label="Visualização da foto Polaroid em mãos">
+    <div class="polaroid-handheld-stage" id="polaroid-handheld-stage">
+      <img
+        src=""
+        alt="Foto Polaroid ampliada"
+        class="polaroid-viewer-img"
+        id="polaroid-viewer-img"
+      >
+      <span class="polaroid-viewer-hint">Toque em qualquer lugar para devolver a foto</span>
+    </div>
+  </div>
 
   <!-- PIX Copy Feedback Toast -->
   <div class="toast-pix" id="toast-pix" role="status" aria-live="polite">
@@ -1938,6 +2137,185 @@
       }
 
       btnCopyPix.addEventListener('click', copyPix);
+
+      // ==========================================================================
+      // INTERACTIVE POLAROID HANDHELD VIEWER + PAPER/ADHESIVE SOUND EFFECT
+      // ==========================================================================
+      const polaroidViewer = document.getElementById('polaroid-viewer');
+      const polaroidHandheldStage = document.getElementById('polaroid-handheld-stage');
+      const polaroidViewerImg = document.getElementById('polaroid-viewer-img');
+      const polaroidSfx = document.getElementById('polaroid-sfx');
+      const polaroids = document.querySelectorAll('.polaroid-interactive');
+
+      let activePolaroidEl = null;
+      let isClosingPolaroid = false;
+      let settleTimer = null;
+
+      // Web Audio API fallback for crisp paper/adhesive sound
+      function playFallbackPaperSound(isPickup) {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const dur = isPickup ? 0.24 : 0.16;
+          const bufferSize = Math.floor(ctx.sampleRate * dur);
+          const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+
+          for (let i = 0; i < bufferSize; i++) {
+            const t = i / ctx.sampleRate;
+            const env = Math.sin(Math.min(1, t / dur) * Math.PI);
+            const crackle = isPickup && t < 0.05 && Math.random() > 0.82 ? (Math.random() * 2 - 1) * 0.9 : 0;
+            data[i] = ((Math.random() * 2 - 1) * 0.45 + crackle) * env;
+          }
+
+          const noise = ctx.createBufferSource();
+          noise.buffer = buffer;
+
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(isPickup ? 950 : 1400, ctx.currentTime);
+          filter.frequency.exponentialRampToValueAtTime(isPickup ? 2400 : 750, ctx.currentTime + dur);
+          filter.Q.value = 1.4;
+
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(isPickup ? 0.32 : 0.20, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + dur);
+
+          noise.connect(filter);
+          filter.connect(gain);
+          gain.connect(ctx.destination);
+          noise.start();
+        } catch (_) {}
+      }
+
+      function playPolaroidSound(isPickup) {
+        if (isPickup && polaroidSfx) {
+          polaroidSfx.currentTime = 0;
+          polaroidSfx.playbackRate = 1.0;
+          polaroidSfx.volume = 0.85;
+          const p = polaroidSfx.play();
+          if (p !== undefined) {
+            p.catch(() => playFallbackPaperSound(true));
+          }
+        } else if (!isPickup && polaroidSfx) {
+          polaroidSfx.currentTime = 0.03;
+          polaroidSfx.playbackRate = 1.35;
+          polaroidSfx.volume = 0.55;
+          const p = polaroidSfx.play();
+          if (p !== undefined) {
+            p.catch(() => playFallbackPaperSound(false));
+          }
+        } else {
+          playFallbackPaperSound(isPickup);
+        }
+      }
+
+      function openPolaroid(el) {
+        if (activePolaroidEl || isClosingPolaroid) return;
+        activePolaroidEl = el;
+
+        const srcRect = el.getBoundingClientRect();
+        polaroidViewerImg.src = el.currentSrc || el.src;
+        polaroidViewerImg.alt = el.alt || 'Foto Polaroid';
+
+        polaroidHandheldStage.classList.remove('settled');
+        polaroidHandheldStage.style.transition = 'none';
+        polaroidViewerImg.style.transform = 'none';
+
+        // Show viewer invisibly for a synchronous layout measurement (FLIP)
+        polaroidViewer.classList.add('active');
+        const dstRect = polaroidViewerImg.getBoundingClientRect();
+
+        if (dstRect.width > 0 && dstRect.height > 0) {
+          const dx = (srcRect.left + srcRect.width / 2) - (dstRect.left + dstRect.width / 2);
+          const dy = (srcRect.top + srcRect.height / 2) - (dstRect.top + dstRect.height / 2);
+          const scale = Math.max(0.25, Math.min(1, srcRect.width / dstRect.width));
+          polaroidHandheldStage.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${scale.toFixed(3)}) rotate(-4deg)`;
+        } else {
+          polaroidHandheldStage.style.transform = 'scale(0.65) translateY(24px)';
+        }
+
+        el.classList.add('is-picked-up');
+        playPolaroidSound(true);
+
+        // Force reflow and spring to center
+        void polaroidHandheldStage.offsetWidth;
+        polaroidHandheldStage.style.transition = 'transform 0.48s cubic-bezier(0.22, 1, 0.36, 1)';
+        polaroidHandheldStage.style.transform = 'translate3d(0, 0, 0) scale(1) rotate(-0.8deg)';
+
+        clearTimeout(settleTimer);
+        settleTimer = setTimeout(() => {
+          if (activePolaroidEl) {
+            polaroidHandheldStage.classList.add('settled');
+          }
+        }, 490);
+      }
+
+      function closePolaroid() {
+        if (!activePolaroidEl || isClosingPolaroid) return;
+        isClosingPolaroid = true;
+        clearTimeout(settleTimer);
+
+        const targetEl = activePolaroidEl;
+        const srcRect = targetEl.getBoundingClientRect();
+        const dstRect = polaroidViewerImg.getBoundingClientRect();
+
+        polaroidHandheldStage.classList.remove('settled');
+        polaroidViewerImg.style.transform = 'none';
+        polaroidHandheldStage.style.transition = 'transform 0.38s cubic-bezier(0.22, 1, 0.36, 1)';
+
+        if (dstRect.width > 0 && srcRect.width > 0) {
+          const dx = (srcRect.left + srcRect.width / 2) - (dstRect.left + dstRect.width / 2);
+          const dy = (srcRect.top + srcRect.height / 2) - (dstRect.top + dstRect.height / 2);
+          const scale = Math.max(0.25, Math.min(1, srcRect.width / dstRect.width));
+          polaroidHandheldStage.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+        } else {
+          polaroidHandheldStage.style.transform = 'scale(0.75)';
+        }
+
+        playPolaroidSound(false);
+        polaroidViewer.classList.remove('active');
+
+        setTimeout(() => {
+          targetEl.classList.remove('is-picked-up');
+          activePolaroidEl = null;
+          isClosingPolaroid = false;
+        }, 360);
+      }
+
+      polaroids.forEach((img) => {
+        img.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openPolaroid(img);
+        });
+        img.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openPolaroid(img);
+          }
+        });
+      });
+
+      // Subtle 3D tilt when holding the polaroid and moving pointer
+      polaroidViewer.addEventListener('pointermove', (e) => {
+        if (!activePolaroidEl || isClosingPolaroid) return;
+        const rect = polaroidViewerImg.getBoundingClientRect();
+        if (!rect.width) return;
+        const relX = (e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
+        const relY = (e.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
+        const clampX = Math.max(-1, Math.min(1, relX));
+        const clampY = Math.max(-1, Math.min(1, relY));
+        polaroidViewerImg.style.transform = `perspective(900px) rotateY(${(clampX * 6).toFixed(2)}deg) rotateX(${(-clampY * 6).toFixed(2)}deg)`;
+      });
+
+      polaroidViewer.addEventListener('click', closePolaroid);
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && activePolaroidEl) {
+          closePolaroid();
+        }
+      });
 
       // Progressive Scroll Reveal using IntersectionObserver on each section's anchor element
       const revealGroups = document.querySelectorAll('[data-reveal]');
