@@ -20,6 +20,7 @@ const MIME_TYPES = {
     '.webp': 'image/webp',
     '.svg': 'image/svg+xml',
     '.mp3': 'audio/mpeg',
+    '.mp4': 'video/mp4',
     '.otf': 'font/otf',
     '.ttf': 'font/ttf',
     '.woff': 'font/woff',
@@ -77,6 +78,8 @@ const server = http.createServer((req, res) => {
         pathname = '/dra-amanda-sousa/index.html';
     } else if (pathname === '/dra-allana-maceno' || pathname === '/dra-allana-maceno/') {
         pathname = '/dra-allana-maceno/index.html';
+    } else if (pathname === '/dr-rodrigo-almeida' || pathname === '/dr-rodrigo-almeida/') {
+        pathname = '/dr-rodrigo-almeida/index.html';
     }
 
     // Prevenção de Path Traversal

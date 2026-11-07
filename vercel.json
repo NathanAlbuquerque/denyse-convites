@@ -29,6 +29,10 @@
     {
       "source": "/dra-allana-maceno",
       "destination": "/dra-allana-maceno/index.html"
+    },
+    {
+      "source": "/dr-rodrigo-almeida",
+      "destination": "/dr-rodrigo-almeida/index.html"
     }
   ],
   "headers": [
