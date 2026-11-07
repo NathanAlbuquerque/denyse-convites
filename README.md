@@ -6,7 +6,20 @@ Plataforma de apresentação, homologação e experiência imersiva de convites 
 
 ## 🏛️ Projetos Disponíveis
 
-### 1. Dra. Allana Maceno — Odontologia
+### 1. Dr. Rodrigo Almeida — Odontologia
+- **Rota**: [`/dr-rodrigo-almeida`](https://denyse-convites.vercel.app/dr-rodrigo-almeida)
+- **Favicon Oficial**: Selo de cera dourado RA (`/dr-rodrigo-almeida/favicon.png`).
+- **Banner Open Graph**: Imagem social de alta resolução (`/dr-rodrigo-almeida/og-image.jpg`).
+- **Arquitetura Segmentada de Alta Fidelidade & Fontes Consolidadas**:
+  - Construído com composição de elementos modulares em HTML5/CSS3 sobre sistema proporcional de coordenadas (`1080x2220` na capa e `808x8000` no convite), com fontes locais consolidadas e ultra-compactadas (apenas 56 KB totais para *Safira March*, *Belgiano Serif*, *Asmelina Harley* e *The Seasons Bold*, aliadas a *Allura* e *Quicksand*).
+- **Experiência Interativa Completa**:
+  - **Capa Imperial com Fratura 3D do Lacre RA, Fio de Ouro Líquido e Abertura em Fólio 3D**: Ao tocar no selo, fissuras douradas luminosas se desenham em SVG, o lacre se parte em 6 fragmentos 3D com partículas estelares, um feixe de ouro líquido percorre a divisória vertical e a aba esquerda de veludo vinho se abre como uma porta imperial.
+  - **Trilha Sonora Integrada**: *Congratulations — Post Malone* (`som-de-fundo.mp3`) iniciada ao quebrar o lacre, com controle flutuante de Som/Mudo e retorno à capa.
+  - **Polaroids Táteis Interativas**: Toque nas polaroids da família e do avô para trazê-las ao centro da tela com animação flutuante em mãos e efeito sonoro foley (`efeito-polaroid.mp3`).
+  - **Cards de Informações Reconstruídos em HTML/CSS Puro**: Componentes vetoriais para Trajes, Ingressos (`R$ 300,00`) e Confirmação de Presença via WhatsApp.
+  - **Cronômetro Regressivo & PIX em 1 Clique**: Contagem ao vivo para 22/01/2027 às 20h (New Palace Eventos) e cópia instantânea da chave PIX `99988361137`.
+
+### 2. Dra. Allana Maceno — Odontologia
 - **Rota**: [`/dra-allana-maceno`](https://denyse-convites.vercel.app/dra-allana-maceno)
 - **Favicon Oficial**: Selo de cera dourado AM (`/dra-allana-maceno/favicon.png`).
 - **Banner Open Graph**: Imagem social de alta resolução (`/dra-allana-maceno/og-image.jpg`).
@@ -118,6 +131,7 @@ Você pode rodar e testar a Central e os convites em sua máquina localmente de 
    ```
    Inicia instantaneamente o servidor de alta performance:
    - Central de Convites: [http://localhost:3000/](http://localhost:3000/)
+   - Dr. Rodrigo Almeida: [http://localhost:3000/dr-rodrigo-almeida](http://localhost:3000/dr-rodrigo-almeida)
    - Dra. Allana Maceno: [http://localhost:3000/dra-allana-maceno](http://localhost:3000/dra-allana-maceno)
    - Dra. Amanda Sousa: [http://localhost:3000/dra-amanda-sousa](http://localhost:3000/dra-amanda-sousa)
    - Dra. Mylena Gomes: [http://localhost:3000/dra-mylena-gomes](http://localhost:3000/dra-mylena-gomes)
