@@ -192,6 +192,12 @@ Sempre que um áudio, vídeo ou imagem existente for substituído ou ajustado (e
 > [!TIP]
 > Caso o cliente precise verificar um ajuste em tempo real antes de qualquer propagação, envie o link no WhatsApp com parâmetro no final (ex: `https://denyse-convites.vercel.app/slug-do-cliente/?v=2`). O navegador trata como URL inédita e não utiliza cache antigo.
 
+### 3. Regra de Ouro para Trilha Sonora e Minutagem Inicial (Compatibilidade Total com iOS/Safari)
+> [!IMPORTANT]
+> **Nunca confie em `audio.currentTime = X` via JavaScript para definir ponto de partida da música.**  
+> O WebKit do iOS (iPhone/iPad) bloqueia ou descarta buscas (`seek`) em elementos `<audio>` até que o arquivo seja transmitido pelo usuário, e frequentemente reseta a reprodução para `0:00`.  
+> **Solução obrigatória:** Sempre que o cliente pedir para a música começar em determinado tempo (ex: no refrão aos 15 segundos), **corte o arquivo `.mp3` fisicamente na fonte usando `ffmpeg -ss <tempo> -i ...`**. Dessa forma, o segundo `0:00` do arquivo já é o refrão desejado, funcionando com 100% de estabilidade e sem delay em qualquer iPhone, Android ou Desktop.
+
 ---
 
 ## 7. 🚀 Padrão para Atualizar a Vercel
