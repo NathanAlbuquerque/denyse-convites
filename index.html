@@ -238,6 +238,8 @@
             flex-direction: column;
             min-height: 100vh;
             justify-content: space-between;
+            width: 100%;
+            overflow-x: hidden;
         }
 
         .header {
@@ -320,7 +322,7 @@
         }
 
         /* ========================================================
-           VIEW SWITCHER (TABS: GALERIA MASONRY / CARROSSEL 3D)
+           VIEW SWITCHER (TABS: GRADE / CARROSSEL / LISTA)
            ======================================================== */
         .view-switch-bar {
             display: flex;
@@ -634,116 +636,8 @@
         }
 
         /* ========================================================
-           CARROSSEL 3D ROLLING GALLERY & CILINDRO ESFÉRICO (REACTBITS)
+           ESTILOS COMPARTILHADOS (BADGES, BOTÕES E TAGS)
            ======================================================== */
-        .carousel-outer {
-            width: 100%;
-            max-width: 820px;
-            position: relative;
-            margin-bottom: 48px;
-            perspective: 1100px;
-            perspective-origin: 50% 50%;
-            user-select: none;
-            touch-action: pan-y;
-        }
-
-        .carousel-stage {
-            position: relative;
-            width: 100%;
-            height: 400px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            transform-style: preserve-3d;
-            cursor: grab;
-        }
-
-        .carousel-stage:active,
-        .carousel-stage.is-dragging {
-            cursor: grabbing;
-        }
-
-        /* O cilindro / anel 3D rotativo */
-        .carousel-cylinder {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            transform-style: preserve-3d;
-            will-change: transform;
-        }
-
-        /* Cada Card no cilindro 3D — Altura 100% Padronizada e Sem Corte */
-        .carousel-card {
-            position: absolute;
-            width: min(280px, 78vw);
-            height: 365px;
-            min-height: 365px;
-            max-height: 365px;
-            background: linear-gradient(160deg, rgba(28, 22, 26, 0.94), rgba(16, 12, 15, 0.98));
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 18px;
-            padding: 20px 20px 18px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            box-shadow: 0 15px 40px -10px rgba(0, 0, 0, 0.85);
-            transform-style: preserve-3d;
-            backface-visibility: hidden;
-            -webkit-backface-visibility: hidden;
-            transition: border-color 0.4s ease, box-shadow 0.4s ease;
-            cursor: pointer;
-            overflow: hidden;
-            will-change: transform, opacity, filter;
-        }
-
-        /* Reflexo especular dinâmico que segue o ponteiro */
-        .carousel-card::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(
-                circle 200px at var(--mouse-x, 50%) var(--mouse-y, 50%),
-                rgba(254, 240, 138, 0.14),
-                transparent 70%
-            );
-            pointer-events: none;
-            border-radius: 16px;
-            opacity: 0.85;
-            transition: opacity 0.3s ease;
-        }
-
-        .carousel-card::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: 16px;
-            padding: 1.5px;
-            background: linear-gradient(135deg, rgba(212, 175, 55, 0.5), transparent 60%);
-            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: xor;
-            mask-composite: exclude;
-            pointer-events: none;
-        }
-
-        /* Destaque frontal do card focado */
-        .carousel-card.is-focused {
-            border-color: rgba(212, 175, 55, 0.55);
-            box-shadow: 0 22px 60px -12px rgba(0, 0, 0, 0.95),
-                        0 0 35px rgba(212, 175, 55, 0.20);
-        }
-
-        /* Conteúdo Interno do Card */
-        .card-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 12px;
-        }
-
         .project-badge {
             background: rgba(34, 197, 94, 0.16);
             border: 1px solid rgba(34, 197, 94, 0.38);
@@ -765,100 +659,6 @@
             border-radius: 50%;
             background: #22c55e;
             box-shadow: 0 0 6px #22c55e;
-        }
-
-        .card-seal-icon {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            border: 1px solid rgba(212, 175, 55, 0.35);
-            background: rgba(0, 0, 0, 0.4);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
-            flex-shrink: 0;
-        }
-
-        .card-seal-icon img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            display: block;
-        }
-
-        .card-body {
-            display: flex;
-            flex-direction: column;
-            flex: 1;
-            min-height: 0;
-            margin-bottom: 10px;
-        }
-
-        .project-title {
-            font-size: 17px;
-            font-weight: 700;
-            color: #ffffff;
-            margin-bottom: 3px;
-            letter-spacing: -0.015em;
-        }
-
-        .project-course {
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--gold);
-            margin-bottom: 8px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .project-desc {
-            font-size: 11.5px;
-            color: var(--text-secondary);
-            line-height: 1.45;
-            margin-bottom: 10px;
-            display: -webkit-box;
-            -webkit-line-clamp: 3;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        /* Tags de Recursos */
-        .feature-pills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 5px;
-            margin-top: auto;
-        }
-
-        .feature-pill {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            color: #cbd5e1;
-            font-size: 9.5px;
-            font-weight: 500;
-            padding: 3px 7px;
-            border-radius: 6px;
-            display: inline-flex;
-            align-items: center;
-            gap: 3px;
-            white-space: nowrap;
-        }
-
-        .card-footer {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            padding-top: 14px;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-            margin-top: auto;
-            position: relative;
-            z-index: 15;
-            flex-shrink: 0;
         }
 
         .route-label {
@@ -901,19 +701,48 @@
             box-shadow: 0 6px 18px rgba(212, 175, 55, 0.4);
         }
 
-        /* Controles de Navegação do Carrossel — Espaçamento Amplo */
-        .carousel-controls {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 24px;
-            margin-top: 36px;
-            margin-bottom: 16px;
+        /* ========================================================
+           CARROSSEL MODERNO, INTUITIVO & RESPONSIVO
+           ======================================================== */
+        .carousel-outer {
+            width: 100%;
+            max-width: 1200px;
+            position: relative;
+            margin-bottom: 48px;
+            user-select: none;
+            overflow: hidden;
         }
 
-        .nav-btn {
-            width: 46px;
-            height: 46px;
+        .carousel-header-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            padding: 0 4px;
+        }
+
+        .carousel-hint-text {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .carousel-hint-text svg {
+            color: var(--gold);
+        }
+
+        .carousel-nav-arrows {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-arrow-btn {
+            width: 42px;
+            height: 42px;
             border-radius: 50%;
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(255, 255, 255, 0.12);
@@ -922,35 +751,476 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            transition: all 0.25s ease;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
         }
 
-        .nav-btn:hover {
-            background: rgba(212, 175, 55, 0.18);
+        .nav-arrow-btn:hover {
+            background: rgba(212, 175, 55, 0.2);
             border-color: var(--gold);
             color: var(--gold-light);
             transform: scale(1.08);
+            box-shadow: 0 6px 18px rgba(212, 175, 55, 0.35);
+        }
+
+        .nav-arrow-btn:active {
+            transform: scale(0.96);
+        }
+
+        /* Track horizontal do carrossel */
+        .carousel-track-wrapper {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            border-radius: 24px;
+        }
+
+        .carousel-track {
+            display: flex;
+            gap: 22px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            padding: 10px 4px 22px 4px;
+            scrollbar-width: none;
+            cursor: grab;
+        }
+
+        .carousel-track::-webkit-scrollbar {
+            display: none;
+        }
+
+        .carousel-track.is-dragging {
+            cursor: grabbing;
+            scroll-snap-type: none;
+            scroll-behavior: auto;
+        }
+
+        /* Card do Carrossel */
+        .carousel-item-card {
+            flex: 0 0 calc((100% - 44px) / 3);
+            min-width: 320px;
+            max-width: 380px;
+            scroll-snap-align: start;
+            background: linear-gradient(165deg, rgba(28, 22, 26, 0.95), rgba(16, 12, 15, 0.98));
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.75);
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                        border-color 0.35s ease,
+                        box-shadow 0.35s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .carousel-item-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(212, 175, 55, 0.45);
+            box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.9),
+                        0 0 28px rgba(212, 175, 55, 0.15);
+        }
+
+        .carousel-item-media {
+            position: relative;
+            width: 100%;
+            height: 180px;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .carousel-item-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .carousel-item-card:hover .carousel-item-media img {
+            transform: scale(1.05);
+        }
+
+        .carousel-item-media-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(16, 12, 15, 0.85) 100%);
+        }
+
+        .carousel-item-seal {
+            position: absolute;
+            bottom: -18px;
+            right: 18px;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: rgba(16, 12, 15, 0.92);
+            border: 2px solid rgba(212, 175, 55, 0.45);
+            padding: 3px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .carousel-item-card:hover .carousel-item-seal {
+            transform: scale(1.1) rotate(6deg);
+            border-color: var(--gold);
+        }
+
+        .carousel-item-seal img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .carousel-item-badge {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            z-index: 5;
+        }
+
+        .carousel-item-content {
+            padding: 24px 20px 20px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .carousel-item-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 4px;
+            letter-spacing: -0.015em;
+        }
+
+        .carousel-item-course {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--gold);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .carousel-item-desc {
+            font-size: 12px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin-bottom: 14px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .carousel-item-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 18px;
+            margin-top: auto;
+        }
+
+        .carousel-item-tag {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            color: #cbd5e1;
+            font-size: 10px;
+            font-weight: 500;
+            padding: 3px 8px;
+            border-radius: 6px;
+        }
+
+        .carousel-item-tag.accent {
+            background: rgba(212, 175, 55, 0.12);
+            border-color: rgba(212, 175, 55, 0.3);
+            color: var(--gold-light);
+            font-weight: 600;
+        }
+
+        .carousel-item-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
         }
 
         .carousel-dots {
             display: flex;
             gap: 10px;
             align-items: center;
+            justify-content: center;
+            margin-top: 18px;
         }
 
-        .dot-indicator {
-            width: 28px;
-            height: 6px;
-            border-radius: 9999px;
-            background: rgba(255, 255, 255, 0.18);
+        .carousel-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
             cursor: pointer;
             transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            border: none;
+            padding: 0;
         }
 
-        .dot-indicator.active {
-            width: 44px;
+        .carousel-dot.active {
+            width: 32px;
+            border-radius: 9999px;
             background: var(--gold);
-            box-shadow: 0 0 14px rgba(212, 175, 55, 0.6);
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.6);
+        }
+
+        /* ========================================================
+           NOVA VISUALIZAÇÃO EM LISTA LUXUOSA & ELEGANTE
+           ======================================================== */
+        .list-container {
+            width: 100%;
+            max-width: 1060px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin-bottom: 48px;
+        }
+
+        .list-card {
+            background: linear-gradient(165deg, rgba(28, 22, 26, 0.95), rgba(16, 12, 15, 0.98));
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 20px;
+            padding: 18px 24px;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            box-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.6);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            cursor: pointer;
+        }
+
+        .list-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(212, 175, 55, 0.45);
+            box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.8),
+                        0 0 25px rgba(212, 175, 55, 0.12);
+        }
+
+        .list-thumb-wrapper {
+            position: relative;
+            width: 110px;
+            height: 110px;
+            flex-shrink: 0;
+            border-radius: 14px;
+            overflow: hidden;
+            background: #000;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .list-thumb-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .list-card:hover .list-thumb-wrapper img {
+            transform: scale(1.08);
+        }
+
+        .list-seal-badge {
+            position: absolute;
+            bottom: -4px;
+            right: -4px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(16, 12, 15, 0.92);
+            border: 1.5px solid rgba(212, 175, 55, 0.5);
+            padding: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
+            z-index: 3;
+            transition: transform 0.3s ease;
+        }
+
+        .list-card:hover .list-seal-badge {
+            transform: scale(1.1) rotate(6deg);
+            border-color: var(--gold);
+        }
+
+        .list-seal-badge img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .list-content {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .list-header-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .list-title {
+            font-size: 19px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: -0.015em;
+            margin: 0;
+        }
+
+        .list-course-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--gold);
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            padding: 3px 10px;
+            border-radius: 9999px;
+        }
+
+        .list-desc {
+            font-size: 12.5px;
+            color: var(--text-secondary);
+            line-height: 1.45;
+            margin: 0;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .list-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 3px;
+        }
+
+        .list-tag {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #cbd5e1;
+            font-size: 10px;
+            font-weight: 500;
+            padding: 3px 8px;
+            border-radius: 6px;
+        }
+
+        .list-tag.accent {
+            background: rgba(212, 175, 55, 0.12);
+            border-color: rgba(212, 175, 55, 0.28);
+            color: var(--gold-light);
+            font-weight: 600;
+        }
+
+        .list-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 860px) {
+            .carousel-item-card {
+                flex: 0 0 calc((100% - 22px) / 2);
+                min-width: 280px;
+            }
+
+            .list-card {
+                padding: 16px;
+                gap: 16px;
+            }
+
+            .list-thumb-wrapper {
+                width: 88px;
+                height: 88px;
+            }
+        }
+
+        @media (max-width: 680px) {
+            .carousel-item-card {
+                flex: 0 0 84vw;
+                min-width: unset;
+                max-width: unset;
+            }
+
+            .carousel-item-content {
+                padding: 18px 16px 16px;
+            }
+
+            .carousel-item-footer {
+                gap: 6px;
+            }
+
+            .carousel-item-footer .cta-btn,
+            .list-actions .cta-btn {
+                padding: 6px 11px;
+                font-size: 11px;
+            }
+
+            .list-card {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 16px;
+                gap: 14px;
+            }
+
+            .list-header-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+
+            .list-title {
+                font-size: 18px;
+            }
+
+            .list-thumb-wrapper {
+                width: 100%;
+                height: 150px;
+            }
+
+            .list-seal-badge {
+                bottom: 10px;
+                right: 10px;
+                width: 42px;
+                height: 42px;
+            }
+
+            .list-actions {
+                width: 100%;
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                padding-top: 12px;
+                border-top: 1px solid rgba(255, 255, 255, 0.08);
+                gap: 8px;
+            }
         }
 
         .footer {
@@ -973,17 +1243,33 @@
 
         @media (max-width: 680px) {
             .header {
-                padding: 22px 18px;
+                padding: 20px 16px;
+            }
+            .brand h1 {
+                font-size: 15px;
+            }
+            .brand p {
+                font-size: 10.5px;
+            }
+            .lock-btn {
+                padding: 6px 11px;
+                font-size: 11px;
             }
             .main-content {
-                padding: 16px 16px 40px;
+                padding: 14px 14px 40px;
             }
             .view-switch-bar {
-                margin-bottom: 24px;
+                margin-bottom: 20px;
+            }
+            .view-switcher {
+                padding: 3px;
+                gap: 2px;
+                max-width: 100%;
             }
             .view-tab {
-                padding: 7px 15px;
-                font-size: 12px;
+                padding: 6px 11px;
+                font-size: 11.5px;
+                gap: 5px;
             }
             .masonry-container {
                 grid-template-columns: 1fr;
@@ -1012,49 +1298,8 @@
                 padding: 3px 7px;
             }
 
-            /* Carrossel 3D aprimorado e ajustado para celular */
             .carousel-outer {
-                margin-bottom: 24px;
-                perspective: 850px;
-            }
-            .carousel-stage {
-                height: 335px;
-            }
-            .carousel-card {
-                padding: 14px 14px 12px;
-                width: min(230px, 72vw);
-                height: 315px;
-                min-height: 315px;
-                max-height: 315px;
-                border-radius: 16px;
-            }
-            .carousel-card .project-title {
-                font-size: 15px;
-            }
-            .carousel-card .project-desc {
-                font-size: 11px;
-                -webkit-line-clamp: 2;
-                margin-bottom: 6px;
-            }
-            .carousel-card .card-seal-icon {
-                width: 30px;
-                height: 30px;
-            }
-            .carousel-card .feature-pills {
-                gap: 4px;
-            }
-            .carousel-card .feature-pill {
-                font-size: 8.5px;
-                padding: 2px 5px;
-            }
-            .carousel-controls {
-                gap: 16px;
-                margin-top: 18px;
-                margin-bottom: 6px;
-            }
-            .nav-btn {
-                width: 38px;
-                height: 38px;
+                margin-bottom: 32px;
             }
             .pin-box {
                 width: 42px;
@@ -1125,7 +1370,7 @@
         </header>
 
         <main class="main-content">
-            <!-- SELETOR DE MODO DE VISUALIZAÇÃO (GALERIA MASONRY / CARROSSEL 3D) -->
+            <!-- SELETOR DE MODO DE VISUALIZAÇÃO (GALERIA / CARROSSEL / LISTA) -->
             <div class="view-switch-bar">
                 <div class="view-switcher" role="tablist" aria-label="Modo de visualização">
                     <button type="button" class="view-tab active" id="tab-masonry" onclick="setViewMode('masonry')" role="tab" aria-selected="true">
@@ -1139,9 +1384,21 @@
                     </button>
                     <button type="button" class="view-tab" id="tab-carousel" onclick="setViewMode('carousel')" role="tab" aria-selected="false">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="m21 12-4-4v3H8a4 4 0 0 0 0 8h2v-2H8a2 2 0 0 1 0-4h9v3l4-4Z"/>
+                            <path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/>
+                            <path d="m10 9 5 3-5 3V9Z"/>
                         </svg>
-                        <span>Carrossel 3D</span>
+                        <span>Carrossel</span>
+                    </button>
+                    <button type="button" class="view-tab" id="tab-list" onclick="setViewMode('list')" role="tab" aria-selected="false">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="8" x2="21" y1="6" y2="6"/>
+                            <line x1="8" x2="21" y1="12" y2="12"/>
+                            <line x1="8" x2="21" y1="18" y2="18"/>
+                            <line x1="3" x2="3.01" y1="6" y2="6"/>
+                            <line x1="3" x2="3.01" y1="12" y2="12"/>
+                            <line x1="3" x2="3.01" y1="18" y2="18"/>
+                        </svg>
+                        <span>Lista</span>
                     </button>
                 </div>
             </div>
@@ -1388,223 +1645,413 @@
             </div>
 
             <!-- ========================================================
-                 CARROSSEL 3D ROLLING GALLERY (VISUALIZAÇÃO SECUNDÁRIA)
+                 NOVO CARROSSEL MODERNO & INTUITIVO
                  ======================================================== -->
             <div class="carousel-outer" id="carousel-outer" style="display: none;">
-                <div class="carousel-stage" id="carousel-stage">
-                    <div class="carousel-cylinder" id="carousel-cylinder">
+                <div class="carousel-header-bar">
+                    <span class="carousel-hint-text">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                        Arraste ou use as setas para explorar os convites
+                    </span>
+                    <div class="carousel-nav-arrows">
+                        <button type="button" class="nav-arrow-btn" onclick="scrollCarousel(-1)" aria-label="Convite Anterior" title="Anterior">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                        </button>
+                        <button type="button" class="nav-arrow-btn" onclick="scrollCarousel(1)" aria-label="Próximo Convite" title="Próximo">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="carousel-track-wrapper">
+                    <div class="carousel-track" id="carousel-track">
                         
-                        <!-- Card 0: Dr. Rodrigo Almeida -->
-                        <article class="carousel-card is-focused" data-index="0" onclick="handleCardClick(0, event)">
-                            <div class="card-top">
-                                <span class="project-badge">
-                                    <span class="badge-dot"></span>
-                                    Convite Ativo
-                                </span>
-                                <div class="card-seal-icon" title="Selo Oficial Dr. Rodrigo Almeida">
-                                    <img src="./dr-rodrigo-almeida/capa/selo.png" alt="Selo Dr. Rodrigo Almeida">
+                        <!-- Item 0: Dr. Rodrigo Almeida -->
+                        <article class="carousel-item-card" onclick="openProject('dr-rodrigo-almeida', event)">
+                            <div class="carousel-item-media">
+                                <img src="./dr-rodrigo-almeida/og-image.jpg" alt="Dr. Rodrigo Almeida - Odontologia" loading="lazy">
+                                <div class="carousel-item-media-overlay"></div>
+                                <div class="carousel-item-badge">
+                                    <span class="project-badge" style="background: rgba(212, 175, 55, 0.16); border-color: rgba(212, 175, 55, 0.4); color: var(--gold-light);">
+                                        <span class="status-dot-pulse gold"></span>
+                                        Destaque Recente
+                                    </span>
+                                </div>
+                                <div class="carousel-item-seal" title="Selo Oficial Dr. Rodrigo Almeida">
+                                    <img src="./dr-rodrigo-almeida/capa/selo.png" alt="Selo RA">
                                 </div>
                             </div>
-
-                            <div class="card-body">
-                                <h3 class="project-title">Dr. Rodrigo Almeida</h3>
-                                <div class="project-course">
+                            <div class="carousel-item-content">
+                                <h3 class="carousel-item-title">Dr. Rodrigo Almeida</h3>
+                                <div class="carousel-item-course">
                                     <span>🦷 Odontologia</span>
                                     <span>&bull;</span>
                                     <span>22 Jan 2027</span>
                                 </div>
-                                <p class="project-desc">Convite interativo com fratura 3D do lacre dourado RA e abertura imperial em fólio, trilha Post Malone, polaroids táteis, contagem ao vivo e PIX em 1 clique.</p>
-                                
-                                <div class="feature-pills">
-                                    <span class="feature-pill">✨ Fratura 3D + Fólio</span>
-                                    <span class="feature-pill">🎵 Post Malone</span>
-                                    <span class="feature-pill">📸 Polaroids Táteis</span>
-                                    <span class="feature-pill">💳 Chave PIX 1-Clique</span>
+                                <p class="carousel-item-desc">Convite interativo com fratura 3D do lacre dourado RA e abertura imperial em fólio, trilha Post Malone, polaroids táteis com efeito som foley, contagem ao vivo e PIX em 1 clique.</p>
+                                <div class="carousel-item-tags">
+                                    <span class="carousel-item-tag accent">✨ Fratura 3D + Fólio</span>
+                                    <span class="carousel-item-tag accent">🎵 Post Malone</span>
+                                    <span class="carousel-item-tag">📸 Polaroids Táteis</span>
+                                    <span class="carousel-item-tag">⏱️ Contagem Ao Vivo</span>
+                                    <span class="carousel-item-tag">💳 Chave PIX</span>
                                 </div>
-                            </div>
-
-                            <div class="card-footer">
-                                <span class="route-label">/dr-rodrigo-almeida</span>
-                                <a href="./dr-rodrigo-almeida/index.html" class="cta-btn" onclick="openProject('dr-rodrigo-almeida', event)">
-                                    Acessar Convite
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                                </a>
+                                <div class="carousel-item-footer">
+                                    <span class="route-label">/dr-rodrigo-almeida</span>
+                                    <a href="./dr-rodrigo-almeida/index.html" class="cta-btn" onclick="openProject('dr-rodrigo-almeida', event)">
+                                        Acessar Convite
+                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                                    </a>
+                                </div>
                             </div>
                         </article>
 
-                        <!-- Card 1: Dra. Allana Maceno -->
-                        <article class="carousel-card" data-index="1" onclick="handleCardClick(1, event)">
-                            <div class="card-top">
-                                <span class="project-badge">
-                                    <span class="badge-dot"></span>
-                                    Convite Ativo
-                                </span>
-                                <div class="card-seal-icon" title="Selo Oficial Dra. Allana Maceno">
-                                    <img src="./dra-allana-maceno/capa/selo.png" alt="Selo Dra. Allana Maceno">
+                        <!-- Item 1: Dra. Allana Maceno -->
+                        <article class="carousel-item-card" onclick="openProject('dra-allana-maceno', event)">
+                            <div class="carousel-item-media">
+                                <img src="./dra-allana-maceno/og-image.jpg" alt="Dra. Allana Maceno - Odontologia" loading="lazy">
+                                <div class="carousel-item-media-overlay"></div>
+                                <div class="carousel-item-badge">
+                                    <span class="project-badge">
+                                        <span class="status-dot-pulse"></span>
+                                        Convite Ativo
+                                    </span>
+                                </div>
+                                <div class="carousel-item-seal" title="Selo Oficial Dra. Allana Maceno">
+                                    <img src="./dra-allana-maceno/capa/selo.png" alt="Selo AM">
                                 </div>
                             </div>
-
-                            <div class="card-body">
-                                <h3 class="project-title">Dra. Allana Maceno</h3>
-                                <div class="project-course">
+                            <div class="carousel-item-content">
+                                <h3 class="carousel-item-title">Dra. Allana Maceno</h3>
+                                <div class="carousel-item-course">
                                     <span>🦷 Odontologia</span>
                                     <span>&bull;</span>
                                     <span>21 e 22 Jan 2027</span>
                                 </div>
-                                <p class="project-desc">Convite interativo segmentado em HTML/CSS com efeito sonoro na abertura do selo de cera AM, solenidades de Missa e Baile, cronômetro ao vivo e cópia de PIX em 1 clique.</p>
-                                
-                                <div class="feature-pills">
-                                    <span class="feature-pill">🔔 Efeito Sonoro</span>
-                                    <span class="feature-pill">⛪ Missa & Baile</span>
-                                    <span class="feature-pill">⏱️ Cronômetro Ao Vivo</span>
-                                    <span class="feature-pill">💳 Chave PIX 1-Clique</span>
+                                <p class="carousel-item-desc">Convite interativo segmentado em HTML/CSS com efeito sonoro na abertura do selo de cera AM, solenidades de Missa e Baile, cronômetro ao vivo e cópia de chave PIX em 1 clique.</p>
+                                <div class="carousel-item-tags">
+                                    <span class="carousel-item-tag accent">🔔 Efeito Sonoro</span>
+                                    <span class="carousel-item-tag accent">⛪ Missa & Baile</span>
+                                    <span class="carousel-item-tag">⏱️ Cronômetro Ao Vivo</span>
+                                    <span class="carousel-item-tag">💳 Chave PIX</span>
                                 </div>
-                            </div>
-
-                            <div class="card-footer">
-                                <span class="route-label">/dra-allana-maceno</span>
-                                <a href="./dra-allana-maceno/index.html" class="cta-btn" onclick="openProject('dra-allana-maceno', event)">
-                                    Acessar Convite
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                                </a>
+                                <div class="carousel-item-footer">
+                                    <span class="route-label">/dra-allana-maceno</span>
+                                    <a href="./dra-allana-maceno/index.html" class="cta-btn" onclick="openProject('dra-allana-maceno', event)">
+                                        Acessar Convite
+                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                                    </a>
+                                </div>
                             </div>
                         </article>
 
-                        <!-- Card 2: Dra. Amanda Sousa -->
-                        <article class="carousel-card" data-index="2" onclick="handleCardClick(2, event)">
-                            <div class="card-top">
-                                <span class="project-badge">
-                                    <span class="badge-dot"></span>
-                                    Convite Ativo
-                                </span>
-                                <div class="card-seal-icon" title="Selo Oficial Dra. Amanda Sousa">
-                                    <img src="./dra-amanda-sousa/capa/selo.png" alt="Selo Dra. Amanda Sousa">
+                        <!-- Item 2: Dra. Amanda Sousa -->
+                        <article class="carousel-item-card" onclick="openProject('dra-amanda-sousa', event)">
+                            <div class="carousel-item-media">
+                                <img src="./dra-amanda-sousa/og-image.jpg" alt="Dra. Amanda Sousa - Odontologia" loading="lazy">
+                                <div class="carousel-item-media-overlay"></div>
+                                <div class="carousel-item-badge">
+                                    <span class="project-badge">
+                                        <span class="status-dot-pulse"></span>
+                                        Convite Ativo
+                                    </span>
+                                </div>
+                                <div class="carousel-item-seal" title="Selo Oficial Dra. Amanda Sousa">
+                                    <img src="./dra-amanda-sousa/capa/selo.png" alt="Selo Amanda">
                                 </div>
                             </div>
-
-                            <div class="card-body">
-                                <h3 class="project-title">Dra. Amanda Sousa</h3>
-                                <div class="project-course">
+                            <div class="carousel-item-content">
+                                <h3 class="carousel-item-title">Dra. Amanda Sousa</h3>
+                                <div class="carousel-item-course">
                                     <span>🦷 Odontologia</span>
                                     <span>&bull;</span>
                                     <span>22 Jan 2027</span>
                                 </div>
-                                <p class="project-desc">Convite interativo de alta resolução segmentado em HTML/CSS, abertura realista de envelope com selo de cera, trilha sonora, contagem regressiva ao vivo e cópia de PIX em 1 clique.</p>
-                                
-                                <div class="feature-pills">
-                                    <span class="feature-pill">✉️ Envelope com Selo</span>
-                                    <span class="feature-pill">🎵 Trilha Sonora</span>
-                                    <span class="feature-pill">⏱️ Cronômetro Ao Vivo</span>
-                                    <span class="feature-pill">💳 Chave PIX 1-Clique</span>
+                                <p class="carousel-item-desc">Convite interativo de alta resolução segmentado em HTML/CSS, abertura realista de envelope com selo de cera, trilha sonora, contagem regressiva ao vivo e cópia de PIX em 1 clique.</p>
+                                <div class="carousel-item-tags">
+                                    <span class="carousel-item-tag accent">📸 Polaroids Táteis</span>
+                                    <span class="carousel-item-tag accent">🎵 Trilha Acústica</span>
+                                    <span class="carousel-item-tag">🏛️ Spazio Nobre</span>
+                                    <span class="carousel-item-tag">⏱️ Contagem Ao Vivo</span>
                                 </div>
-                            </div>
-
-                            <div class="card-footer">
-                                <span class="route-label">/dra-amanda-sousa</span>
-                                <a href="./dra-amanda-sousa/index.html" class="cta-btn" onclick="openProject('dra-amanda-sousa', event)">
-                                    Acessar Convite
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                                </a>
+                                <div class="carousel-item-footer">
+                                    <span class="route-label">/dra-amanda-sousa</span>
+                                    <a href="./dra-amanda-sousa/index.html" class="cta-btn" onclick="openProject('dra-amanda-sousa', event)">
+                                        Acessar Convite
+                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                                    </a>
+                                </div>
                             </div>
                         </article>
 
-                        <!-- Card 3: Dra. Mylena Gomes -->
-                        <article class="carousel-card" data-index="3" onclick="handleCardClick(3, event)">
-                            <div class="card-top">
-                                <span class="project-badge">
-                                    <span class="badge-dot"></span>
-                                    Convite Ativo
-                                </span>
-                                <div class="card-seal-icon" title="Selo Oficial MG">
-                                    <img src="./dra-mylena-gomes/assets/selo.png" alt="Selo Dra. Mylena Gomes">
+                        <!-- Item 3: Dra. Mylena Gomes -->
+                        <article class="carousel-item-card" onclick="openProject('dra-mylena-gomes', event)">
+                            <div class="carousel-item-media">
+                                <img src="./dra-mylena-gomes/og-image.jpg" alt="Dra. Mylena Gomes - Odontologia" loading="lazy">
+                                <div class="carousel-item-media-overlay"></div>
+                                <div class="carousel-item-badge">
+                                    <span class="project-badge">
+                                        <span class="status-dot-pulse"></span>
+                                        Convite Ativo
+                                    </span>
+                                </div>
+                                <div class="carousel-item-seal" title="Selo Oficial Dra. Mylena Gomes">
+                                    <img src="./dra-mylena-gomes/assets/selo.png" alt="Selo Mylena">
                                 </div>
                             </div>
-
-                            <div class="card-body">
-                                <h3 class="project-title">Dra. Mylena Gomes</h3>
-                                <div class="project-course">
+                            <div class="carousel-item-content">
+                                <h3 class="carousel-item-title">Dra. Mylena Gomes</h3>
+                                <div class="carousel-item-course">
                                     <span>🦷 Odontologia</span>
                                     <span>&bull;</span>
                                     <span>22 Jan 2027</span>
                                 </div>
-                                <p class="project-desc">Convite interativo de formatura com abertura realista de envelope, selo de cera, trilha sonora oficial de fundo (Coldplay) e confirmação de presença via WhatsApp.</p>
-                                
-                                <div class="feature-pills">
-                                    <span class="feature-pill">✉️ Envelope Interativo</span>
-                                    <span class="feature-pill">🎵 Trilha Sonora</span>
-                                    <span class="feature-pill">📍 Google Maps</span>
-                                    <span class="feature-pill">⏱️ Contagem Regressiva</span>
+                                <p class="carousel-item-desc">Convite interativo de formatura com abertura realista de envelope, selo de cera, trilha sonora oficial de fundo (Coldplay) e confirmação de presença via WhatsApp.</p>
+                                <div class="carousel-item-tags">
+                                    <span class="carousel-item-tag accent">🕯️ Selo Cera Dourado</span>
+                                    <span class="carousel-item-tag accent">📷 Memórias Polaroid</span>
+                                    <span class="carousel-item-tag">📅 Google Agenda</span>
+                                    <span class="carousel-item-tag">💬 WhatsApp</span>
                                 </div>
-                            </div>
-
-                            <div class="card-footer">
-                                <span class="route-label">/dra-mylena-gomes</span>
-                                <a href="./dra-mylena-gomes/index.html" class="cta-btn" onclick="openProject('dra-mylena-gomes', event)">
-                                    Acessar Convite
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                                </a>
+                                <div class="carousel-item-footer">
+                                    <span class="route-label">/dra-mylena-gomes</span>
+                                    <a href="./dra-mylena-gomes/index.html" class="cta-btn" onclick="openProject('dra-mylena-gomes', event)">
+                                        Acessar Convite
+                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                                    </a>
+                                </div>
                             </div>
                         </article>
 
-                        <!-- Card 4: Dra. Emilly Victoria -->
-                        <article class="carousel-card" data-index="4" onclick="handleCardClick(4, event)">
-                            <div class="card-top">
-                                <span class="project-badge">
-                                    <span class="badge-dot"></span>
-                                    Convite Ativo
-                                </span>
-                                <div class="card-seal-icon" title="Selo Oficial EV">
-                                    <img src="./dra-emilly-victoria/assets/selo.png" alt="Selo Dra. Emilly Victoria">
+                        <!-- Item 4: Dra. Emilly Victoria -->
+                        <article class="carousel-item-card" onclick="openProject('dra-emilly-victoria', event)">
+                            <div class="carousel-item-media">
+                                <img src="./dra-emilly-victoria/og-image.jpg" alt="Dra. Emilly Victoria - Medicina" loading="lazy">
+                                <div class="carousel-item-media-overlay"></div>
+                                <div class="carousel-item-badge">
+                                    <span class="project-badge">
+                                        <span class="status-dot-pulse"></span>
+                                        Convite Ativo
+                                    </span>
+                                </div>
+                                <div class="carousel-item-seal" title="Selo Oficial Dra. Emilly Victoria">
+                                    <img src="./dra-emilly-victoria/assets/selo.png" alt="Selo Emilly">
                                 </div>
                             </div>
-
-                            <div class="card-body">
-                                <h3 class="project-title">Dra. Emilly Victoria</h3>
-                                <div class="project-course">
+                            <div class="carousel-item-content">
+                                <h3 class="carousel-item-title">Dra. Emilly Victoria</h3>
+                                <div class="carousel-item-course">
                                     <span>🩺 Medicina</span>
                                     <span>&bull;</span>
                                     <span>10 Fev 2027</span>
                                 </div>
-                                <p class="project-desc">Convite oficial com abertura animada de envelope, rompimento realista da faixa dourada e do selo de cera EV, música de fundo e mapa interativo.</p>
-                                
-                                <div class="feature-pills">
-                                    <span class="feature-pill">🎗️ Faixa Animada</span>
-                                    <span class="feature-pill">🎵 João Gomes - Trilha</span>
-                                    <span class="feature-pill">📍 New Palace</span>
-                                    <span class="feature-pill">⏱️ Cronômetro Ao Vivo</span>
+                                <p class="carousel-item-desc">Convite oficial com abertura animada de envelope, rompimento realista da faixa dourada e do selo de cera EV, música de fundo e mapa interativo.</p>
+                                <div class="carousel-item-tags">
+                                    <span class="carousel-item-tag accent">🎗️ Faixa Animada</span>
+                                    <span class="carousel-item-tag accent">🎵 João Gomes - Trilha</span>
+                                    <span class="carousel-item-tag">📍 New Palace</span>
+                                    <span class="carousel-item-tag">⏱️ Cronômetro Ao Vivo</span>
                                 </div>
-                            </div>
-
-                            <div class="card-footer">
-                                <span class="route-label">/dra-emilly-victoria</span>
-                                <a href="./dra-emilly-victoria/index.html" class="cta-btn" onclick="openProject('dra-emilly-victoria', event)">
-                                    Acessar Convite
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                                </a>
+                                <div class="carousel-item-footer">
+                                    <span class="route-label">/dra-emilly-victoria</span>
+                                    <a href="./dra-emilly-victoria/index.html" class="cta-btn" onclick="openProject('dra-emilly-victoria', event)">
+                                        Acessar Convite
+                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                                    </a>
+                                </div>
                             </div>
                         </article>
 
                     </div>
                 </div>
 
-                <!-- Controles do Carrossel -->
-                <div class="carousel-controls">
-                    <button class="nav-btn" onclick="prevCard()" title="Girar para o anterior" aria-label="Girar Anterior">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-                    </button>
-
-                    <div class="carousel-dots" id="carousel-dots">
-                        <span class="dot-indicator active" onclick="goToProject(0)" title="Dr. Rodrigo Almeida"></span>
-                        <span class="dot-indicator" onclick="goToProject(1)" title="Dra. Allana Maceno"></span>
-                        <span class="dot-indicator" onclick="goToProject(2)" title="Dra. Amanda Sousa"></span>
-                        <span class="dot-indicator" onclick="goToProject(3)" title="Dra. Mylena Gomes"></span>
-                        <span class="dot-indicator" onclick="goToProject(4)" title="Dra. Emilly Victoria"></span>
-                    </div>
-
-                    <button class="nav-btn" onclick="nextCard()" title="Girar para o próximo" aria-label="Girar Próximo">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-                    </button>
+                <!-- Indicadores de Pontos (Dots) -->
+                <div class="carousel-dots" id="carousel-dots">
+                    <button type="button" class="carousel-dot active" onclick="goToCarouselIndex(0)" title="Dr. Rodrigo Almeida" aria-label="Ir para Dr. Rodrigo Almeida"></button>
+                    <button type="button" class="carousel-dot" onclick="goToCarouselIndex(1)" title="Dra. Allana Maceno" aria-label="Ir para Dra. Allana Maceno"></button>
+                    <button type="button" class="carousel-dot" onclick="goToCarouselIndex(2)" title="Dra. Amanda Sousa" aria-label="Ir para Dra. Amanda Sousa"></button>
+                    <button type="button" class="carousel-dot" onclick="goToCarouselIndex(3)" title="Dra. Mylena Gomes" aria-label="Ir para Dra. Mylena Gomes"></button>
+                    <button type="button" class="carousel-dot" onclick="goToCarouselIndex(4)" title="Dra. Emilly Victoria" aria-label="Ir para Dra. Emilly Victoria"></button>
                 </div>
+            </div>
+
+            <!-- ========================================================
+                 NOVA VISUALIZAÇÃO EM LISTA LUXUOSA & ELEGANTE
+                 ======================================================== -->
+            <div class="list-container" id="list-container" style="display: none;">
+                
+                <!-- Lista Item 0: Dr. Rodrigo Almeida -->
+                <article class="list-card" onclick="openProject('dr-rodrigo-almeida', event)">
+                    <div class="list-thumb-wrapper">
+                        <img src="./dr-rodrigo-almeida/og-image.jpg" alt="Dr. Rodrigo Almeida - Odontologia" loading="lazy">
+                        <div class="list-seal-badge" title="Selo Dr. Rodrigo Almeida">
+                            <img src="./dr-rodrigo-almeida/capa/selo.png" alt="Selo RA">
+                        </div>
+                    </div>
+                    <div class="list-content">
+                        <div class="list-header-row">
+                            <h2 class="list-title">Dr. Rodrigo Almeida</h2>
+                            <span class="list-course-pill">🦷 Odontologia &bull; 22 Jan 2027</span>
+                            <span class="project-badge" style="background: rgba(212, 175, 55, 0.16); border-color: rgba(212, 175, 55, 0.4); color: var(--gold-light);">
+                                <span class="status-dot-pulse gold"></span>
+                                Destaque Recente
+                            </span>
+                        </div>
+                        <p class="list-desc">Convite interativo com fratura 3D do lacre dourado RA e abertura imperial em fólio, trilha Post Malone, polaroids táteis com efeito som foley, contagem ao vivo e PIX em 1 clique.</p>
+                        <div class="list-tags">
+                            <span class="list-tag accent">✨ Fratura 3D + Fólio</span>
+                            <span class="list-tag accent">🎵 Post Malone</span>
+                            <span class="list-tag">📸 Polaroids Táteis</span>
+                            <span class="list-tag">⏱️ Contagem Ao Vivo</span>
+                            <span class="list-tag">💳 Chave PIX</span>
+                            <span class="list-tag">📍 New Palace</span>
+                        </div>
+                    </div>
+                    <div class="list-actions">
+                        <span class="route-label">/dr-rodrigo-almeida</span>
+                        <a href="./dr-rodrigo-almeida/index.html" class="cta-btn" onclick="openProject('dr-rodrigo-almeida', event)">
+                            Acessar Convite
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Lista Item 1: Dra. Allana Maceno -->
+                <article class="list-card" onclick="openProject('dra-allana-maceno', event)">
+                    <div class="list-thumb-wrapper">
+                        <img src="./dra-allana-maceno/og-image.jpg" alt="Dra. Allana Maceno - Odontologia" loading="lazy">
+                        <div class="list-seal-badge" title="Selo Dra. Allana Maceno">
+                            <img src="./dra-allana-maceno/capa/selo.png" alt="Selo AM">
+                        </div>
+                    </div>
+                    <div class="list-content">
+                        <div class="list-header-row">
+                            <h2 class="list-title">Dra. Allana Maceno</h2>
+                            <span class="list-course-pill">🦷 Odontologia &bull; 21 e 22 Jan 2027</span>
+                            <span class="project-badge">
+                                <span class="status-dot-pulse"></span>
+                                Convite Ativo
+                            </span>
+                        </div>
+                        <p class="list-desc">Convite interativo segmentado em HTML/CSS com efeito sonoro na abertura do selo de cera AM, solenidades de Missa e Baile, cronômetro ao vivo e cópia de chave PIX em 1 clique.</p>
+                        <div class="list-tags">
+                            <span class="list-tag accent">🔔 Efeito Sonoro</span>
+                            <span class="list-tag accent">⛪ Missa & Baile</span>
+                            <span class="list-tag">⏱️ Cronômetro Ao Vivo</span>
+                            <span class="list-tag">💳 Chave PIX</span>
+                        </div>
+                    </div>
+                    <div class="list-actions">
+                        <span class="route-label">/dra-allana-maceno</span>
+                        <a href="./dra-allana-maceno/index.html" class="cta-btn" onclick="openProject('dra-allana-maceno', event)">
+                            Acessar Convite
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Lista Item 2: Dra. Amanda Sousa -->
+                <article class="list-card" onclick="openProject('dra-amanda-sousa', event)">
+                    <div class="list-thumb-wrapper">
+                        <img src="./dra-amanda-sousa/og-image.jpg" alt="Dra. Amanda Sousa - Odontologia" loading="lazy">
+                        <div class="list-seal-badge" title="Selo Dra. Amanda Sousa">
+                            <img src="./dra-amanda-sousa/capa/selo.png" alt="Selo Amanda">
+                        </div>
+                    </div>
+                    <div class="list-content">
+                        <div class="list-header-row">
+                            <h2 class="list-title">Dra. Amanda Sousa</h2>
+                            <span class="list-course-pill">🦷 Odontologia &bull; 22 Jan 2027</span>
+                            <span class="project-badge">
+                                <span class="status-dot-pulse"></span>
+                                Convite Ativo
+                            </span>
+                        </div>
+                        <p class="list-desc">Convite interativo de alta resolução segmentado em HTML/CSS, abertura realista de envelope com selo de cera, trilha sonora, contagem regressiva ao vivo e cópia de PIX em 1 clique.</p>
+                        <div class="list-tags">
+                            <span class="list-tag accent">📸 Polaroids Táteis</span>
+                            <span class="list-tag accent">🎵 Trilha Acústica</span>
+                            <span class="list-tag">🏛️ Spazio Nobre</span>
+                            <span class="list-tag">⏱️ Contagem Ao Vivo</span>
+                        </div>
+                    </div>
+                    <div class="list-actions">
+                        <span class="route-label">/dra-amanda-sousa</span>
+                        <a href="./dra-amanda-sousa/index.html" class="cta-btn" onclick="openProject('dra-amanda-sousa', event)">
+                            Acessar Convite
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Lista Item 3: Dra. Mylena Gomes -->
+                <article class="list-card" onclick="openProject('dra-mylena-gomes', event)">
+                    <div class="list-thumb-wrapper">
+                        <img src="./dra-mylena-gomes/og-image.jpg" alt="Dra. Mylena Gomes - Odontologia" loading="lazy">
+                        <div class="list-seal-badge" title="Selo Dra. Mylena Gomes">
+                            <img src="./dra-mylena-gomes/assets/selo.png" alt="Selo Mylena">
+                        </div>
+                    </div>
+                    <div class="list-content">
+                        <div class="list-header-row">
+                            <h2 class="list-title">Dra. Mylena Gomes</h2>
+                            <span class="list-course-pill">🦷 Odontologia &bull; 22 Jan 2027</span>
+                            <span class="project-badge">
+                                <span class="status-dot-pulse"></span>
+                                Convite Ativo
+                            </span>
+                        </div>
+                        <p class="list-desc">Convite interativo de formatura com abertura realista de envelope, selo de cera, trilha sonora oficial de fundo (Coldplay) e confirmação de presença via WhatsApp.</p>
+                        <div class="list-tags">
+                            <span class="list-tag accent">🕯️ Selo Cera Dourado</span>
+                            <span class="list-tag accent">📷 Memórias Polaroid</span>
+                            <span class="list-tag">📅 Google Agenda</span>
+                            <span class="list-tag">💬 WhatsApp</span>
+                        </div>
+                    </div>
+                    <div class="list-actions">
+                        <span class="route-label">/dra-mylena-gomes</span>
+                        <a href="./dra-mylena-gomes/index.html" class="cta-btn" onclick="openProject('dra-mylena-gomes', event)">
+                            Acessar Convite
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Lista Item 4: Dra. Emilly Victoria -->
+                <article class="list-card" onclick="openProject('dra-emilly-victoria', event)">
+                    <div class="list-thumb-wrapper">
+                        <img src="./dra-emilly-victoria/og-image.jpg" alt="Dra. Emilly Victoria - Medicina" loading="lazy">
+                        <div class="list-seal-badge" title="Selo Dra. Emilly Victoria">
+                            <img src="./dra-emilly-victoria/assets/selo.png" alt="Selo Emilly">
+                        </div>
+                    </div>
+                    <div class="list-content">
+                        <div class="list-header-row">
+                            <h2 class="list-title">Dra. Emilly Victoria</h2>
+                            <span class="list-course-pill">🩺 Medicina &bull; 10 Fev 2027</span>
+                            <span class="project-badge">
+                                <span class="status-dot-pulse"></span>
+                                Convite Ativo
+                            </span>
+                        </div>
+                        <p class="list-desc">Convite oficial com abertura animada de envelope, rompimento realista da faixa dourada e do selo de cera EV, música de fundo e mapa interativo.</p>
+                        <div class="list-tags">
+                            <span class="list-tag accent">🎗️ Faixa Animada</span>
+                            <span class="list-tag accent">🎵 João Gomes - Trilha</span>
+                            <span class="list-tag">📍 New Palace</span>
+                            <span class="list-tag">⏱️ Cronômetro Ao Vivo</span>
+                        </div>
+                    </div>
+                    <div class="list-actions">
+                        <span class="route-label">/dra-emilly-victoria</span>
+                        <a href="./dra-emilly-victoria/index.html" class="cta-btn" onclick="openProject('dra-emilly-victoria', event)">
+                            Acessar Convite
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                        </a>
+                    </div>
+                </article>
+
             </div>
         </main>
 
@@ -1771,51 +2218,44 @@
         }
 
         // ========================================================
-        // CONTROLE DE MODO DE VISUALIZAÇÃO (GALERIA MASONRY / CARROSSEL 3D)
+        // CONTROLE DE MODO DE VISUALIZAÇÃO (GALERIA / CARROSSEL / LISTA)
         // ========================================================
         const masonryContainer = document.getElementById('masonry-container');
         const carouselOuter = document.getElementById('carousel-outer');
+        const listContainer = document.getElementById('list-container');
         const tabMasonry = document.getElementById('tab-masonry');
         const tabCarousel = document.getElementById('tab-carousel');
+        const tabList = document.getElementById('tab-list');
 
         function setViewMode(mode) {
+            const allTabs = [
+                { id: 'masonry', tab: tabMasonry, el: masonryContainer, display: 'grid' },
+                { id: 'carousel', tab: tabCarousel, el: carouselOuter, display: 'block' },
+                { id: 'list', tab: tabList, el: listContainer, display: 'flex' }
+            ];
+
+            allTabs.forEach(item => {
+                const isActive = (item.id === mode);
+                if (item.tab) {
+                    item.tab.classList.toggle('active', isActive);
+                    item.tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+                }
+                if (item.el) {
+                    item.el.style.display = isActive ? item.display : 'none';
+                }
+            });
+
+            try {
+                localStorage.setItem('portal_view_mode', mode);
+            } catch (_) {}
+
             if (mode === 'carousel') {
-                if (masonryContainer) masonryContainer.style.display = 'none';
-                if (carouselOuter) carouselOuter.style.display = 'block';
-                if (tabMasonry) {
-                    tabMasonry.classList.remove('active');
-                    tabMasonry.setAttribute('aria-selected', 'false');
-                }
-                if (tabCarousel) {
-                    tabCarousel.classList.add('active');
-                    tabCarousel.setAttribute('aria-selected', 'true');
-                }
-                setupCards();
-                if (!animationFrameId) {
-                    animationFrameId = requestAnimationFrame(animate);
-                }
-                try { localStorage.setItem('portal_view_mode', 'carousel'); } catch (_) {}
-            } else {
-                if (carouselOuter) carouselOuter.style.display = 'none';
-                if (masonryContainer) masonryContainer.style.display = 'grid';
-                if (tabCarousel) {
-                    tabCarousel.classList.remove('active');
-                    tabCarousel.setAttribute('aria-selected', 'false');
-                }
-                if (tabMasonry) {
-                    tabMasonry.classList.add('active');
-                    tabMasonry.setAttribute('aria-selected', 'true');
-                }
-                if (animationFrameId) {
-                    cancelAnimationFrame(animationFrameId);
-                    animationFrameId = null;
-                }
-                try { localStorage.setItem('portal_view_mode', 'masonry'); } catch (_) {}
+                updateCarouselDots();
             }
         }
 
-        // Efeito de iluminação dinâmica (specular hover) nos cards Masonry
-        document.querySelectorAll('.masonry-card').forEach(card => {
+        // Efeito de iluminação dinâmica (specular hover) nos cards
+        document.querySelectorAll('.masonry-card, .list-card').forEach(card => {
             card.addEventListener('mousemove', (e) => {
                 const rect = card.getBoundingClientRect();
                 card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
@@ -1824,256 +2264,109 @@
         });
 
         // ========================================================
-        // CARROSSEL 3D ROLLING GALLERY & CILINDRO ESFÉRICO (REACTBITS)
-        // Rotação contínua, física de momentum, arrasto fluido e tilt reativo
+        // CARROSSEL MODERNO, RESPONSIVO E FLUIDO
         // ========================================================
-        const carouselStage = document.getElementById('carousel-stage');
-        const cylinder = document.getElementById('carousel-cylinder');
-        const cards = Array.from(document.querySelectorAll('.carousel-card'));
-        const totalCards = cards.length;
-        const angleStep = 360 / totalCards; // 60 graus para 6 cards
+        const carouselTrack = document.getElementById('carousel-track');
+        const carouselDots = document.querySelectorAll('.carousel-dot');
+        const carouselCards = Array.from(document.querySelectorAll('.carousel-item-card'));
 
-        let currentRotation = 0;
-        let velocity = 0;
-        let isDragging = false;
-        let hasMoved = false;
-        let startX = 0;
-        let lastX = 0;
-        let lastTime = 0;
-        let tiltX = 0;
-        let tiltZ = 0;
-        let targetTiltX = 0;
-        let targetTiltZ = 0;
-        let isHovering = false;
-        let animationFrameId = null;
+        let isDraggingTrack = false;
+        let startTrackX = 0;
+        let scrollStartLeft = 0;
+        let trackMoved = false;
 
-        function getRadius() {
-            if (window.innerWidth < 480) return 155;
-            if (window.innerWidth < 768) return 195;
-            return 270;
+        function getCardStep() {
+            if (!carouselCards.length) return 360;
+            const firstCard = carouselCards[0];
+            const style = window.getComputedStyle(carouselTrack);
+            const gap = parseFloat(style.gap) || 22;
+            return firstCard.offsetWidth + gap;
         }
 
-        // Posiciona cada card no anel cilíndrico / esférico 3D
-        function setupCards() {
-            const radius = getRadius();
-            cards.forEach((card, i) => {
-                const baseAngle = i * angleStep;
-                const rad = (baseAngle * Math.PI) / 180;
-                // Leve espiral / ondulação vertical esférica
-                const spiralY = Math.sin(rad) * 14;
-                card.dataset.baseAngle = baseAngle;
-                card.style.transform = `rotateY(${baseAngle}deg) translateZ(${radius}px) translateY(${spiralY}px)`;
+        function scrollCarousel(direction) {
+            if (!carouselTrack) return;
+            const step = getCardStep();
+            carouselTrack.scrollBy({
+                left: direction * step,
+                behavior: 'smooth'
             });
         }
 
-        setupCards();
-        window.addEventListener('resize', setupCards);
-
-        // Loop de Animação e Física (60/120 FPS Contínuo)
-        function animate() {
-            if (!isDragging) {
-                // Inércia de momentum com desaceleração exponencial
-                if (Math.abs(velocity) > 0.04) {
-                    currentRotation += velocity;
-                    velocity *= 0.93; // Atrito fluido
-                } else {
-                    // Atração elástica suave para alinhar o card frontal
-                    const snapAngle = Math.round(currentRotation / angleStep) * angleStep;
-                    currentRotation += (snapAngle - currentRotation) * 0.085;
-
-                    // Giro suave ambiente quando ocioso
-                    if (!isHovering && Math.abs(snapAngle - currentRotation) < 0.08) {
-                        currentRotation += 0.025;
-                    }
-                }
-            }
-
-            // Suavização do tilt 3D reativo ao cursor
-            tiltX += (targetTiltX - tiltX) * 0.08;
-            tiltZ += (targetTiltZ - tiltZ) * 0.08;
-
-            // Transforma o cilindro principal no espaço 3D
-            if (cylinder) {
-                cylinder.style.transform = `rotateX(${tiltX.toFixed(2)}deg) rotateZ(${tiltZ.toFixed(2)}deg) rotateY(${currentRotation.toFixed(2)}deg)`;
-            }
-
-            // Atualização contínua de profundidade, foco e opacidade
-            let closestIndex = 0;
-            let minDiff = Infinity;
-
-            cards.forEach((card, i) => {
-                const baseAngle = parseFloat(card.dataset.baseAngle || (i * angleStep));
-                // Ângulo relativo à câmera entre -180 e +180
-                const relAngle = ((baseAngle + currentRotation) % 360 + 540) % 360 - 180;
-                const absAngle = Math.abs(relAngle);
-
-                if (absAngle < minDiff) {
-                    minDiff = absAngle;
-                    closestIndex = i;
-                }
-
-                if (absAngle < 35) {
-                    // Card Frontal em Destaque
-                    card.classList.add('is-focused');
-                    card.style.opacity = '1';
-                    card.style.filter = 'blur(0px)';
-                    card.style.pointerEvents = 'auto';
-                    card.style.zIndex = '25';
-                } else if (absAngle < 105) {
-                    // Cards Laterais Flanqueando em Curva 3D
-                    card.classList.remove('is-focused');
-                    const flankOpacity = Math.max(0.62, 1 - (absAngle / 145));
-                    card.style.opacity = flankOpacity.toFixed(2);
-                    card.style.filter = 'blur(0.3px)';
-                    card.style.pointerEvents = 'auto';
-                    card.style.zIndex = '10';
-                } else {
-                    // Cards Traseiros no fundo do anel
-                    card.classList.remove('is-focused');
-                    card.style.opacity = '0.12';
-                    card.style.filter = 'blur(2px)';
-                    card.style.pointerEvents = 'none';
-                    card.style.zIndex = '1';
-                }
+        function goToCarouselIndex(index) {
+            if (!carouselCards[index] || !carouselTrack) return;
+            const targetCard = carouselCards[index];
+            const targetLeft = targetCard.offsetLeft - carouselTrack.offsetLeft - 10;
+            carouselTrack.scrollTo({
+                left: Math.max(0, targetLeft),
+                behavior: 'smooth'
             });
-
-            // Atualiza indicadores de projeto (0: Allana, 1: Amanda, 2: Mylena, 3: Emilly)
-            const activeProject = closestIndex % 4;
-            const dots = document.querySelectorAll('.dot-indicator');
-            dots.forEach((dot, idx) => {
-                if (idx === activeProject) {
-                    dot.classList.add('active');
-                } else {
-                    dot.classList.remove('active');
-                }
-            });
-
-            animationFrameId = requestAnimationFrame(animate);
         }
 
-        // ========================================================
-        // INTERATIVIDADE: ARRASTO COM MOUSE / TOUCH & TILT REATIVO
-        // ========================================================
-        if (carouselStage) {
-            carouselStage.addEventListener('pointerdown', (e) => {
-                // Se clicou no botão de acessar convite ou em link, permite o clique e não intercepta
-                if (e.target.closest('.cta-btn') || e.target.closest('a')) {
-                    return;
-                }
-                isDragging = true;
-                hasMoved = false;
-                startX = e.clientX;
-                lastX = e.clientX;
-                lastTime = performance.now();
-                velocity = 0;
-                carouselStage.classList.add('is-dragging');
+        function updateCarouselDots() {
+            if (!carouselTrack || !carouselCards.length) return;
+            const scrollLeft = carouselTrack.scrollLeft;
+            const step = getCardStep();
+            let activeIdx = Math.round(scrollLeft / step);
+            activeIdx = Math.max(0, Math.min(activeIdx, carouselCards.length - 1));
+
+            carouselDots.forEach((dot, idx) => {
+                dot.classList.toggle('active', idx === activeIdx);
+            });
+        }
+
+        if (carouselTrack) {
+            let scrollTimeout;
+            carouselTrack.addEventListener('scroll', () => {
+                clearTimeout(scrollTimeout);
+                scrollTimeout = setTimeout(updateCarouselDots, 40);
+            }, { passive: true });
+
+            // Suporte a arrasto suave com mouse/pointer no track
+            carouselTrack.addEventListener('pointerdown', (e) => {
+                if (e.target.closest('.cta-btn') || e.target.closest('a')) return;
+                isDraggingTrack = true;
+                trackMoved = false;
+                startTrackX = e.clientX;
+                scrollStartLeft = carouselTrack.scrollLeft;
+                carouselTrack.classList.add('is-dragging');
                 try {
-                    carouselStage.setPointerCapture(e.pointerId);
+                    carouselTrack.setPointerCapture(e.pointerId);
                 } catch (_) {}
             });
 
-            carouselStage.addEventListener('pointermove', (e) => {
-                const rect = carouselStage.getBoundingClientRect();
-                const centerX = rect.left + rect.width / 2;
-                const centerY = rect.top + rect.height / 2;
-
-                // Tilt 3D reativo acompanhando o cursor
-                targetTiltX = ((e.clientY - centerY) / (rect.height / 2)) * -6.5;
-                targetTiltZ = ((e.clientX - centerX) / (rect.width / 2)) * 3.5;
-
-                // Brilho especular no vidro de cada card
-                cards.forEach(card => {
-                    const cRect = card.getBoundingClientRect();
-                    const mouseX = e.clientX - cRect.left;
-                    const mouseY = e.clientY - cRect.top;
-                    card.style.setProperty('--mouse-x', `${mouseX}px`);
-                    card.style.setProperty('--mouse-y', `${mouseY}px`);
-                });
-
-                if (!isDragging) return;
-
-                const now = performance.now();
-                const deltaX = e.clientX - lastX;
-                const dt = Math.max(1, now - lastTime);
-
-                if (Math.abs(e.clientX - startX) > 6) {
-                    hasMoved = true;
+            carouselTrack.addEventListener('pointermove', (e) => {
+                if (!isDraggingTrack) return;
+                const deltaX = e.clientX - startTrackX;
+                if (Math.abs(deltaX) > 6) {
+                    trackMoved = true;
                 }
-
-                const sensitivity = window.innerWidth < 768 ? 0.32 : 0.22;
-                currentRotation += deltaX * sensitivity;
-                velocity = (deltaX / dt) * 12;
-
-                lastX = e.clientX;
-                lastTime = now;
+                carouselTrack.scrollLeft = scrollStartLeft - deltaX;
             });
 
-            function endDrag(e) {
-                if (!isDragging) return;
-                isDragging = false;
-                carouselStage.classList.remove('is-dragging');
+            function endTrackDrag(e) {
+                if (!isDraggingTrack) return;
+                isDraggingTrack = false;
+                carouselTrack.classList.remove('is-dragging');
                 try {
-                    carouselStage.releasePointerCapture(e.pointerId);
+                    carouselTrack.releasePointerCapture(e.pointerId);
                 } catch (_) {}
+                updateCarouselDots();
             }
 
-            carouselStage.addEventListener('pointerup', endDrag);
-            carouselStage.addEventListener('pointercancel', endDrag);
-
-            carouselStage.addEventListener('mouseenter', () => { isHovering = true; });
-            carouselStage.addEventListener('mouseleave', () => {
-                isHovering = false;
-                targetTiltX = 0;
-                targetTiltZ = 0;
-            });
+            carouselTrack.addEventListener('pointerup', endTrackDrag);
+            carouselTrack.addEventListener('pointercancel', endTrackDrag);
         }
 
-        // Clique em card traz suavemente para o centro
-        function handleCardClick(index, e) {
-            if (e && (e.target.closest('.cta-btn') || e.target.closest('a'))) return;
-            if (hasMoved) return; // Se foi gesto de arrasto, ignora clique
-            const baseAngle = parseFloat(cards[index].dataset.baseAngle || (index * angleStep));
-            const relAngle = ((baseAngle + currentRotation) % 360 + 540) % 360 - 180;
-            currentRotation -= relAngle;
-            velocity = 0;
-        }
-
-        function nextCard() {
-            currentRotation -= angleStep;
-            velocity = 0;
-        }
-
-        function prevCard() {
-            currentRotation += angleStep;
-            velocity = 0;
-        }
-
-        function goToProject(projectIndex) {
-            let bestDiff = Infinity;
-            let targetCardAngle = 0;
-            cards.forEach((card, i) => {
-                if (i % 4 === projectIndex) {
-                    const baseAngle = parseFloat(card.dataset.baseAngle || (i * angleStep));
-                    const relAngle = ((baseAngle + currentRotation) % 360 + 540) % 360 - 180;
-                    if (Math.abs(relAngle) < bestDiff) {
-                        bestDiff = Math.abs(relAngle);
-                        targetCardAngle = baseAngle;
-                    }
-                }
-            });
-            const rel = ((targetCardAngle + currentRotation) % 360 + 540) % 360 - 180;
-            currentRotation -= rel;
-            velocity = 0;
-        }
-
-        // Suporte a teclado
+        // Navegação por setas do teclado
         window.addEventListener('keydown', (e) => {
             if (!lockOverlay.classList.contains('unlocked')) return;
-            if (e.key === 'ArrowRight') nextCard();
-            if (e.key === 'ArrowLeft') prevCard();
+            if (carouselOuter && carouselOuter.style.display !== 'none') {
+                if (e.key === 'ArrowRight') scrollCarousel(1);
+                if (e.key === 'ArrowLeft') scrollCarousel(-1);
+            }
         });
 
-        // Inicialização do modo de exibição (padrão: Galeria Masonry moderna)
+        // Inicialização do modo de exibição (padrão: Galeria)
         const initialView = localStorage.getItem('portal_view_mode') || 'masonry';
         setViewMode(initialView);
     </script>
