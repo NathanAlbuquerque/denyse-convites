@@ -1187,12 +1187,70 @@
       white-space: nowrap;
     }
 
+    /* ==========================================================================
+       AVATAR DO DOUTOR (MODO VÍDEO ANIMADO SEAMLESS LOOP vs MODO IMAGEM 13)
+       Para voltar para a imagem 13 estática, basta trocar "mode-video" por
+       "mode-image" na div #avatar-rodrigo-slot!
+       ========================================================================== */
+    .avatar-rodrigo-slot.mode-video .el-13-avatar {
+      display: none !important;
+    }
+
+    .avatar-rodrigo-slot.mode-image .el-13-avatar-video-wrap {
+      display: none !important;
+    }
+
     .el-13-avatar {
       left: 51.49%;
       top: 59.75%;
       width: 41.58%;
       z-index: 3;
       animation: avatarFloat 4.6s ease-in-out infinite;
+    }
+
+    .el-13-avatar-video-wrap {
+      left: 34.19%;
+      top: 59.66%;
+      width: 75.89%;
+      aspect-ratio: 1280 / 720;
+      z-index: 3;
+      pointer-events: none;
+      background-color: #ffffff;
+      isolation: isolate;
+      /* Remove o fundo branco fundindo com o fundo branco do convite */
+      mix-blend-mode: multiply;
+      filter: brightness(1.03) contrast(1.04);
+      /* Suaviza o recorte inferior na cintura e as bordas laterais do vídeo 16:9 */
+      -webkit-mask-image:
+        linear-gradient(to bottom, #000 0%, #000 78%, rgba(0, 0, 0, 0.45) 90%, transparent 98%),
+        linear-gradient(to right, transparent 0%, #000 18%, #000 84%, transparent 100%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(to bottom, #000 0%, #000 78%, rgba(0, 0, 0, 0.45) 90%, transparent 98%),
+        linear-gradient(to right, transparent 0%, #000 18%, #000 84%, transparent 100%);
+      mask-composite: intersect;
+    }
+
+    .avatar-vid-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 0;
+      transition: opacity 0.48s ease-in-out;
+      pointer-events: none;
+    }
+
+    .avatar-vid-layer.is-active {
+      opacity: 1;
+      z-index: 2;
+    }
+
+    .avatar-vid-layer.is-under {
+      opacity: 1;
+      z-index: 1;
     }
 
     @keyframes avatarFloat {
@@ -1954,11 +2012,43 @@
         <p class="txt-open-food">OPEN FOOD</p>
         <p class="txt-open-bar">Open Bar</p>
 
-        <img
-          src="./convite/13-avatar.png"
-          alt="Ilustração Dr. Rodrigo Almeida comemorando"
-          class="el-img el-13-avatar"
-        >
+        <!--
+          AVATAR DO DOUTOR (SEAMLESS LOOP):
+          - "mode-video" exibe o vídeo animado (./convite/animacao.mp4) com loop contínuo imperceptível
+          - Para voltar para a imagem 13 estática, basta trocar "mode-video" por "mode-image" abaixo!
+        -->
+        <div id="avatar-rodrigo-slot" class="avatar-rodrigo-slot mode-video">
+          <div class="el-img el-13-avatar-video-wrap" aria-label="Animação Dr. Rodrigo Almeida comemorando">
+            <video
+              id="avatar-vid-a"
+              src="./convite/animacao.mp4"
+              class="avatar-vid-layer is-active"
+              autoplay
+              loop
+              muted
+              playsinline
+              webkit-playsinline
+              preload="auto"
+            ></video>
+            <video
+              id="avatar-vid-b"
+              src="./convite/animacao.mp4"
+              class="avatar-vid-layer"
+              loop
+              muted
+              playsinline
+              webkit-playsinline
+              preload="auto"
+            ></video>
+          </div>
+          <img
+            src="./convite/13-avatar.png"
+            alt="Ilustração Dr. Rodrigo Almeida comemorando"
+            class="el-img el-13-avatar"
+            loading="lazy"
+            decoding="async"
+          >
+        </div>
 
         <!-- Card 1: Trajes -->
         <div class="info-card info-card-trajes">
@@ -2407,6 +2497,67 @@
       }
 
       btnCopyPix.addEventListener('click', copyPix);
+
+      // ==========================================================================
+      // DUAL-BUFFER SEAMLESS VIDEO LOOP ENGINE (ZERO-HITCH CROSSFADE)
+      // ==========================================================================
+      const vidA = document.getElementById('avatar-vid-a');
+      const vidB = document.getElementById('avatar-vid-b');
+
+      if (vidA && vidB) {
+        let frontVid = vidA;
+        let backVid = vidB;
+        let isCrossfading = false;
+        const OVERLAP_SEC = 0.52;
+
+        function ensureAvatarPlaying() {
+          if (frontVid.paused) {
+            frontVid.play().catch(() => {});
+          }
+        }
+
+        function checkSeamlessLoop() {
+          const dur = frontVid.duration;
+          if (!isCrossfading && dur && isFinite(dur) && frontVid.currentTime >= dur - OVERLAP_SEC) {
+            isCrossfading = true;
+            backVid.currentTime = 0;
+            const playPromise = backVid.play();
+
+            const triggerSwap = () => {
+              // Keep frontVid opaque underneath while backVid fades in on top
+              frontVid.classList.remove('is-active');
+              frontVid.classList.add('is-under');
+              backVid.classList.add('is-active');
+
+              setTimeout(() => {
+                frontVid.classList.remove('is-under');
+                frontVid.pause();
+                frontVid.currentTime = 0;
+                const tmp = frontVid;
+                frontVid = backVid;
+                backVid = tmp;
+                isCrossfading = false;
+              }, 500);
+            };
+
+            if (playPromise !== undefined) {
+              playPromise.then(triggerSwap).catch(() => {
+                // Fallback to native cosine-blended loop on frontVid
+                isCrossfading = false;
+              });
+            } else {
+              triggerSwap();
+            }
+          }
+          requestAnimationFrame(checkSeamlessLoop);
+        }
+
+        requestAnimationFrame(checkSeamlessLoop);
+        btnOpenSeal.addEventListener('click', ensureAvatarPlaying);
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden) ensureAvatarPlaying();
+        });
+      }
 
       // ==========================================================================
       // INTERACTIVE POLAROID HANDHELD VIEWER + STUDIO FOLEY SOUND EFFECT
