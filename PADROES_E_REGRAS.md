@@ -170,7 +170,31 @@ Sempre que um convite contiver fotos em estilo **Polaroid** (agradecimentos, fam
 
 ---
 
-## 6. 🚀 Padrão para Atualizar a Vercel
+## 6. ⚡ Padrão Anti-Cache & Cache-Busting (Garantia de Atualização Imediata em Celulares)
+
+Dispositivos móveis (especialmente navegadores iOS/Safari e Android/Chrome) costumam manter arquivos de áudio, estilos e o próprio HTML em cache agressivo para economizar dados móveis. Para garantir que clientes e convidados sempre visualizem as alterações e ouçam atualizações imediatamente sem intervenção manual, **é obrigatório** seguir as seguintes práticas:
+
+### 1. Meta Tags Anti-Cache no `<head>` do HTML
+Todo arquivo `index.html` (tanto da Central quanto dos convites individuais) deve conter as diretivas no cabeçalho:
+```html
+<!-- Cache Control (Garante sempre o carregamento imediato da versão mais recente nos celulares) -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+```
+
+### 2. Cache-Busting por Query String em Mídias e Assets Atualizados
+Sempre que um áudio, vídeo ou imagem existente for substituído ou ajustado (ex: corte de música, nova foto ou vídeo de avatar), incremente uma query string de versão no `src`:
+- Áudio: `<audio id="bg-music" src="./som-de-fundo.mp3?v=2" preload="auto" loop></audio>`
+- Vídeo: `<video src="./convite/animacao.mp4?v=2" ...></video>`
+- Imagens críticas: `<img src="./convite/foto.png?v=2" ...>`
+
+> [!TIP]
+> Caso o cliente precise verificar um ajuste em tempo real antes de qualquer propagação, envie o link no WhatsApp com parâmetro no final (ex: `https://denyse-convites.vercel.app/slug-do-cliente/?v=2`). O navegador trata como URL inédita e não utiliza cache antigo.
+
+---
+
+## 7. 🚀 Padrão para Atualizar a Vercel
 
 O projeto possui integração contínua (CI/CD) direta com o repositório GitHub via branch `main`:
 
