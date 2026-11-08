@@ -1079,7 +1079,7 @@
 
     .el-10-polaroid-familia {
       left: 11.88%;
-      top: 52.15%;
+      top: 51.96%;
       width: 52.60%;
       z-index: 3;
       animation: polaroidFloatFam 5.2s ease-in-out infinite;
@@ -1087,10 +1087,94 @@
 
     .el-11-polaroid-avo {
       left: 53.96%;
-      top: 53.00%;
+      top: 52.80%;
       width: 34.28%;
       z-index: 4;
       animation: polaroidFloatAvo 5.8s ease-in-out 1.4s infinite;
+    }
+
+    /* Elegant Animated Click/Tap Hint Below Polaroids */
+    .polaroid-click-hint {
+      position: absolute;
+      left: 50%;
+      top: 56.56%;
+      transform: translateX(-50%);
+      z-index: 6;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.15cqw;
+      padding: 0.55cqw 2.45cqw 0.55cqw 1.85cqw;
+      border-radius: 999px;
+      background: rgba(255, 252, 247, 0.92);
+      border: 0.14cqw solid rgba(179, 129, 43, 0.42);
+      box-shadow: 0 3px 12px rgba(75, 5, 10, 0.09);
+      pointer-events: auto;
+      cursor: pointer;
+      white-space: nowrap;
+      user-select: none;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .polaroid-click-hint:hover {
+      transform: translateX(-50%) translateY(-1px) scale(1.03);
+      border-color: rgba(179, 129, 43, 0.78);
+      box-shadow: 0 5px 15px rgba(75, 5, 10, 0.16);
+    }
+
+    .polaroid-hint-icon-wrap {
+      position: relative;
+      width: 3.15cqw;
+      height: 3.15cqw;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .polaroid-hint-ripple {
+      position: absolute;
+      top: 12%;
+      left: 26%;
+      width: 1.55cqw;
+      height: 1.55cqw;
+      border-radius: 50%;
+      border: 0.18cqw solid #b3812b;
+      opacity: 0;
+      pointer-events: none;
+      animation: hintTapRipple 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+
+    .polaroid-hint-hand {
+      width: 100%;
+      height: 100%;
+      display: block;
+      color: var(--wine);
+      transform-origin: 40% 25%;
+      animation: hintHandTap 2.2s ease-in-out infinite;
+    }
+
+    .polaroid-hint-text {
+      font-family: 'Belgiano Serif', Georgia, serif;
+      font-weight: 400;
+      font-size: 2.08cqw;
+      line-height: 1;
+      letter-spacing: 0.02em;
+      color: var(--wine);
+    }
+
+    @keyframes hintHandTap {
+      0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+      28% { transform: translate(-0.18cqw, -0.28cqw) rotate(-8deg) scale(0.88); }
+      44% { transform: translate(0, 0.05cqw) rotate(0deg) scale(1.04); }
+      62% { transform: translate(0, 0) rotate(0deg) scale(1); }
+    }
+
+    @keyframes hintTapRipple {
+      0%, 22% { transform: translate(-50%, -50%) scale(0.3); opacity: 0; }
+      32% { opacity: 0.85; }
+      68% { transform: translate(-50%, -50%) scale(2.15); opacity: 0; }
+      100% { transform: translate(-50%, -50%) scale(2.15); opacity: 0; }
     }
 
     @keyframes polaroidFloatFam {
@@ -1998,6 +2082,30 @@
           tabindex="0"
           aria-label="Ver foto polaroid em homenagem ao avô em detalhes"
         >
+
+        <!-- Indicador Visual Elegante de Polaroid Clicável -->
+        <div
+          id="polaroid-click-hint"
+          class="polaroid-click-hint"
+          role="button"
+          tabindex="0"
+          aria-label="Clique nas fotos polaroid para ampliar"
+        >
+          <span class="polaroid-hint-icon-wrap" aria-hidden="true">
+            <span class="polaroid-hint-ripple"></span>
+            <svg class="polaroid-hint-hand" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Dedo indicador elegante com detalhe dourado -->
+              <path
+                d="M10.5 3.5C10.5 2.67 11.17 2 12 2C12.83 2 13.5 2.67 13.5 3.5V10.2L16.85 11.35C17.88 11.7 18.5 12.74 18.33 13.82L17.48 19.25C17.26 20.66 16.05 21.7 14.62 21.7H10.15C8.96 21.7 7.89 21.02 7.38 19.95L5.22 15.42C4.86 14.66 5.14 13.75 5.87 13.34C6.55 12.96 7.41 13.16 7.84 13.81L9.0 15.55V3.5H10.5Z"
+                fill="currentColor"
+                stroke="#b3812b"
+                stroke-width="0.9"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          <span class="polaroid-hint-text">Clique nas fotos para ampliar</span>
+        </div>
       </div>
 
       <!-- GROUP 5: INFORMAÇÕES, AVATAR, TRAJES, INGRESSOS, PRESENÇA & PIX -->
@@ -2219,6 +2327,9 @@
 
       let isOpening = false;
       let isMusicPlaying = false;
+      let musicFadeTimer = null;
+      const MUSIC_START_OFFSET_SEC = 15;
+      const MUSIC_TARGET_VOLUME = 0.65;
 
       // Update Music UI Button
       function syncMusicUI() {
@@ -2233,14 +2344,82 @@
         }
       }
 
+      // Smooth Gradual Volume Fade-In (avoids startling the guest on chorus entry)
+      function fadeMusicVolumeIn(durationMs) {
+        if (!bgMusic) return;
+        clearInterval(musicFadeTimer);
+        const startVol = 0.02;
+        const targetVol = MUSIC_TARGET_VOLUME;
+        const stepMs = 50;
+        const totalSteps = Math.max(1, Math.floor(durationMs / stepMs));
+        let currentStep = 0;
+
+        bgMusic.volume = startVol;
+        musicFadeTimer = setInterval(() => {
+          if (!bgMusic || bgMusic.paused) {
+            clearInterval(musicFadeTimer);
+            return;
+          }
+          currentStep++;
+          const progress = Math.min(1, currentStep / totalSteps);
+          // Quadratic ease-in-out so the initial seconds are super gentle
+          const eased = progress < 0.5
+            ? 2 * progress * progress
+            : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+          bgMusic.volume = Math.min(targetVol, startVol + (targetVol - startVol) * eased);
+
+          if (progress >= 1) {
+            clearInterval(musicFadeTimer);
+          }
+        }, stepMs);
+      }
+
+      function seekMusicToChorus() {
+        if (!bgMusic) return;
+        try {
+          if (bgMusic.readyState >= 1) {
+            bgMusic.currentTime = MUSIC_START_OFFSET_SEC;
+          } else {
+            bgMusic.addEventListener(
+              'loadedmetadata',
+              () => {
+                try { bgMusic.currentTime = MUSIC_START_OFFSET_SEC; } catch (_) {}
+              },
+              { once: true }
+            );
+          }
+        } catch (_) {}
+      }
+
+      // Pre-align audio to 00:15 when metadata loads
+      if (bgMusic) {
+        if (bgMusic.readyState >= 1) {
+          try { bgMusic.currentTime = MUSIC_START_OFFSET_SEC; } catch (_) {}
+        } else {
+          bgMusic.addEventListener(
+            'loadedmetadata',
+            () => {
+              if (bgMusic.currentTime < 1) {
+                try { bgMusic.currentTime = MUSIC_START_OFFSET_SEC; } catch (_) {}
+              }
+            },
+            { once: true }
+          );
+        }
+      }
+
       function startBackgroundMusic() {
         if (!bgMusic) return;
-        bgMusic.volume = 0.65;
+        if (bgMusic.currentTime < MUSIC_START_OFFSET_SEC - 0.5) {
+          seekMusicToChorus();
+        }
+        bgMusic.volume = 0.02;
         const p = bgMusic.play();
         if (p !== undefined) {
           p.then(() => {
             isMusicPlaying = true;
             syncMusicUI();
+            fadeMusicVolumeIn(3800);
           }).catch(() => {
             isMusicPlaying = false;
             syncMusicUI();
@@ -2252,11 +2431,17 @@
         btnToggleMusic.addEventListener('click', () => {
           if (!bgMusic) return;
           if (bgMusic.paused) {
+            if (bgMusic.currentTime < 1) {
+              seekMusicToChorus();
+            }
+            bgMusic.volume = 0.02;
             bgMusic.play().then(() => {
               isMusicPlaying = true;
               syncMusicUI();
+              fadeMusicVolumeIn(1600);
             }).catch(() => {});
           } else {
+            clearInterval(musicFadeTimer);
             bgMusic.pause();
             isMusicPlaying = false;
             syncMusicUI();
@@ -2567,6 +2752,7 @@
       const polaroidViewerImg = document.getElementById('polaroid-viewer-img');
       const polaroidSfx = document.getElementById('polaroid-sfx');
       const polaroids = document.querySelectorAll('.polaroid-interactive');
+      const polaroidClickHint = document.getElementById('polaroid-click-hint');
 
       let activePolaroidEl = null;
       let isClosingPolaroid = false;
@@ -2727,6 +2913,19 @@
           }
         });
       });
+
+      if (polaroidClickHint && polaroids.length > 0) {
+        polaroidClickHint.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openPolaroid(polaroids[0]);
+        });
+        polaroidClickHint.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openPolaroid(polaroids[0]);
+          }
+        });
+      }
 
       polaroidViewer.addEventListener('click', closePolaroid);
       document.addEventListener('keydown', (e) => {
