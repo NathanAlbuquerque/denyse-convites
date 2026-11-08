@@ -24,7 +24,7 @@ Antes de finalizar qualquer convite ou rodar commits de entrega:
 
 ## 2. 🏛️ Padrão para Adicionar na Central de Convites
 
-Sempre que um novo convite for finalizado, ele **deve** ser integrado nos 4 pontos do projeto:
+Sempre que um novo convite for finalizado, ele **deve** ser integrado nos 5 pontos do projeto:
 
 1. **Galeria Masonry (`index.html`)**:
    - Adicionar o card `<article class="masonry-card" onclick="openProject('slug-do-cliente', event)">` com:
@@ -33,40 +33,90 @@ Sempre que um novo convite for finalizado, ele **deve** ser integrado nos 4 pont
      - Título com grau e nome (ex: `Dr. Rodrigo Almeida`).
      - Curso, data do evento, descrição e tags de recursos interativos (`card-tag`).
      - Rota e botão "Acessar Convite".
-2. **Carrossel 3D Rolling Gallery (`index.html`)**:
-   - Adicionar o `<article class="carousel-card" data-index="N" onclick="handleCardClick(N, event)">` dentro de `#carousel-cylinder`.
-   - Adicionar o respectivo indicador `<span class="dot-indicator" onclick="goToProject(N)" title="..."></span>` em `#carousel-dots`.
-3. **Rotas e Servidores**:
+2. **Carrossel Moderno (`index.html`)**:
+   - Adicionar `<article class="carousel-item-card" onclick="openProject('slug-do-cliente', event)">` dentro de `#carousel-track`.
+   - Adicionar o respectivo indicador `<button type="button" class="carousel-dot" onclick="goToCarouselIndex(N)" title="...">` em `#carousel-dots`.
+3. **Visualização em Lista Luxuosa (`index.html`)**:
+   - Adicionar `<article class="list-card" onclick="openProject('slug-do-cliente', event)">` dentro de `#list-container`.
+   - Incluir miniatura com selo sobreposto (`list-thumb-wrapper`), metadados acadêmicos (`list-content`), tags de diferenciais e botão CTA com rota.
+4. **Rotas e Servidores**:
    - Conferir se a rota limpa está mapeada em `vercel.json` (se necessário).
    - Adicionar a rota amigável em `server.js` (para testes locais em `node server.js`).
-4. **Documentação (`README.md`)**:
+5. **Script de Base Obrigatório no Convite**:
+   - Todo novo convite **deve obrigatoriamente** incluir no `<head>` do seu `index.html` o script de resolução dinâmica de base:
+     ```html
+     <!-- Resolução dinâmica universal para file://, servidores locais e Vercel (cleanUrls sem barra final) -->
+     <script>
+       (function () {
+         if (window.location.protocol !== 'file:') {
+           const path = window.location.pathname;
+           if (
+             path.endsWith('/slug-do-cliente') ||
+             path.endsWith('/slug-do-cliente/') ||
+             path.endsWith('/slug-do-cliente/index.html')
+           ) {
+             const base = document.createElement('base');
+             base.href = '/slug-do-cliente/';
+             document.head.prepend(base);
+           }
+         }
+       })();
+     </script>
+     ```
+     *Sem essa tag, URLs limpas na Vercel (ex: `/slug-do-cliente`) tentarão carregar assets relativos (`./convite/...`, `./som-de-fundo.mp3`) na raiz do domínio, quebrando imagens e áudio.*
+6. **Documentação (`README.md`)**:
    - Adicionar a seção detalhada do cliente sob `## 🏛️ Projetos Disponíveis` listando rota, favicon, banner OG, arquitetura técnica e recursos interativos.
    - Adicionar o link local na seção `Execução e Testes Locais`.
 
 ---
 
-## 3. 📦 Padrão para Commitar
+## 3. 📦 Padrão para Commitar — Commits Atômicos e Granularidade
 
-Seguir rigorosamente o padrão **Gitmoji + Conventional Commits**:
+Seguir rigorosamente o princípio de **Commits Atômicos** aliado ao padrão **Gitmoji + Conventional Commits**.
 
-- **Formato**:
-  ```
-  :emoji: tipo: descrição clara em português
-  ```
-- **Tabela de Emojis e Tipos Comuns**:
-  - `:sparkles: feat:` — Novo convite, funcionalidade interativa, novo recurso.
-  - `:bug: fix:` — Correção de bugs, desalinhamentos visuais ou problemas de áudio.
-  - `:recycle: refactor:` — Reconstrução de imagem em HTML/CSS puro, unificação de fontes.
-  - `:art: style:` — Ajustes puramente estéticos, margens, cores e sombras.
-  - `:wastebasket: chore:` ou `:fire: chore:` — Limpeza de arquivos obsoletos/lixo.
-  - `:memo: docs:` — Atualizações de documentação, regras e README.
-  - `:rocket: deploy:` — Ajustes específicos de build e deploy.
+### 🎯 Princípio da Atomicidade (Single Responsibility)
+- **Um commit = Uma única unidade lógica de trabalho independente**.
+- **NUNCA** agrupar tarefas de naturezas diferentes em um único commit. 
+- **Regra de Ouro do "E"**: Se a mensagem do commit precisa usar conjunções como *"adiciona X e integra Y e atualiza regras Z"*, o commit **está grande demais e deve ser dividido em commits menores**.
+- **Benefícios**:
+  - Permite fazer `git revert` de um recurso problemático sem desfazer outras melhorias.
+  - Facilita revisão e entendimento do histórico no GitHub.
+  - Reduz drasticamente o risco de conflitos de merge e regressões.
 
-- **Checklist pré-commit**:
-  1. `git status` para revisar tudo o que será versionado.
-  2. Garantir que arquivos temporários e referências grandes foram limpos.
-  3. `git add <arquivos>` e `git commit -m ":emoji: tipo: ..."`
-  4. `git push origin main`
+### 📋 Divisão Obrigatória de Commits para Novos Clientes
+Ao desenvolver e publicar um novo cliente, realizar a entrega em commits separados e sequenciais:
+
+1. **Commit do Convite**:
+   - Apenas os arquivos da pasta do cliente (`slug-do-cliente/*`).
+   - Exemplo: `:sparkles: feat(dr-rodrigo-almeida): implementa convite interativo com abertura 3D e seções completas`
+2. **Commit da Central de Convites**:
+   - Apenas as alterações no `index.html` raiz (Galeria, Carrossel e Lista).
+   - Exemplo: `:sparkles: feat(central): integra Dr. Rodrigo Almeida na galeria, carrossel e lista`
+3. **Commit de Limpeza (quando aplicável)**:
+   - Apenas a remoção de arquivos obsoletos/lixo.
+   - Exemplo: `:fire: chore(dr-rodrigo-almeida): remove arquivos temporários de rascunho e referências pdf`
+4. **Commit de Correção (quando aplicável)**:
+   - Apenas o fix pontual.
+   - Exemplo: `:bug: fix(dr-rodrigo-almeida): corrige resolução de assets relativos e áudio na Vercel`
+5. **Commit de Documentação / Regras**:
+   - Apenas arquivos de documentação (`README.md`, `PADROES_E_REGRAS.md`).
+   - Exemplo: `:memo: docs: atualiza README e diretrizes com padrão de commits atômicos`
+
+### 🏷️ Tabela de Emojis e Tipos Comuns
+- `:sparkles: feat(<escopo>):` — Novo convite, funcionalidade interativa ou novo recurso.
+- `:bug: fix(<escopo>):` — Correção de bugs, rotas, caminhos de assets ou reprodução de áudio.
+- `:recycle: refactor(<escopo>):` — Reconstrução de imagem em HTML/CSS puro, unificação de fontes.
+- `:art: style(<escopo>):` — Ajustes visuais, margens, cores, sombras e tipografia.
+- `:fire: chore(<escopo>):` — Limpeza de arquivos obsoletos, lixo e rascunhos.
+- `:memo: docs:` — Atualizações de documentação, README e regras.
+- `:rocket: deploy:` — Ajustes específicos de build e deploy na Vercel.
+
+### 🔍 Checklist Pré-Commit
+1. Rodar `git status` para inspecionar exatamente os arquivos alterados.
+2. Usar `git add <arquivo_especifico>` ou `git add <pasta_especifica>` — **evitar** `git add -A` ou `git add .` às cegas.
+3. Formular mensagem objetiva no padrão `:emoji: tipo(escopo): descrição concisa em português`.
+4. Testar localmente antes de comitar.
+5. `git push origin main`.
 
 ---
 
