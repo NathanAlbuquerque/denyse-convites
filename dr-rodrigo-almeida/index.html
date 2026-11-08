@@ -1786,7 +1786,7 @@
 <body class="locked">
 
   <!-- Background Music & Polaroid Foley Sound Effect -->
-  <audio id="bg-music" src="./som-de-fundo.mp3?v=2" preload="auto" loop></audio>
+  <audio id="bg-music" src="./som-de-fundo.mp3?v=3" preload="auto" loop></audio>
   <audio id="polaroid-sfx" src="./efeito-polaroid.mp3" preload="auto"></audio>
 
   <!-- ==========================================================================
@@ -2333,7 +2333,6 @@
       let isOpening = false;
       let isMusicPlaying = false;
       let musicFadeTimer = null;
-      const MUSIC_START_OFFSET_SEC = 15;
       const MUSIC_TARGET_VOLUME = 0.65;
 
       // Update Music UI Button
@@ -2379,45 +2378,9 @@
         }, stepMs);
       }
 
-      function seekMusicToChorus() {
-        if (!bgMusic) return;
-        try {
-          if (bgMusic.readyState >= 1) {
-            bgMusic.currentTime = MUSIC_START_OFFSET_SEC;
-          } else {
-            bgMusic.addEventListener(
-              'loadedmetadata',
-              () => {
-                try { bgMusic.currentTime = MUSIC_START_OFFSET_SEC; } catch (_) {}
-              },
-              { once: true }
-            );
-          }
-        } catch (_) {}
-      }
-
-      // Pre-align audio to 00:15 when metadata loads
-      if (bgMusic) {
-        if (bgMusic.readyState >= 1) {
-          try { bgMusic.currentTime = MUSIC_START_OFFSET_SEC; } catch (_) {}
-        } else {
-          bgMusic.addEventListener(
-            'loadedmetadata',
-            () => {
-              if (bgMusic.currentTime < 1) {
-                try { bgMusic.currentTime = MUSIC_START_OFFSET_SEC; } catch (_) {}
-              }
-            },
-            { once: true }
-          );
-        }
-      }
-
       function startBackgroundMusic() {
         if (!bgMusic) return;
-        if (bgMusic.currentTime < MUSIC_START_OFFSET_SEC - 0.5) {
-          seekMusicToChorus();
-        }
+        bgMusic.currentTime = 0;
         bgMusic.volume = 0.02;
         const p = bgMusic.play();
         if (p !== undefined) {
@@ -2436,9 +2399,6 @@
         btnToggleMusic.addEventListener('click', () => {
           if (!bgMusic) return;
           if (bgMusic.paused) {
-            if (bgMusic.currentTime < 1) {
-              seekMusicToChorus();
-            }
             bgMusic.volume = 0.02;
             bgMusic.play().then(() => {
               isMusicPlaying = true;
