@@ -24,6 +24,24 @@
 
   <link rel="icon" type="image/png" href="./favicon.png">
 
+  <!-- Resolução dinâmica universal para file://, servidores locais e Vercel (cleanUrls sem barra final) -->
+  <script>
+    (function () {
+      if (window.location.protocol !== 'file:') {
+        const path = window.location.pathname;
+        if (
+          path.endsWith('/dr-rodrigo-almeida') ||
+          path.endsWith('/dr-rodrigo-almeida/') ||
+          path.endsWith('/dr-rodrigo-almeida/index.html')
+        ) {
+          const base = document.createElement('base');
+          base.href = '/dr-rodrigo-almeida/';
+          document.head.prepend(base);
+        }
+      }
+    })();
+  </script>
+
   <!-- Google Fonts: Allura & Quicksand -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
