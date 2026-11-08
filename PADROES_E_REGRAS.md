@@ -120,7 +120,57 @@ Ao desenvolver e publicar um novo cliente, realizar a entrega em commits separad
 
 ---
 
-## 4. 🚀 Padrão para Atualizar a Vercel
+## 4. 📁 Padrão de Organização de Pastas e Estrutura dos Clientes
+
+Cada novo cliente **deve seguir rigorosamente** a mesma árvore hierárquica e nomenclatura de arquivos para garantir padronização, manutenibilidade e carregamento otimizado:
+
+```
+/nome-do-cliente/
+├── capa/
+│   ├── fundo-capa.png          # Foto/arte de fundo do envelope ou dobra (1080x2220 ou proporcional)
+│   └── selo.png                # Selo de cera ou brasão em alta resolução (PNG transparente)
+├── convite/
+│   ├── 1-enfeite-topo.png      # Assets numerados na ordem exata de exibição vertical
+│   ├── 2-foto-inicial.png
+│   ├── 3-divisoria-dourada.png
+│   └── ...                     # Apenas assets gráficos estritamente necessários (sem lixo)
+├── fontes/
+│   ├── NomeFonte1.ttf          # Fontes personalizadas exclusivas do convite
+│   └── NomeFonte2.otf          # (Manter apenas fontes únicas, aproveitando fontes de CDN como Quicksand)
+├── efeito-polaroid.mp3          # Efeito sonoro foley tátil (se houver galeria/polaroids)
+├── som-de-fundo.mp3            # Trilha sonora oficial do convite em loop
+├── favicon.png                 # Ícone de aba do navegador (32x32 ou 64x64)
+├── og-image.jpg                # Banner Open Graph para WhatsApp e Central (1200x630)
+└── index.html                  # Arquivo único com HTML, CSS consolidado e JS interativo
+```
+
+### 🏷️ Nomenclatura e Convenções:
+- **Kebab-case**: Nome da pasta do cliente sempre minúsculo com hífens (ex: `dr-rodrigo-almeida`, `dra-allana-maceno`).
+- **Assets ordenados**: Imagens dentro de `convite/` devem começar com índice numérico (`1-topo.png`, `2-foto.png`, etc.) indicando sua ordem visual de cima para baixo.
+- **Raiz do convite**: `som-de-fundo.mp3`, `og-image.jpg`, `favicon.png` e `index.html` sempre na raiz da pasta do cliente.
+
+---
+
+## 5. 📸 Padrão Polaroid Interativo (Modal Zoom + Efeito Foley Tátil)
+
+Sempre que um convite contiver fotos em estilo **Polaroid** (agradecimentos, família, memórias ou ensaio), **é obrigatório** implementar o comportamento de clique para visualização imersiva ampliada:
+
+### 🌟 Componentes Obrigatórios:
+1. **Feedback Visual de Toque**:
+   - `cursor: pointer` e sutil elevação com escala (`transform: scale(1.03) rotate(...)`).
+   - Ícone ou dica sutil de toque ("Toque para ampliar" ou ícone de lente).
+2. **Efeito Sonoro Foley Tátil (`efeito-polaroid.mp3`)**:
+   - Som suave e realista de manuseio de papel/fotografia instantânea ao clicar no Polaroid.
+   - Volume calibrado (~`0.45` a `0.6`) para não sobrepor a trilha sonora principal.
+3. **Modal / Lightbox Cinematográfico**:
+   - Overlay escuro translúcido com `backdrop-filter: blur(16px)` e fade suave.
+   - O Polaroid se expande ao centro da tela com rotação natural e moldura clássica de Polaroid.
+   - Botão de fechar elegante (`✕`) no topo + fechamento ao clicar fora do modal ou pressionar `Esc`.
+   - Bloqueio suave do scroll do body enquanto o modal estiver aberto.
+
+---
+
+## 6. 🚀 Padrão para Atualizar a Vercel
 
 O projeto possui integração contínua (CI/CD) direta com o repositório GitHub via branch `main`:
 
