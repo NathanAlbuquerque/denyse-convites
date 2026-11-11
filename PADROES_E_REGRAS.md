@@ -43,27 +43,24 @@ Sempre que um novo convite for finalizado, ele **deve** ser integrado nos 5 pont
    - Conferir se a rota limpa está mapeada em `vercel.json` (se necessário).
    - Adicionar a rota amigável em `server.js` (para testes locais em `node server.js`).
 5. **Script de Base Obrigatório no Convite**:
-   - Todo novo convite **deve obrigatoriamente** incluir no `<head>` do seu `index.html` o script de resolução dinâmica de base:
+   - Todo novo convite **deve obrigatoriamente** incluir no `<head>` do seu `index.html` o script de resolução dinâmica universal de base:
      ```html
      <!-- Resolução dinâmica universal para file://, servidores locais e Vercel (cleanUrls sem barra final) -->
      <script>
        (function () {
          if (window.location.protocol !== 'file:') {
-           const path = window.location.pathname;
-           if (
-             path.endsWith('/slug-do-cliente') ||
-             path.endsWith('/slug-do-cliente/') ||
-             path.endsWith('/slug-do-cliente/index.html')
-           ) {
+           const path = window.location.pathname.replace(/\/index\.html$/, '');
+           if (path && path !== '/') {
+             const baseHref = path.endsWith('/') ? path : path + '/';
              const base = document.createElement('base');
-             base.href = '/slug-do-cliente/';
+             base.href = baseHref;
              document.head.prepend(base);
            }
          }
        })();
      </script>
      ```
-     *Sem essa tag, URLs limpas na Vercel (ex: `/slug-do-cliente`) tentarão carregar assets relativos (`./convite/...`, `./som-de-fundo.mp3`) na raiz do domínio, quebrando imagens e áudio.*
+     *Sem essa tag, URLs limpas na Vercel (ex: `/rodrigo-almeida`) tentarão carregar assets relativos (`./convite/...`, `./som-de-fundo.mp3`) na raiz do domínio, quebrando imagens e áudio. O script funciona tanto para a rota limpa, rota com barra final, ou rota legada sem necessidade de alterar o código do convite.*
 6. **Documentação (`README.md`)**:
    - Adicionar a seção detalhada do cliente sob `## 🏛️ Projetos Disponíveis` listando rota, favicon, banner OG, arquitetura técnica e recursos interativos.
    - Adicionar o link local na seção `Execução e Testes Locais`.
@@ -87,17 +84,17 @@ Seguir rigorosamente o princípio de **Commits Atômicos** aliado ao padrão **G
 Ao desenvolver e publicar um novo cliente, realizar a entrega em commits separados e sequenciais:
 
 1. **Commit do Convite**:
-   - Apenas os arquivos da pasta do cliente (`slug-do-cliente/*`).
-   - Exemplo: `:sparkles: feat(dr-rodrigo-almeida): implementa convite interativo com abertura 3D e seções completas`
+   - Apenas os arquivos da pasta do cliente (`clientes/<nome-do-cliente>/*`).
+   - Exemplo: `:sparkles: feat(rodrigo-almeida): implementa convite interativo com abertura 3D e seções completas`
 2. **Commit da Central de Convites**:
    - Apenas as alterações no `index.html` raiz (Galeria, Carrossel e Lista).
-   - Exemplo: `:sparkles: feat(central): integra Dr. Rodrigo Almeida na galeria, carrossel e lista`
+   - Exemplo: `:sparkles: feat(central): integra Rodrigo Almeida na galeria, carrossel e lista`
 3. **Commit de Limpeza (quando aplicável)**:
    - Apenas a remoção de arquivos obsoletos/lixo.
-   - Exemplo: `:fire: chore(dr-rodrigo-almeida): remove arquivos temporários de rascunho e referências pdf`
+   - Exemplo: `:fire: chore(rodrigo-almeida): remove arquivos temporários de rascunho e referências pdf`
 4. **Commit de Correção (quando aplicável)**:
    - Apenas o fix pontual.
-   - Exemplo: `:bug: fix(dr-rodrigo-almeida): corrige resolução de assets relativos e áudio na Vercel`
+   - Exemplo: `:bug: fix(rodrigo-almeida): corrige resolução de assets relativos e áudio na Vercel`
 5. **Commit de Documentação / Regras**:
    - Apenas arquivos de documentação (`README.md`, `PADROES_E_REGRAS.md`).
    - Exemplo: `:memo: docs: atualiza README e diretrizes com padrão de commits atômicos`
@@ -122,10 +119,10 @@ Ao desenvolver e publicar um novo cliente, realizar a entrega em commits separad
 
 ## 4. 📁 Padrão de Organização de Pastas e Estrutura dos Clientes
 
-Cada novo cliente **deve seguir rigorosamente** a mesma árvore hierárquica e nomenclatura de arquivos para garantir padronização, manutenibilidade e carregamento otimizado:
+Todas as pastas dos clientes ficam centralizadas no diretório `clientes/`. Cada cliente **deve seguir rigorosamente** a mesma árvore hierárquica e nomenclatura de arquivos para garantir padronização, manutenibilidade e carregamento otimizado:
 
 ```
-/nome-do-cliente/
+clientes/nome-do-cliente/
 ├── capa/
 │   ├── fundo-capa.png          # Foto/arte de fundo do envelope ou dobra (1080x2220 ou proporcional)
 │   └── selo.png                # Selo de cera ou brasão em alta resolução (PNG transparente)
@@ -145,9 +142,9 @@ Cada novo cliente **deve seguir rigorosamente** a mesma árvore hierárquica e n
 ```
 
 ### 🏷️ Nomenclatura e Convenções:
-- **Kebab-case**: Nome da pasta do cliente sempre minúsculo com hífens (ex: `dr-rodrigo-almeida`, `dra-allana-maceno`).
+- **Kebab-case sem prefixos de título na pasta**: O nome da pasta dentro de `clientes/` é sempre minúsculo com hífens e **sem prefixos de títulos honoríficos** (ex: `clientes/rodrigo-almeida`, `clientes/allana-maceno`, `clientes/amanda-sousa`). Títulos como "Dr." ou "Dra." são aplicados apenas no título textual do convite e metadados.
 - **Assets ordenados**: Imagens dentro de `convite/` devem começar com índice numérico (`1-topo.png`, `2-foto.png`, etc.) indicando sua ordem visual de cima para baixo.
-- **Raiz do convite**: `som-de-fundo.mp3`, `og-image.jpg`, `favicon.png` e `index.html` sempre na raiz da pasta do cliente.
+- **Raiz do convite**: `som-de-fundo.mp3`, `og-image.jpg`, `favicon.png` e `index.html` sempre na raiz da pasta do cliente (`clientes/<nome-do-cliente>/`).
 
 ---
 

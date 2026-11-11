@@ -7,9 +7,10 @@ Plataforma de apresentação, homologação e experiência imersiva de convites 
 ## 🏛️ Projetos Disponíveis
 
 ### 1. Dr. Rodrigo Almeida — Odontologia
-- **Rota**: [`/dr-rodrigo-almeida`](https://denyse-convites.vercel.app/dr-rodrigo-almeida)
-- **Favicon Oficial**: Selo de cera dourado RA (`/dr-rodrigo-almeida/favicon.png`).
-- **Banner Open Graph**: Imagem social de alta resolução (`/dr-rodrigo-almeida/og-image.jpg`).
+- **Rota Limpa**: [`/rodrigo-almeida`](https://denyse-convites.vercel.app/rodrigo-almeida) *(Compatibilidade legada garantida: `/dr-rodrigo-almeida`)*
+- **Diretório**: `clientes/rodrigo-almeida/`
+- **Favicon Oficial**: Selo de cera dourado RA (`/rodrigo-almeida/favicon.png`).
+- **Banner Open Graph**: Imagem social de alta resolução (`/rodrigo-almeida/og-image.jpg`).
 - **Arquitetura Segmentada de Alta Fidelidade & Fontes Consolidadas**:
   - Construído com composição de elementos modulares em HTML5/CSS3 sobre sistema proporcional de coordenadas (`1080x2220` na capa e `808x8000` no convite), com fontes locais consolidadas e ultra-compactadas (apenas 56 KB totais para *Safira March*, *Belgiano Serif*, *Asmelina Harley* e *The Seasons Bold*, aliadas a *Allura* e *Quicksand*).
 - **Experiência Interativa Completa**:
@@ -20,9 +21,10 @@ Plataforma de apresentação, homologação e experiência imersiva de convites 
   - **Cronômetro Regressivo & PIX em 1 Clique**: Contagem ao vivo para 22/01/2027 às 20h (New Palace Eventos) e cópia instantânea da chave PIX `99988361137`.
 
 ### 2. Dra. Allana Maceno — Odontologia
-- **Rota**: [`/dra-allana-maceno`](https://denyse-convites.vercel.app/dra-allana-maceno)
-- **Favicon Oficial**: Selo de cera dourado AM (`/dra-allana-maceno/favicon.png`).
-- **Banner Open Graph**: Imagem social de alta resolução (`/dra-allana-maceno/og-image.jpg`).
+- **Rota Limpa**: [`/allana-maceno`](https://denyse-convites.vercel.app/allana-maceno) *(Compatibilidade legada garantida: `/dra-allana-maceno`)*
+- **Diretório**: `clientes/allana-maceno/`
+- **Favicon Oficial**: Selo de cera dourado AM (`/allana-maceno/favicon.png`).
+- **Banner Open Graph**: Imagem social de alta resolução (`/allana-maceno/og-image.jpg`).
 - **Arquitetura Segmentada de Alta Fidelidade**:
   - Construído com composição de elementos modulares em HTML5/CSS3 sobre sistema proporcional de coordenadas (`1080x2220` na capa e `808x5000` no convite), preservando nitidez vetorial em todas as tipografias (*Asmelina Harley*, *Belgiano Serif*, *CMU Serif*, *The Seasons*, *Glacial Indifference*, *Belleza*, *Allura*, *Quicksand*).
 - **Experiência Interativa Completa**:
@@ -33,10 +35,11 @@ Plataforma de apresentação, homologação e experiência imersiva de convites 
   - **Confirmação de Presença (RSVP)**: Card interativo com redirecionamento direto para o WhatsApp da formanda.
   - **Lazy Loading & Scroll Reveal**: Carregamento progressivo (`loading="lazy"`, `decoding="async"`) aliado a revelação suave por seção via `IntersectionObserver`.
 
-### 2. Dra. Amanda Sousa — Odontologia
-- **Rota**: [`/dra-amanda-sousa`](https://denyse-convites.vercel.app/dra-amanda-sousa)
-- **Favicon Oficial**: Selo de cera oficial AS (`/dra-amanda-sousa/favicon.png`).
-- **Banner Open Graph**: Imagem social de alta resolução (`/dra-amanda-sousa/og-image.jpg`).
+### 3. Dra. Amanda Sousa — Odontologia
+- **Rota Limpa**: [`/amanda-sousa`](https://denyse-convites.vercel.app/amanda-sousa) *(Compatibilidade legada garantida: `/dra-amanda-sousa`)*
+- **Diretório**: `clientes/amanda-sousa/`
+- **Favicon Oficial**: Selo de cera oficial AS (`/amanda-sousa/favicon.png`).
+- **Banner Open Graph**: Imagem social de alta resolução (`/amanda-sousa/og-image.jpg`).
 - **Arquitetura Segmentada de Alta Fidelidade (Zero Perda de Nitidez)**:
   - Construído com composição de elementos modulares em HTML5/CSS3 (em vez de imagem PNG única monolítica), garantindo renderização vetorial cristalina em telas Retina e 4K.
   - Tipografias oficiais em fontes dedicadas (*Angelitta*, *The Seasons*, *Heartland Sans*, *Buffalo*, *Allura*, *Poppins*, *Anton*, *Glacial Indifference*).
@@ -50,9 +53,10 @@ Plataforma de apresentação, homologação e experiência imersiva de convites 
   - **Galeria com Lightbox**: Toca em qualquer uma das fotos do ensaio para visualizar em tela cheia de alta definição.
   - **Performance Avançada**: Lazy loading (`loading="lazy"`, `decoding="async"`), animações de scroll reveal com `IntersectionObserver` e otimização das fotografias de 37 MB para 1.7 MB mantendo resolução 2x.
 
-### 3. Dra. Mylena Gomes — Odontologia
-- **Rota**: [`/dra-mylena-gomes`](https://denyse-convites.vercel.app/dra-mylena-gomes)
-- **Favicon Oficial**: Selo de cera dourado personalizado da Dra. Mylena (`/dra-mylena-gomes/assets/selo.png`).
+### 4. Dra. Mylena Gomes — Odontologia
+- **Rota Limpa**: [`/mylena-gomes`](https://denyse-convites.vercel.app/mylena-gomes) *(Compatibilidade legada garantida: `/dra-mylena-gomes`)*
+- **Diretório**: `clientes/mylena-gomes/`
+- **Favicon Oficial**: Selo de cera dourado personalizado da Dra. Mylena (`/mylena-gomes/assets/selo.png`).
 - **Experiência Interativa**:
   - **Envelope Digital com Lacre de Cera**: Animação de rompimento do lacre com abertura realista e transição fluida para o convite completo.
   - **Trilha Sonora Integrada**: *A Sky Full of Stars — Coldplay* executada automaticamente ao abrir o envelope, com streaming sob demanda e botão flutuante com indicador de ondas douradas.
@@ -62,9 +66,10 @@ Plataforma de apresentação, homologação e experiência imersiva de convites 
   - **Contador Regressivo Dinâmico**: Contagem regressiva em tempo real para 22/01/2027 às 20h com degradê vertical (#7e0000 – #bd0e0e – #7e0000) e tipografia oficial *Cloud Soft*.
   - **Ações Diretas**: Confirmação via WhatsApp ((98) 98888-9333), Localização no Google Maps (New Palace Eventos), Adicionar à Agenda e Manual do Convidado.
 
-### 4. Dra. Emilly Victoria — Medicina
-- **Rota**: [`/dra-emilly-victoria`](https://denyse-convites.vercel.app/dra-emilly-victoria)
-- **Favicon Oficial**: Brasão EV em selo de cera oficial (`/dra-emilly-victoria/favicon.png`).
+### 5. Dra. Emilly Victoria — Medicina
+- **Rota Limpa**: [`/emilly-victoria`](https://denyse-convites.vercel.app/emilly-victoria) *(Compatibilidade legada garantida: `/dra-emilly-victoria`)*
+- **Diretório**: `clientes/emilly-victoria/`
+- **Favicon Oficial**: Brasão EV em selo de cera oficial (`/emilly-victoria/favicon.png`).
 - **Experiência Interativa**:
   - **Envelope com Faixa Transversal de Cetim**: Animação coordenada que rompe simultaneamente o lacre de cera e desfaz a faixa de cetim em duas metades.
   - **Trilha Sonora Imersiva**: *Terra Prometida — João Gomes* com início ao abrir o envelope e controles flutuantes responsivos.
@@ -131,11 +136,11 @@ Você pode rodar e testar a Central e os convites em sua máquina localmente de 
    ```
    Inicia instantaneamente o servidor de alta performance:
    - Central de Convites: [http://localhost:3000/](http://localhost:3000/)
-   - Dr. Rodrigo Almeida: [http://localhost:3000/dr-rodrigo-almeida](http://localhost:3000/dr-rodrigo-almeida)
-   - Dra. Allana Maceno: [http://localhost:3000/dra-allana-maceno](http://localhost:3000/dra-allana-maceno)
-   - Dra. Amanda Sousa: [http://localhost:3000/dra-amanda-sousa](http://localhost:3000/dra-amanda-sousa)
-   - Dra. Mylena Gomes: [http://localhost:3000/dra-mylena-gomes](http://localhost:3000/dra-mylena-gomes)
-   - Dra. Emilly Victoria: [http://localhost:3000/dra-emilly-victoria](http://localhost:3000/dra-emilly-victoria)
+   - Dr. Rodrigo Almeida: [http://localhost:3000/rodrigo-almeida](http://localhost:3000/rodrigo-almeida) *(ou `/dr-rodrigo-almeida`)*
+   - Dra. Allana Maceno: [http://localhost:3000/allana-maceno](http://localhost:3000/allana-maceno) *(ou `/dra-allana-maceno`)*
+   - Dra. Amanda Sousa: [http://localhost:3000/amanda-sousa](http://localhost:3000/amanda-sousa) *(ou `/dra-amanda-sousa`)*
+   - Dra. Mylena Gomes: [http://localhost:3000/mylena-gomes](http://localhost:3000/mylena-gomes) *(ou `/dra-mylena-gomes`)*
+   - Dra. Emilly Victoria: [http://localhost:3000/emilly-victoria](http://localhost:3000/emilly-victoria) *(ou `/dra-emilly-victoria`)*
    - Código PIN: `926535` (validação local com endpoint `/api/verify` integrado).
 
 2. **Abertura Direta no Navegador (`file://`)**:
