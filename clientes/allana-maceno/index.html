@@ -11,16 +11,16 @@
   <meta property="og:locale" content="pt_BR">
   <meta property="og:title" content="Dra. Allana Maceno — Formatura em Odontologia">
   <meta property="og:description" content="Convite Especial • Solenidades de Formatura • 21 e 22 de Janeiro de 2027. Toque no selo para abrir!">
-  <meta property="og:url" content="https://denyse-convites.vercel.app/dra-allana-maceno">
-  <meta property="og:image" content="https://denyse-convites.vercel.app/dra-allana-maceno/og-image.jpg?v=1">
-  <meta property="og:image:secure_url" content="https://denyse-convites.vercel.app/dra-allana-maceno/og-image.jpg?v=1">
+  <meta property="og:url" content="https://denyse-convites.vercel.app/allana-maceno">
+  <meta property="og:image" content="https://denyse-convites.vercel.app/allana-maceno/og-image.jpg?v=1">
+  <meta property="og:image:secure_url" content="https://denyse-convites.vercel.app/allana-maceno/og-image.jpg?v=1">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Dra. Allana Maceno — Formatura em Odontologia">
   <meta name="twitter:description" content="Convite Especial • Solenidades de Formatura • 21 e 22 de Janeiro de 2027.">
-  <meta name="twitter:image" content="https://denyse-convites.vercel.app/dra-allana-maceno/og-image.jpg?v=1">
+  <meta name="twitter:image" content="https://denyse-convites.vercel.app/allana-maceno/og-image.jpg?v=1">
 
   <link rel="icon" type="image/png" href="./favicon.png?v=1">
   <meta name="theme-color" content="#490404">
@@ -29,14 +29,11 @@
   <script>
     (function () {
       if (window.location.protocol !== 'file:') {
-        const path = window.location.pathname;
-        if (
-          path.endsWith('/dra-allana-maceno') ||
-          path.endsWith('/dra-allana-maceno/') ||
-          path.endsWith('/dra-allana-maceno/index.html')
-        ) {
+        const path = window.location.pathname.replace(/\/index\.html$/, '');
+        if (path && path !== '/') {
+          const baseHref = path.endsWith('/') ? path : path + '/';
           const base = document.createElement('base');
-          base.href = '/dra-allana-maceno/';
+          base.href = baseHref;
           document.head.prepend(base);
         }
       }
