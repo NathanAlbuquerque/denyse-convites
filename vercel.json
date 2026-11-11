@@ -4,36 +4,45 @@
   "redirects": [
     {
       "source": "/dra-mylena-gomes/pdf",
-      "destination": "/dra-mylena-gomes",
+      "destination": "/mylena-gomes",
       "permanent": true
     },
     {
       "source": "/dra-mylena-gomes/pdf/(.*)",
-      "destination": "/dra-mylena-gomes",
+      "destination": "/mylena-gomes",
       "permanent": true
     }
   ],
   "rewrites": [
-    {
-      "source": "/dra-mylena-gomes",
-      "destination": "/dra-mylena-gomes/index.html"
-    },
-    {
-      "source": "/dra-emilly-victoria",
-      "destination": "/dra-emilly-victoria/index.html"
-    },
-    {
-      "source": "/dra-amanda-sousa",
-      "destination": "/dra-amanda-sousa/index.html"
-    },
-    {
-      "source": "/dra-allana-maceno",
-      "destination": "/dra-allana-maceno/index.html"
-    },
-    {
-      "source": "/dr-rodrigo-almeida",
-      "destination": "/dr-rodrigo-almeida/index.html"
-    }
+    { "source": "/rodrigo-almeida", "destination": "/clientes/rodrigo-almeida/index.html" },
+    { "source": "/rodrigo-almeida/(.*)", "destination": "/clientes/rodrigo-almeida/$1" },
+    { "source": "/dr-rodrigo-almeida", "destination": "/clientes/rodrigo-almeida/index.html" },
+    { "source": "/dr-rodrigo-almeida/(.*)", "destination": "/clientes/rodrigo-almeida/$1" },
+
+    { "source": "/allana-maceno", "destination": "/clientes/allana-maceno/index.html" },
+    { "source": "/allana-maceno/(.*)", "destination": "/clientes/allana-maceno/$1" },
+    { "source": "/dra-allana-maceno", "destination": "/clientes/allana-maceno/index.html" },
+    { "source": "/dra-allana-maceno/(.*)", "destination": "/clientes/allana-maceno/$1" },
+
+    { "source": "/amanda-sousa", "destination": "/clientes/amanda-sousa/index.html" },
+    { "source": "/amanda-sousa/(.*)", "destination": "/clientes/amanda-sousa/$1" },
+    { "source": "/dra-amanda-sousa", "destination": "/clientes/amanda-sousa/index.html" },
+    { "source": "/dra-amanda-sousa/(.*)", "destination": "/clientes/amanda-sousa/$1" },
+
+    { "source": "/emilly-victoria", "destination": "/clientes/emilly-victoria/index.html" },
+    { "source": "/emilly-victoria/(.*)", "destination": "/clientes/emilly-victoria/$1" },
+    { "source": "/dra-emilly-victoria", "destination": "/clientes/emilly-victoria/index.html" },
+    { "source": "/dra-emilly-victoria/(.*)", "destination": "/clientes/emilly-victoria/$1" },
+
+    { "source": "/mylena-gomes", "destination": "/clientes/mylena-gomes/index.html" },
+    { "source": "/mylena-gomes/(.*)", "destination": "/clientes/mylena-gomes/$1" },
+    { "source": "/dra-mylena-gomes", "destination": "/clientes/mylena-gomes/index.html" },
+    { "source": "/dra-mylena-gomes/(.*)", "destination": "/clientes/mylena-gomes/$1" },
+
+    { "source": "/naiely-costa", "destination": "/clientes/naiely-costa/index.html" },
+    { "source": "/naiely-costa/(.*)", "destination": "/clientes/naiely-costa/$1" },
+    { "source": "/dra-naiely-costa", "destination": "/clientes/naiely-costa/index.html" },
+    { "source": "/dra-naiely-costa/(.*)", "destination": "/clientes/naiely-costa/$1" }
   ],
   "headers": [
     {

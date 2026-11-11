@@ -67,19 +67,37 @@ const server = http.createServer((req, res) => {
         return;
     }
 
+    // Mapeamento de rotas e aliases amigáveis (com e sem prefixo dr/dra)
+    const CLIENT_MAP = {
+        'rodrigo-almeida': 'rodrigo-almeida',
+        'dr-rodrigo-almeida': 'rodrigo-almeida',
+        'allana-maceno': 'allana-maceno',
+        'dra-allana-maceno': 'allana-maceno',
+        'amanda-sousa': 'amanda-sousa',
+        'dra-amanda-sousa': 'amanda-sousa',
+        'emilly-victoria': 'emilly-victoria',
+        'dra-emilly-victoria': 'emilly-victoria',
+        'mylena-gomes': 'mylena-gomes',
+        'dra-mylena-gomes': 'mylena-gomes',
+        'naiely-costa': 'naiely-costa',
+        'dra-naiely-costa': 'naiely-costa'
+    };
+
     // Rotas amigáveis (Clean URLs estilo Vercel)
     if (pathname === '/' || pathname === '') {
         pathname = '/index.html';
-    } else if (pathname === '/dra-mylena-gomes' || pathname === '/dra-mylena-gomes/') {
-        pathname = '/dra-mylena-gomes/index.html';
-    } else if (pathname === '/dra-emilly-victoria' || pathname === '/dra-emilly-victoria/') {
-        pathname = '/dra-emilly-victoria/index.html';
-    } else if (pathname === '/dra-amanda-sousa' || pathname === '/dra-amanda-sousa/') {
-        pathname = '/dra-amanda-sousa/index.html';
-    } else if (pathname === '/dra-allana-maceno' || pathname === '/dra-allana-maceno/') {
-        pathname = '/dra-allana-maceno/index.html';
-    } else if (pathname === '/dr-rodrigo-almeida' || pathname === '/dr-rodrigo-almeida/') {
-        pathname = '/dr-rodrigo-almeida/index.html';
+    } else {
+        const segments = pathname.replace(/^\//, '').split('/');
+        const firstSegment = segments[0];
+        if (CLIENT_MAP[firstSegment]) {
+            const targetFolder = CLIENT_MAP[firstSegment];
+            const rest = segments.slice(1).join('/');
+            if (!rest || rest === 'index.html') {
+                pathname = `/clientes/${targetFolder}/index.html`;
+            } else {
+                pathname = `/clientes/${targetFolder}/${rest}`;
+            }
+        }
     }
 
     // Prevenção de Path Traversal
@@ -138,10 +156,11 @@ server.listen(PORT, () => {
     console.log(`\n\x1b[33m✦ Denyse Convites — Servidor de Desenvolvimento Local Ativo\x1b[0m`);
     console.log(`\x1b[90m-------------------------------------------------------------\x1b[0m`);
     console.log(`  \x1b[32m➜\x1b[0m Central de Projetos:   \x1b[36mhttp://localhost:${PORT}/\x1b[0m`);
-    console.log(`  \x1b[32m➜\x1b[0m Dra. Mylena Gomes:     \x1b[36mhttp://localhost:${PORT}/dra-mylena-gomes\x1b[0m`);
-    console.log(`  \x1b[32m➜\x1b[0m Dra. Emilly Victoria:  \x1b[36mhttp://localhost:${PORT}/dra-emilly-victoria\x1b[0m`);
-    console.log(`  \x1b[32m➜\x1b[0m Dra. Amanda Sousa:     \x1b[36mhttp://localhost:${PORT}/dra-amanda-sousa\x1b[0m`);
-    console.log(`  \x1b[32m➜\x1b[0m Dra. Allana Maceno:    \x1b[36mhttp://localhost:${PORT}/dra-allana-maceno\x1b[0m`);
+    console.log(`  \x1b[32m➜\x1b[0m Rodrigo Almeida:       \x1b[36mhttp://localhost:${PORT}/rodrigo-almeida\x1b[0m`);
+    console.log(`  \x1b[32m➜\x1b[0m Allana Maceno:         \x1b[36mhttp://localhost:${PORT}/allana-maceno\x1b[0m`);
+    console.log(`  \x1b[32m➜\x1b[0m Amanda Sousa:          \x1b[36mhttp://localhost:${PORT}/amanda-sousa\x1b[0m`);
+    console.log(`  \x1b[32m➜\x1b[0m Mylena Gomes:          \x1b[36mhttp://localhost:${PORT}/mylena-gomes\x1b[0m`);
+    console.log(`  \x1b[32m➜\x1b[0m Emilly Victoria:       \x1b[36mhttp://localhost:${PORT}/emilly-victoria\x1b[0m`);
     console.log(`  \x1b[33m🔑\x1b[0m Senha / PIN de Acesso: \x1b[1m\x1b[33m926535\x1b[0m`);
     console.log(`\x1b[90m-------------------------------------------------------------\x1b[0m\n`);
 });
