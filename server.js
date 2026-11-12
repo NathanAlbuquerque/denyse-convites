@@ -156,6 +156,7 @@ server.listen(PORT, () => {
     console.log(`\n\x1b[33m✦ Denyse Convites — Servidor de Desenvolvimento Local Ativo\x1b[0m`);
     console.log(`\x1b[90m-------------------------------------------------------------\x1b[0m`);
     console.log(`  \x1b[32m➜\x1b[0m Central de Projetos:   \x1b[36mhttp://localhost:${PORT}/\x1b[0m`);
+    console.log(`  \x1b[32m➜\x1b[0m Naiely Costa:          \x1b[36mhttp://localhost:${PORT}/naiely-costa\x1b[0m`);
     console.log(`  \x1b[32m➜\x1b[0m Rodrigo Almeida:       \x1b[36mhttp://localhost:${PORT}/rodrigo-almeida\x1b[0m`);
     console.log(`  \x1b[32m➜\x1b[0m Allana Maceno:         \x1b[36mhttp://localhost:${PORT}/allana-maceno\x1b[0m`);
     console.log(`  \x1b[32m➜\x1b[0m Amanda Sousa:          \x1b[36mhttp://localhost:${PORT}/amanda-sousa\x1b[0m`);
