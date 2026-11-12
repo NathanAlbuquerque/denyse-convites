@@ -6,7 +6,25 @@ Plataforma de apresentação, homologação e experiência imersiva de convites 
 
 ## 🏛️ Projetos Disponíveis
 
-### 1. Dr. Rodrigo Almeida — Odontologia
+### 1. Dra. Naiely Costa — Odontologia (Lançamento Oficial)
+- **Rota Limpa**: [`/naiely-costa`](https://denyse-convites.vercel.app/naiely-costa) *(Compatibilidade legada garantida: `/dra-naiely-costa`)*
+- **Diretório**: `clientes/naiely-costa/`
+- **Favicon Oficial**: Selo de cera dourado NC (`/naiely-costa/favicon.png`).
+- **Banner Open Graph**: Imagem social de alta resolução (`/naiely-costa/og-image.jpg`).
+- **Arquitetura Segmentada de Alta Fidelidade & Tipografia Autêntica**:
+  - Construído com composição de elementos modulares em HTML5/CSS3 sobre sistema proporcional de coordenadas (`1080x2220` na capa e `808x8000` no convite), fontes locais consolidadas (*Peristiwa Regular* e *The Seasons Bold/Regular*, aliadas a *Glacial Indifference* e *Quicksand*).
+- **Experiência Interativa Completa**:
+  - **Capa Luxuosa com Rompimento 3D do Lacre NC e Fitas Douradas**: Ao tocar no selo, estilhaços dourados voam com partículas estelares, acompanhados de efeito sonoro foley de abertura de envelope (`efeito-abertura.mp3`) e revelação cinematográfica do convite.
+  - **Trilha Sonora Orquestrada Integrada**: *Viva La Vida — Vitamin String Quartet* (`som-de-fundo.mp3`) executada automaticamente em loop com fade-in suave ao romper o lacre, com controles flutuantes no topo (Som/Mudo e retorno à capa).
+  - **Solenidades Duplas Reconstruídas em HTML/CSS**: Cards com cantoneiras douradas para a Missa de Formatura (21/01/2027 às 18:30 na Paróquia São João Paulo II) e Baile de Formatura (22/01/2027 às 20h no New Palace Eventos), ambos com botões diretos para o Google Maps.
+  - **Contador Regressivo Dinâmico**: Contagem ao vivo para a Missa de Formatura.
+  - **Agradecimentos com Polaroids Táteis**: Toque nas polaroids da formanda e da família para trazê-las ao centro da tela com modal imersivo e efeito sonoro foley (`efeito-polaroid.mp3`).
+  - **Open Bar & Open Food Interativo**: Ícones animados com taças brindando em loop com pequenas bolhas e estrelas douradas subindo.
+  - **Pagamentos, Dress Code & PIX em 1 Clique**: Cards vetoriais para convite individual (`R$ 300,00`), Dress Code Esporte Fino e cópia instantânea da chave PIX `(91) 99258-0614` com feedback toast.
+  - **Confirmação de Presença (RSVP)**: Botão de grande impacto com efeito shimmer dourado, dedo indicador animado e redirecionamento direto para o WhatsApp oficial.
+  - **Galeria do Ensaio**: Grid harmônico com fotos em alta definição, todas com abertura em lightbox polaroid.
+
+### 2. Dr. Rodrigo Almeida — Odontologia
 - **Rota Limpa**: [`/rodrigo-almeida`](https://denyse-convites.vercel.app/rodrigo-almeida) *(Compatibilidade legada garantida: `/dr-rodrigo-almeida`)*
 - **Diretório**: `clientes/rodrigo-almeida/`
 - **Favicon Oficial**: Selo de cera dourado RA (`/rodrigo-almeida/favicon.png`).
@@ -136,6 +154,7 @@ Você pode rodar e testar a Central e os convites em sua máquina localmente de 
    ```
    Inicia instantaneamente o servidor de alta performance:
    - Central de Convites: [http://localhost:3000/](http://localhost:3000/)
+   - Dra. Naiely Costa: [http://localhost:3000/naiely-costa](http://localhost:3000/naiely-costa) *(ou `/dra-naiely-costa`)*
    - Dr. Rodrigo Almeida: [http://localhost:3000/rodrigo-almeida](http://localhost:3000/rodrigo-almeida) *(ou `/dr-rodrigo-almeida`)*
    - Dra. Allana Maceno: [http://localhost:3000/allana-maceno](http://localhost:3000/allana-maceno) *(ou `/dra-allana-maceno`)*
    - Dra. Amanda Sousa: [http://localhost:3000/amanda-sousa](http://localhost:3000/amanda-sousa) *(ou `/dra-amanda-sousa`)*
