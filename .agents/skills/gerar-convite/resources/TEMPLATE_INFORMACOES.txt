@@ -1,0 +1,62 @@
+# ==============================================================================
+# 📋 TEMPLATE DE INFORMAÇÕES DO CONVITE — DENYSE CONVITES
+# Copie este arquivo para `clientes/<nome-do-cliente>/informacoes.txt`
+# (Ou mantenha `capa/informacoes.txt` e `convite/informacoes.txt` separados)
+# ==============================================================================
+
+[CLIENTE]
+Nome Completo no Convite: Dra. Nome Sobrenome
+Curso / Especialidade: Odontologia (Cirurgiã-Dentista)
+Slug da URL (sem dr/dra): nome-sobrenome
+
+[PALETA E FONTES DO CANVA]
+Cor Principal (Fundo/Destaques Hex): #490404
+Cor Secundária / Textos (Hex): #000000
+Cor Clara / Fundo Interno (Hex): #fafdfd
+Gradiente Dourado (Hex): #cd9452, #f8d888
+Fontes usadas na Capa: Peristiwa, Quicksand
+Fontes usadas no Convite: Peristiwa, The Seasons, Fiona, Asmelina Harley, League Spartan, Glacial Indifference, Quicksand
+
+[AUDIO]
+# O arquivo `som-de-fundo.mp3` é opcional.
+# Se não informar minutagem, começará em 00:00 por padrão.
+# Se informar ex: 00:15, a skill cortará o arquivo fisicamente via ffmpeg (compatível com iPhone/Safari).
+Minutagem Inicial da Música: 00:00
+
+[SOLENIDADES E LINKS DO GOOGLE MAPS]
+# Obrigatório informar Data, Horário, Nome do Local e Link do Google Maps de cada evento:
+Evento 1 (ex: Missa / Culto / Colação):
+  Título: MISSA DE FORMATURA
+  Data: 21 - JAN - 2027
+  Horário: às 18:30
+  Local: Paróquia São João Paulo II
+  Link Google Maps: https://maps.app.goo.gl/...
+
+Evento 2 (ex: Baile / Recepção - opcional se houver apenas 1 evento):
+  Título: BAILE DE FORMATURA
+  Data: 22 - JAN - 2027
+  Horário: às 20:00
+  Local: New Palace Eventos
+  Link Google Maps: https://maps.app.goo.gl/...
+
+Data/Hora Alvo da Contagem Regressiva: 2027-01-21T18:30:00-03:00
+
+[PAGAMENTO, PIX E DRESS CODE]
+# Se o convite NÃO tiver venda de senha individual / PIX, escreva explicitamente: SEM PIX
+Possui Convite Individual / PIX?: SIM
+Data Limite de Pagamento: Pagamentos até dia 05/01
+Valor do Convite Individual: R$ 300,00
+Observação do Convite Individual: Crianças de 0 a 5 anos não pagam.
+Chave PIX (para cópia em 1 clique): 91992580614
+Dress Code / Traje: ESPORTE FINO
+Observação do Dress Code: Proibido usar vermelho/marsala.
+
+[CONFIRMAÇÃO DE PRESENÇA (RSVP - WHATSAPP)]
+# Obrigatório informar o número com DDD (ou link wa.me) e a data limite de confirmação:
+WhatsApp para RSVP (com DDD): 5591992580614
+Data Limite do RSVP: 20/11
+Texto do Botão RSVP: CLIQUE AQUI E CONFIRME SUA PRESENÇA ATÉ DIA 20/11
+
+[OBSERVAÇÕES EXTRAS / TEXTOS]
+# Os textos de Introdução e Agradecimentos são extraídos automaticamente do PDF de referência,
+# mas você pode colá-los abaixo caso queira substituir ou revisar algum trecho:
