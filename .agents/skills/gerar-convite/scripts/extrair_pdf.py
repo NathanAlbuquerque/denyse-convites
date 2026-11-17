@@ -30,7 +30,7 @@ def find_file(base_dir, patterns):
 
 
 def parse_pdf_xml(pdf_path, xml_path, target_w, target_h, report_lines):
-    subprocess.run(["pdftohtml", "-xml", pdf_path, xml_path], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    subprocess.run(["pdftohtml", "-xml", "-i", pdf_path, xml_path], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     tree = ET.parse(xml_path)
     page = tree.getroot().find("page")
     if page is None:
@@ -126,13 +126,14 @@ def main():
             report
         )
 
-        # Exportar SVG vetorial para ícones (mão de clique, taças, pins)
-        svg_out = os.path.join(scratch_dir, "convite_vec.svg")
-        try:
-            subprocess.run(["pdftocairo", "-svg", conv_pdf, svg_out], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-            report.append(f"SVG vetorial completo exportado em: {svg_out}")
-        except Exception as e:
-            report.append(f"Aviso ao exportar SVG com pdftocairo: {e}")
+        # Exportar SVG vetorial apenas se --svg for passado (para execucao ultra-rapida por padrao)
+        if "--svg" in sys.argv:
+            svg_out = os.path.join(scratch_dir, "convite_vec.svg")
+            try:
+                subprocess.run(["pdftocairo", "-svg", conv_pdf, svg_out], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                report.append(f"SVG vetorial completo exportado em: {svg_out}")
+            except Exception as e:
+                report.append(f"Aviso ao exportar SVG com pdftocairo: {e}")
 
     # 3. Medir bounding boxes de todos os PNGs em capa/ e convite/
     report.append("\n--- 3. DIMENSÕES E BOUNDING BOXES DOS ASSETS RECORTADOS ---")

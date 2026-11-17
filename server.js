@@ -80,7 +80,9 @@ const server = http.createServer((req, res) => {
         'mylena-gomes': 'mylena-gomes',
         'dra-mylena-gomes': 'mylena-gomes',
         'naiely-costa': 'naiely-costa',
-        'dra-naiely-costa': 'naiely-costa'
+        'dra-naiely-costa': 'naiely-costa',
+        'kelly-noleto': 'kelly-noleto',
+        'dra-kelly-noleto': 'kelly-noleto'
     };
 
     // Rotas amigáveis (Clean URLs estilo Vercel)

@@ -42,7 +42,12 @@
     { "source": "/naiely-costa", "destination": "/clientes/naiely-costa" },
     { "source": "/naiely-costa/(.*)", "destination": "/clientes/naiely-costa/$1" },
     { "source": "/dra-naiely-costa", "destination": "/clientes/naiely-costa" },
-    { "source": "/dra-naiely-costa/(.*)", "destination": "/clientes/naiely-costa/$1" }
+    { "source": "/dra-naiely-costa/(.*)", "destination": "/clientes/naiely-costa/$1" },
+
+    { "source": "/kelly-noleto", "destination": "/clientes/kelly-noleto" },
+    { "source": "/kelly-noleto/(.*)", "destination": "/clientes/kelly-noleto/$1" },
+    { "source": "/dra-kelly-noleto", "destination": "/clientes/kelly-noleto" },
+    { "source": "/dra-kelly-noleto/(.*)", "destination": "/clientes/kelly-noleto/$1" }
   ],
   "headers": [
     {

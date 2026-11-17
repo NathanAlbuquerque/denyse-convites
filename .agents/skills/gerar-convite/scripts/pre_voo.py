@@ -68,9 +68,26 @@ def main():
                 "Falta o PDF vetorial do convite (`referencia convite.pdf`), necessário para extrair fontes .ttf, coordenadas e vetores SVG."
             )
 
-    # 2. Verificar Assets Recortados (capa/ e convite/)
+    # 1.9 Auto-normalizar subpastas caso tenham sido enviadas como "Capa <Nome>/" ou "Convite <Nome>/"
     capa_dir = os.path.join(client_dir, "capa")
     convite_dir = os.path.join(client_dir, "convite")
+    if not os.path.isdir(capa_dir):
+        alt_capa = [d for d in glob.glob(os.path.join(client_dir, "*")) if os.path.isdir(d) and "capa" in os.path.basename(d).lower()]
+        if alt_capa:
+            os.rename(alt_capa[0], capa_dir)
+            info_resumo.append(f"Pasta normalizada automaticamente: `{os.path.basename(alt_capa[0])}/` -> `capa/`")
+            for f in glob.glob(os.path.join(capa_dir, "*")):
+                b = os.path.basename(f)
+                if b.lower() in ("fundo.png", "selo.png", "fitas.png") and b != b.lower():
+                    os.rename(f, os.path.join(capa_dir, b.lower()))
+
+    if not os.path.isdir(convite_dir):
+        alt_conv = [d for d in glob.glob(os.path.join(client_dir, "*")) if os.path.isdir(d) and "convite" in os.path.basename(d).lower()]
+        if alt_conv:
+            os.rename(alt_conv[0], convite_dir)
+            info_resumo.append(f"Pasta normalizada automaticamente: `{os.path.basename(alt_conv[0])}/` -> `convite/`")
+
+    # 2. Verificar Assets Recortados (capa/ e convite/)
     if not os.path.isdir(capa_dir):
         erros.append("Pasta `capa/` não encontrada dentro da pasta do cliente.")
     else:
@@ -96,12 +113,9 @@ def main():
             info_resumo.append(f"Assets em convite/ ({len(conv_assets)} arquivos): {conv_assets}")
 
     # 3. Verificar Arquivo(s) de Informações (.txt)
-    txt_files = find_first(client_dir, [
-        "informacoes.txt", "*informac*.txt", "*cores*.txt",
-        "capa/*informac*.txt", "convite/*informac*.txt",
-        "*.txt", "capa/*.txt", "convite/*.txt"
-    ])
-    # Deduplicate preserving order
+    txt_files = []
+    for pat in ["*.txt", "capa/*.txt", "convite/*.txt"]:
+        txt_files.extend(sorted(glob.glob(os.path.join(client_dir, pat))))
     txt_files = list(dict.fromkeys(txt_files))
 
     if not txt_files:
