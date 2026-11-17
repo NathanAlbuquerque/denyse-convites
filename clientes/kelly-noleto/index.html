@@ -1037,19 +1037,207 @@
       letter-spacing: 0.01em;
     }
 
-    .avatar-center {
+    /* ==========================================================================
+       2.5D CHOREOGRAPHED DANCING AVATAR STAGE (4 CELEBRATION POSES + PHYSICS RIG)
+       ========================================================================== */
+    .avatar-dance-stage {
       left: 34.37%;
       top: 64.15%;
       width: 30.77%;
-      height: auto;
+      aspect-ratio: 460 / 690;
       z-index: 8;
-      pointer-events: none;
-      animation: avatarFloat 4.2s ease-in-out infinite;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    @keyframes avatarFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-0.85cqw); }
+    /* Warm Golden Stage Spotlight Aura Behind Avatar */
+    .avatar-stage-aura {
+      position: absolute;
+      left: 50%;
+      top: 48%;
+      width: 96%;
+      height: 78%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(ellipse at center,
+        rgba(236, 181, 104, 0.34) 0%,
+        rgba(187, 24, 24, 0.12) 45%,
+        transparent 72%);
+      filter: blur(6px);
+      pointer-events: none;
+      z-index: 1;
+      animation: auraPulse 1.04s ease-in-out infinite alternate;
+    }
+
+    @keyframes auraPulse {
+      0%   { transform: translate(-50%, -50%) scale(0.92); opacity: 0.72; }
+      100% { transform: translate(-50%, -50%) scale(1.08); opacity: 1; }
+    }
+
+    /* Dynamic 3D Floor Contact Shadow Under Heels */
+    .avatar-floor-shadow {
+      position: absolute;
+      bottom: 0.2cqw;
+      left: 50%;
+      width: 48%;
+      height: 2.1cqw;
+      transform: translateX(-50%);
+      background: radial-gradient(ellipse at center,
+        rgba(45, 2, 4, 0.38) 0%,
+        rgba(45, 2, 4, 0.16) 52%,
+        transparent 78%);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 2;
+      animation: floorShadowBeat 0.52s cubic-bezier(0.33, 1, 0.68, 1) infinite;
+    }
+
+    @keyframes floorShadowBeat {
+      0%, 100% { transform: translateX(-50%) scaleX(1.02) scaleY(1); opacity: 0.38; }
+      45%      { transform: translateX(-50%) scaleX(0.78) scaleY(0.82); opacity: 0.22; }
+    }
+
+    /* Outer Rhythm Groove Rig (Continuous 115 BPM Musical Bounce & Sway) */
+    .avatar-dance-rig {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-origin: 50% 96%;
+      z-index: 4;
+      will-change: transform;
+      animation: avatarMusicalGroove 1.04s cubic-bezier(0.36, 0, 0.64, 1) infinite;
+    }
+
+    @keyframes avatarMusicalGroove {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) rotateZ(-1.4deg) scale(1, 1);
+      }
+      25% {
+        transform: translate3d(-0.25cqw, -0.95cqw, 0) rotateZ(0.8deg) scale(0.988, 1.018);
+      }
+      50% {
+        transform: translate3d(0, 0.15cqw, 0) rotateZ(1.5deg) scale(1.014, 0.988);
+      }
+      75% {
+        transform: translate3d(0.25cqw, -0.85cqw, 0) rotateZ(-0.6deg) scale(0.99, 1.015);
+      }
+    }
+
+    /* Inner 2.5D Turn-Swish & Spring-Pop Body Container */
+    .avatar-dance-body {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-origin: 50% 94%;
+      will-change: transform, filter;
+      transition: transform 0.24s cubic-bezier(0.22, 1.35, 0.36, 1),
+                  filter 0.22s ease;
+    }
+
+    .avatar-dance-body.swish-right {
+      animation: turnSwishRight 0.34s cubic-bezier(0.22, 1.35, 0.36, 1);
+    }
+
+    .avatar-dance-body.swish-left {
+      animation: turnSwishLeft 0.34s cubic-bezier(0.22, 1.35, 0.36, 1);
+    }
+
+    .avatar-dance-body.joy-spin {
+      animation: joyCelebrationBounce 0.56s cubic-bezier(0.22, 1.4, 0.36, 1);
+    }
+
+    @keyframes turnSwishRight {
+      0%   { transform: perspective(520px) rotateY(0deg) scale3d(1, 1, 1) translateY(0); }
+      28%  { transform: perspective(520px) rotateY(15deg) scale3d(0.91, 0.96, 1) translateY(0.45cqw); }
+      68%  { transform: perspective(520px) rotateY(-4deg) scale3d(1.025, 1.03, 1) translateY(-0.55cqw); }
+      100% { transform: perspective(520px) rotateY(0deg) scale3d(1, 1, 1) translateY(0); }
+    }
+
+    @keyframes turnSwishLeft {
+      0%   { transform: perspective(520px) rotateY(0deg) scale3d(1, 1, 1) translateY(0); }
+      28%  { transform: perspective(520px) rotateY(-15deg) scale3d(0.91, 0.96, 1) translateY(0.45cqw); }
+      68%  { transform: perspective(520px) rotateY(4deg) scale3d(1.025, 1.03, 1) translateY(-0.55cqw); }
+      100% { transform: perspective(520px) rotateY(0deg) scale3d(1, 1, 1) translateY(0); }
+    }
+
+    @keyframes joyCelebrationBounce {
+      0%   { transform: scale3d(1, 1, 1) translateY(0); }
+      22%  { transform: scale3d(1.06, 0.92, 1) translateY(0.6cqw); }
+      55%  { transform: scale3d(0.96, 1.06, 1) translateY(-1.8cqw) rotateZ(-3deg); }
+      80%  { transform: scale3d(1.02, 0.99, 1) translateY(-0.3cqw) rotateZ(1.5deg); }
+      100% { transform: scale3d(1, 1, 1) translateY(0) rotateZ(0deg); }
+    }
+
+    /* Individual Registered Pose Layers */
+    .avatar-pose-frame {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      opacity: 0;
+      transform: scale(0.985);
+      transition: opacity 0.085s cubic-bezier(0.4, 0, 0.2, 1),
+                  transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      will-change: opacity, transform;
+      filter: drop-shadow(0 0.45cqw 0.95cqw rgba(40, 2, 4, 0.22))
+              drop-shadow(0 0 1.2cqw rgba(236, 181, 104, 0.24));
+    }
+
+    .avatar-pose-frame.is-active {
+      opacity: 1;
+      transform: scale(1);
+      z-index: 2;
+    }
+
+    /* Choreographed Floating Hearts & Golden Sparks Layer */
+    .avatar-fx-layer {
+      position: absolute;
+      inset: -12% -18%;
+      pointer-events: none;
+      z-index: 9;
+      overflow: visible;
+    }
+
+    .avatar-fx-particle {
+      position: absolute;
+      pointer-events: none;
+      will-change: transform, opacity;
+      animation: avatarParticleFloat 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .avatar-fx-particle.kiss-heart {
+      font-size: 3.1cqw;
+      line-height: 1;
+      background: linear-gradient(180deg, #e01e2b 0%, #8b070e 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0.15cqw 0.35cqw rgba(236, 181, 104, 0.85));
+    }
+
+    .avatar-fx-particle.gold-star {
+      width: 2.1cqw;
+      height: 2.1cqw;
+      background: linear-gradient(135deg, #ffffff 0%, #f5d380 55%, #b76f2a 100%);
+      clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+      filter: drop-shadow(0 0 0.45cqw rgba(236, 181, 104, 0.95));
+    }
+
+    @keyframes avatarParticleFloat {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) scale(0.3) rotate(0deg);
+      }
+      22% {
+        opacity: 1;
+        transform: translate3d(calc(var(--dx, 0px) * 0.35), calc(var(--dy, -20px) * 0.35), 0) scale(1.12) rotate(var(--rot, 12deg));
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--dx, 0px), var(--dy, -28px), 0) scale(0.55) rotate(calc(var(--rot, 12deg) * 1.8));
+      }
     }
 
     /* ==========================================================================
@@ -1667,7 +1855,20 @@
         <div class="open-box-title">OPEN<br>BAR</div>
       </div>
 
-      <img class="el avatar-center" src="./convite/14.png?v=1" alt="Avatar 3D Dra. Kelly Nolêto" data-reveal>
+      <!-- 2.5D Choreographed Dancing Avatar (4 Celebration Poses + Stage FX) -->
+      <div class="el avatar-dance-stage" id="avatar-dance-stage" role="button" tabindex="0" aria-label="Avatar 3D Dra. Kelly Nolêto dançando - Toque para celebrar" data-reveal>
+        <div class="avatar-stage-aura" aria-hidden="true"></div>
+        <div class="avatar-floor-shadow" aria-hidden="true"></div>
+        <div class="avatar-dance-rig">
+          <div class="avatar-dance-body" id="avatar-dance-body">
+            <img class="avatar-pose-frame is-active" data-pose="1" src="./convite/avatar-pose-1.png?v=1" alt="Dra. Kelly Nolêto - Pose de Celebração 1">
+            <img class="avatar-pose-frame" data-pose="2" src="./convite/avatar-pose-2.png?v=1" alt="Dra. Kelly Nolêto - Pose de Celebração 2">
+            <img class="avatar-pose-frame" data-pose="3" src="./convite/avatar-pose-3.png?v=1" alt="Dra. Kelly Nolêto - Pose de Celebração 3">
+            <img class="avatar-pose-frame" data-pose="4" src="./convite/avatar-pose-4.png?v=1" alt="Dra. Kelly Nolêto - Pose de Celebração 4">
+          </div>
+        </div>
+        <div class="avatar-fx-layer" id="avatar-fx-layer" aria-hidden="true"></div>
+      </div>
 
       <!-- SECTION 6: INFOS DE PAGAMENTO, TRAJE, PIX & TARJA (100% HTML/CSS) -->
       <div class="el payment-red-card" data-reveal>
@@ -2033,6 +2234,108 @@
           closePolaroid();
         }
       });
+
+      // ==========================================================================
+      // 2.5D CHOREOGRAPHED DANCING AVATAR ENGINE (4 CELEBRATION POSES + STAGE FX)
+      // ==========================================================================
+      const avatarStage = document.getElementById('avatar-dance-stage');
+      const avatarBody = document.getElementById('avatar-dance-body');
+      const avatarFxLayer = document.getElementById('avatar-fx-layer');
+      const poseFrames = avatarBody ? Array.from(avatarBody.querySelectorAll('.avatar-pose-frame')) : [];
+
+      if (avatarStage && avatarBody && poseFrames.length === 4) {
+        // Expressive 6-step choreography sequence:
+        // Pose 1 (Fist Pump) -> Pose 2 (Diploma Hug Turn) -> Pose 3 (Blow Kiss 😘) -> Pose 4 (Joy Jump) -> Pose 3 (Kiss) -> Pose 2 (Turn)
+        const CHOREO_SEQUENCE = [
+          { poseIdx: 0, duration: 540, dir: 'swish-left',  fx: 'sparks-right' },
+          { poseIdx: 1, duration: 500, dir: 'swish-right', fx: 'none' },
+          { poseIdx: 2, duration: 680, dir: 'swish-left',  fx: 'kiss' },
+          { poseIdx: 3, duration: 540, dir: 'swish-right', fx: 'sparks-top' },
+          { poseIdx: 2, duration: 580, dir: 'swish-left',  fx: 'kiss' },
+          { poseIdx: 1, duration: 480, dir: 'swish-right', fx: 'none' }
+        ];
+
+        let stepCursor = 0;
+        let currentPoseIdx = 0;
+        let choreoTimer = null;
+
+        function spawnParticle(type, xPct, yPct, dxPx, dyPx, rotDeg) {
+          if (!avatarFxLayer) return;
+          const el = document.createElement('span');
+          el.className = 'avatar-fx-particle ' + type;
+          if (type === 'kiss-heart') {
+            el.textContent = '♥';
+          }
+          el.style.left = xPct + '%';
+          el.style.top = yPct + '%';
+          el.style.setProperty('--dx', dxPx + 'px');
+          el.style.setProperty('--dy', dyPx + 'px');
+          el.style.setProperty('--rot', rotDeg + 'deg');
+          avatarFxLayer.appendChild(el);
+          setTimeout(() => {
+            if (el.parentNode) el.parentNode.removeChild(el);
+          }, 1180);
+        }
+
+        function triggerPoseFX(fxType) {
+          if (fxType === 'kiss') {
+            // Floating ruby-gold heart + sparkle right from her hand blowing a kiss
+            spawnParticle('kiss-heart', 44, 24, -14, -34, -16);
+            setTimeout(() => spawnParticle('gold-star', 38, 22, -22, -28, 25), 90);
+          } else if (fxType === 'sparks-right') {
+            // Golden celebration sparks near raised right fist (left side of viewer)
+            spawnParticle('gold-star', 24, 12, -16, -24, -22);
+            setTimeout(() => spawnParticle('gold-star', 72, 18, 16, -20, 18), 110);
+          } else if (fxType === 'sparks-top') {
+            spawnParticle('gold-star', 34, 10, -14, -26, 20);
+            setTimeout(() => spawnParticle('gold-star', 68, 16, 18, -22, -18), 80);
+          }
+        }
+
+        function stepChoreography() {
+          stepCursor = (stepCursor + 1) % CHOREO_SEQUENCE.length;
+          const step = CHOREO_SEQUENCE[stepCursor];
+
+          // Trigger 2.5D turn-swish spring animation on the body
+          avatarBody.classList.remove('swish-left', 'swish-right', 'joy-spin');
+          void avatarBody.offsetWidth;
+          avatarBody.classList.add(step.dir);
+
+          // Crossfade pose right at the 28% turn-swish inflection point (75ms in)
+          setTimeout(() => {
+            poseFrames[currentPoseIdx].classList.remove('is-active');
+            currentPoseIdx = step.poseIdx;
+            poseFrames[currentPoseIdx].classList.add('is-active');
+            triggerPoseFX(step.fx);
+          }, 70);
+
+          choreoTimer = setTimeout(stepChoreography, step.duration);
+        }
+
+        // Start choreography loop unless ?static=1 is passed
+        if (new URLSearchParams(window.location.search).get('static') !== '1') {
+          choreoTimer = setTimeout(stepChoreography, 650);
+        }
+
+        // Interactive tap/click celebration boost
+        avatarStage.addEventListener('click', (e) => {
+          e.stopPropagation();
+          clearTimeout(choreoTimer);
+          avatarBody.classList.remove('swish-left', 'swish-right', 'joy-spin');
+          void avatarBody.offsetWidth;
+          avatarBody.classList.add('joy-spin');
+
+          poseFrames[currentPoseIdx].classList.remove('is-active');
+          currentPoseIdx = (currentPoseIdx + 1) % poseFrames.length;
+          poseFrames[currentPoseIdx].classList.add('is-active');
+
+          spawnParticle('kiss-heart', 46, 20, -18, -38, -18);
+          spawnParticle('gold-star', 26, 14, -24, -30, 24);
+          spawnParticle('gold-star', 72, 16, 24, -30, -22);
+
+          choreoTimer = setTimeout(stepChoreography, 680);
+        });
+      }
     })();
   </script>
 </body>
