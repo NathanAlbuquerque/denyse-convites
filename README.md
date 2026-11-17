@@ -6,7 +6,25 @@ Plataforma de apresentação, homologação e experiência imersiva de convites 
 
 ## 🏛️ Projetos Disponíveis
 
-### 1. Dra. Naiely Costa — Odontologia (Lançamento Oficial)
+### 1. Dra. Kelly Nolêto — Odontologia (Lançamento Oficial)
+- **Rota Limpa**: [`/kelly-noleto`](https://denyse-convites.vercel.app/kelly-noleto) *(Compatibilidade legada garantida: `/dra-kelly-noleto`)*
+- **Diretório**: `clientes/kelly-noleto/`
+- **Favicon Oficial**: Selo de cera dourado KN (`/kelly-noleto/favicon.png`).
+- **Banner Open Graph**: Imagem social de alta resolução (`/kelly-noleto/og-image.jpg`).
+- **Arquitetura Segmentada de Alta Fidelidade & Tipografia Autêntica**:
+  - Construído com composição de elementos modulares em HTML5/CSS3 sobre sistema proporcional de coordenadas (`1080x2220` na capa e `808x8000` no convite), fontes locais consolidadas (*The Seasons Bold/Regular*, *CondensedBold*, *Heartland Sans*, *Allura*, *Poppins*).
+- **Experiência Interativa Completa**:
+  - **Capa Luxuosa com Rompimento 3D do Selo KN, Fitas e Abertura em Fólio 3D**: Ao tocar no selo, fissuras luminosas se propagam, o lacre se parte em 6 fragmentos 3D com partículas de estrelas douradas, efeito sonoro foley de envelope (`efeito-abertura.mp3`) e revelação cinematográfica do convite.
+  - **Avatar 2.5D Dançante na Pista (Coreografia 4 Poses com Física Turn-Swish)**: Animação coreografada em 6 etapas (`0 -> 1 -> 2 -> 3 -> 2 -> 1`) alternando entre as 4 poses comemorativas da formanda, troca de pose no ponto de inflexão de rotação 3D (`rotateY(-15deg..+15deg)`), aura de holofote dourado pulsante, sombra dinâmica no piso, partículas de corações no beijo, faíscas estelares nos saltos e interação tátil (*tap-to-celebrate*).
+  - **Solenidades Duplas Reconstruídas em HTML/CSS**: Cards com cantoneiras douradas para a Missa em Ação de Graças (21/01/2027 às 18h30 na Paróquia São João Paulo II) e Baile de Formatura (22/01/2027 às 20h no New Palace Eventos), ambos com botões diretos para o Google Maps.
+  - **Contador Regressivo Dinâmico**: Contagem ao vivo para a formatura.
+  - **Agradecimentos com Polaroids Táteis**: Toque nas polaroids da formanda e da família para trazê-las ao centro da tela com modal imersivo e efeito sonoro foley (`efeito-polaroid.mp3`).
+  - **Open Bar & Open Food Interativo**: Ícones animados com taças brindando em loop com pequenas bolhas e estrelas douradas subindo.
+  - **Pagamentos, Dress Code & PIX em 1 Clique**: Cards vetoriais para convite individual (`R$ 300,00`), Dress Code Esporte Fino e cópia instantânea da chave PIX `63992578680` (Caixa Econômica Federal) com feedback toast.
+  - **Confirmação de Presença (RSVP)**: Botão de grande impacto com redirecionamento direto para o WhatsApp oficial (`63992663607`).
+  - **Galeria do Ensaio**: Grid harmônico com fotos em alta definição, todas com abertura em lightbox polaroid.
+
+### 2. Dra. Naiely Costa — Odontologia (Destaque Recente)
 - **Rota Limpa**: [`/naiely-costa`](https://denyse-convites.vercel.app/naiely-costa) *(Compatibilidade legada garantida: `/dra-naiely-costa`)*
 - **Diretório**: `clientes/naiely-costa/`
 - **Favicon Oficial**: Selo de cera dourado NC (`/naiely-costa/favicon.png`).
@@ -24,7 +42,7 @@ Plataforma de apresentação, homologação e experiência imersiva de convites 
   - **Confirmação de Presença (RSVP)**: Botão de grande impacto com efeito shimmer dourado, dedo indicador animado e redirecionamento direto para o WhatsApp oficial.
   - **Galeria do Ensaio**: Grid harmônico com fotos em alta definição, todas com abertura em lightbox polaroid.
 
-### 2. Dr. Rodrigo Almeida — Odontologia
+### 3. Dr. Rodrigo Almeida — Odontologia
 - **Rota Limpa**: [`/rodrigo-almeida`](https://denyse-convites.vercel.app/rodrigo-almeida) *(Compatibilidade legada garantida: `/dr-rodrigo-almeida`)*
 - **Diretório**: `clientes/rodrigo-almeida/`
 - **Favicon Oficial**: Selo de cera dourado RA (`/rodrigo-almeida/favicon.png`).
@@ -38,7 +56,7 @@ Plataforma de apresentação, homologação e experiência imersiva de convites 
   - **Cards de Informações Reconstruídos em HTML/CSS Puro**: Componentes vetoriais para Trajes, Ingressos (`R$ 300,00`) e Confirmação de Presença via WhatsApp.
   - **Cronômetro Regressivo & PIX em 1 Clique**: Contagem ao vivo para 22/01/2027 às 20h (New Palace Eventos) e cópia instantânea da chave PIX `99988361137`.
 
-### 2. Dra. Allana Maceno — Odontologia
+### 4. Dra. Allana Maceno — Odontologia
 - **Rota Limpa**: [`/allana-maceno`](https://denyse-convites.vercel.app/allana-maceno) *(Compatibilidade legada garantida: `/dra-allana-maceno`)*
 - **Diretório**: `clientes/allana-maceno/`
 - **Favicon Oficial**: Selo de cera dourado AM (`/allana-maceno/favicon.png`).
@@ -53,7 +71,7 @@ Plataforma de apresentação, homologação e experiência imersiva de convites 
   - **Confirmação de Presença (RSVP)**: Card interativo com redirecionamento direto para o WhatsApp da formanda.
   - **Lazy Loading & Scroll Reveal**: Carregamento progressivo (`loading="lazy"`, `decoding="async"`) aliado a revelação suave por seção via `IntersectionObserver`.
 
-### 3. Dra. Amanda Sousa — Odontologia
+### 5. Dra. Amanda Sousa — Odontologia
 - **Rota Limpa**: [`/amanda-sousa`](https://denyse-convites.vercel.app/amanda-sousa) *(Compatibilidade legada garantida: `/dra-amanda-sousa`)*
 - **Diretório**: `clientes/amanda-sousa/`
 - **Favicon Oficial**: Selo de cera oficial AS (`/amanda-sousa/favicon.png`).
@@ -71,7 +89,7 @@ Plataforma de apresentação, homologação e experiência imersiva de convites 
   - **Galeria com Lightbox**: Toca em qualquer uma das fotos do ensaio para visualizar em tela cheia de alta definição.
   - **Performance Avançada**: Lazy loading (`loading="lazy"`, `decoding="async"`), animações de scroll reveal com `IntersectionObserver` e otimização das fotografias de 37 MB para 1.7 MB mantendo resolução 2x.
 
-### 4. Dra. Mylena Gomes — Odontologia
+### 6. Dra. Mylena Gomes — Odontologia
 - **Rota Limpa**: [`/mylena-gomes`](https://denyse-convites.vercel.app/mylena-gomes) *(Compatibilidade legada garantida: `/dra-mylena-gomes`)*
 - **Diretório**: `clientes/mylena-gomes/`
 - **Favicon Oficial**: Selo de cera dourado personalizado da Dra. Mylena (`/mylena-gomes/assets/selo.png`).
@@ -84,7 +102,7 @@ Plataforma de apresentação, homologação e experiência imersiva de convites 
   - **Contador Regressivo Dinâmico**: Contagem regressiva em tempo real para 22/01/2027 às 20h com degradê vertical (#7e0000 – #bd0e0e – #7e0000) e tipografia oficial *Cloud Soft*.
   - **Ações Diretas**: Confirmação via WhatsApp ((98) 98888-9333), Localização no Google Maps (New Palace Eventos), Adicionar à Agenda e Manual do Convidado.
 
-### 5. Dra. Emilly Victoria — Medicina
+### 7. Dra. Emilly Victoria — Medicina
 - **Rota Limpa**: [`/emilly-victoria`](https://denyse-convites.vercel.app/emilly-victoria) *(Compatibilidade legada garantida: `/dra-emilly-victoria`)*
 - **Diretório**: `clientes/emilly-victoria/`
 - **Favicon Oficial**: Brasão EV em selo de cera oficial (`/emilly-victoria/favicon.png`).
