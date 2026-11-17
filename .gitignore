@@ -4,3 +4,6 @@ Thumbs.db
 agy.sh
 
 .env*
+
+__pycache__/
+*.pyc
