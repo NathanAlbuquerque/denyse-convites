@@ -140,6 +140,14 @@
       touch-action: none;
     }
 
+    body.modal-open {
+      position: fixed;
+      left: 0;
+      right: 0;
+      width: 100%;
+      overflow: hidden;
+    }
+
     body::before {
       content: '';
       position: fixed;
@@ -1303,7 +1311,7 @@
       left: 9.78%;
       width: 34.78%;
       background-color: #ffffff;
-      border: 1.3px solid var(--wine);
+      border: clamp(2.2px, 0.45cqw, 3.2px) solid var(--wine);
       border-radius: 2.15cqw;
       z-index: 4;
       display: flex;
@@ -1314,13 +1322,13 @@
     }
 
     .open-box-food {
-      top: 61.50%;
-      height: 2.68%;
+      top: 61.25%;
+      height: 2.66%;
     }
 
     .open-box-bar {
-      top: 64.12%;
-      height: 2.81%;
+      top: 64.45%;
+      height: 2.76%;
     }
 
     .open-box-icon-wrap {
@@ -1497,12 +1505,27 @@
       text-align: center;
     }
 
+    .payment-col-top,
+    .payment-col-big,
+    .payment-card-footer {
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85 0.14' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 0.90 0 0 0 0 0.52 0 0 0 0.24 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+        linear-gradient(120deg, #c18523 0%, #f6d880 16%, #fff6c8 30%, #d8a23e 47%, #fae08c 63%, #fff3be 76%, #bc8021 90%, #f2ce6e 100%);
+      background-size: 160px 160px, 100% 100%;
+      background-repeat: repeat, no-repeat;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0.14cqw 0.24cqw rgba(42, 2, 2, 0.52));
+    }
+
     .payment-col-top {
       font-family: 'The Seasons', 'Belgiano Serif', Georgia, serif;
       font-weight: 400;
       font-size: 3.55cqw;
-      line-height: 1.05;
-      color: #ffffff;
+      line-height: 1.12;
+      padding: 0.2cqw 0.15cqw;
       white-space: nowrap;
     }
 
@@ -1510,20 +1533,22 @@
       font-family: 'Anton', Impact, sans-serif;
       font-weight: 400;
       font-size: 7.45cqw;
-      line-height: 1.02;
-      color: #ffffff;
-      margin-top: 0.45cqw;
+      line-height: 1.08;
+      padding: 0.95cqw 0.15cqw 0.15cqw;
+      margin-top: -0.55cqw;
       letter-spacing: 0.015em;
       white-space: nowrap;
     }
 
     .payment-card-footer {
+      align-self: center;
       text-align: center;
       font-family: 'Quicksand', sans-serif;
-      font-weight: 400;
+      font-weight: 600;
       font-size: 4.10cqw;
-      line-height: 1;
-      color: #ffffff;
+      line-height: 1.15;
+      padding: 0.2cqw 0.15cqw;
+      margin-top: -0.25cqw;
       letter-spacing: 0.01em;
     }
 
@@ -2389,14 +2414,14 @@
         </a>
 
         <h2 class="txt-rsvp-title grad-wine-text">CONFIRME SUA PRESENÇA</h2>
-        <p class="txt-rsvp-sub grad-wine-text">Até dia 15 de novembro de 2026</p>
+        <p class="txt-rsvp-sub grad-wine-text">Até dia 5 de novembro de 2026</p>
 
         <a
           href="https://wa.me/5563992665272?text=Ol%C3%A1%2C%20Dr.%20Matheus!%20Gostaria%20de%20confirmar%20minha%20presen%C3%A7a%20na%20sua%20formatura!"
           target="_blank"
           rel="noopener noreferrer"
           class="btn-6-rsvp"
-          aria-label="Confirmar presença pelo WhatsApp até dia 15 de novembro de 2026"
+          aria-label="Confirmar presença pelo WhatsApp até dia 5 de novembro de 2026"
         >
           <img src="./convite/6-btn-confirmar-rsvp.png?v=1" alt="">
           <span class="btn-label">CLIQUE E CONFIRME</span>
@@ -2613,7 +2638,7 @@
               <span class="payment-col-big">NÃO PAGAM!</span>
             </div>
           </div>
-          <div class="payment-card-footer">Confirme presença até dia 15/11</div>
+          <div class="payment-card-footer">Confirme presença até dia 05/11</div>
         </div>
 
         <p class="traje-note">
@@ -3157,18 +3182,40 @@
         showToast('✨ Chave PIX 07724841128 copiada!');
       });
 
+      let modalLockCount = 0;
+      let savedModalScrollY = 0;
+
+      function lockModalScroll() {
+        if (modalLockCount === 0) {
+          savedModalScrollY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+          document.body.style.top = -savedModalScrollY + 'px';
+          document.body.classList.add('modal-open');
+        }
+        modalLockCount++;
+      }
+
+      function unlockModalScroll() {
+        if (modalLockCount <= 0) return;
+        modalLockCount--;
+        if (modalLockCount === 0) {
+          document.body.classList.remove('modal-open');
+          document.body.style.top = '';
+          window.scrollTo(0, savedModalScrollY);
+        }
+      }
+
       function openPixModal() {
+        if (pixQrModal.classList.contains('active')) return;
         pixQrModal.classList.add('active');
         pixQrModal.setAttribute('aria-hidden', 'false');
-        document.body.classList.add('locked');
+        lockModalScroll();
       }
 
       function closePixModal() {
+        if (!pixQrModal.classList.contains('active')) return;
         pixQrModal.classList.remove('active');
         pixQrModal.setAttribute('aria-hidden', 'true');
-        if (envelopeScreen.classList.contains('opened')) {
-          document.body.classList.remove('locked');
-        }
+        unlockModalScroll();
       }
 
       btnOpenPixQr.addEventListener('click', (e) => {
@@ -3331,7 +3378,7 @@
         polaroidHandheldStage.classList.remove('settled');
         polaroidHandheldStage.style.transition = 'none';
         polaroidViewer.classList.add('active');
-        document.body.classList.add('locked');
+        lockModalScroll();
 
         const dstRect = polaroidHandheldStage.getBoundingClientRect();
         if (dstRect.width > 0 && dstRect.height > 0) {
@@ -3384,9 +3431,7 @@
         }
 
         polaroidViewer.classList.remove('active');
-        if (envelopeScreen.classList.contains('opened')) {
-          document.body.classList.remove('locked');
-        }
+        unlockModalScroll();
 
         setTimeout(() => {
           el.classList.remove('is-held');
