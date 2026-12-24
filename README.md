@@ -6,7 +6,23 @@ Plataforma de apresentação, homologação e experiência imersiva de convites 
 
 ## 🏛️ Projetos Disponíveis
 
-### 1. Dra. Kelly Nolêto — Odontologia (Lançamento Oficial)
+### 0. Dr. Matheus Matos — Odontologia (Lançamento Oficial)
+- **Rota Limpa**: [`/matheus-matos`](https://denyse-convites.vercel.app/matheus-matos) *(Compatibilidade com prefixo garantida: `/dr-matheus-matos`)*
+- **Diretório**: `clientes/matheus-matos/`
+- **Favicon Oficial**: Selo de cera dourado MM (`/matheus-matos/favicon.png`).
+- **Banner Open Graph**: Imagem social de alta resolução (`/matheus-matos/og-image.jpg`).
+- **Arquitetura Segmentada de Alta Fidelidade & Caligrafia Vetorial**:
+  - Construído com composição de elementos modulares em HTML5/CSS3 sobre sistema proporcional de coordenadas (`1080x2220` na capa e `808x8000` no convite), caligrafia *Peristiwa* extraída em curvas vetoriais SVG nativas e fontes locais consolidadas (*Safira March*, *Asmelina Harley*, *The Seasons*, *Belgiano Serif*, aliadas a *Quicksand*, *Anton* e *Glacial Indifference*).
+- **Experiência Interativa Completa**:
+  - **Capa Imperial com Fratura 3D do Lacre MM, Feixe de Ouro Líquido e Abertura em Fólio 3D**: Ao tocar no selo, fissuras douradas luminosas se desenham em SVG, o lacre se parte em 6 fragmentos 3D com partículas estelares, um feixe dourado percorre a divisória vertical (`33.06%`), efeito sonoro foley (`efeito-abertura.mp3`) e revelação cinematográfica do convite.
+  - **Trilha Sonora Integrada & Equalizador Flutuante**: Música oficial (`som-de-fundo.mp3`) executada com fade-in gradual ao quebrar o lacre, acompanhada de controle flutuante de Som/Mudo e retorno à capa.
+  - **Baile de Formatura & Confirmação de Presença (RSVP)**: Botões dourado/rubi animados com redirecionamento direto ao Google Maps do New Palace Eventos e ao WhatsApp oficial (`(63) 99266-5272`).
+  - **Contagem Regressiva Dinâmico**: Contagem ao vivo para 22/01/2027 às 20h nas molduras chanfradas douradas.
+  - **Agradecimentos com Polaroids & Galeria Táteis**: Toque nas polaroids com os pais ou em qualquer foto da galeria do ensaio para trazê-las ao centro da tela com lightbox Polaroid e efeito foley tátil (`efeito-polaroid.mp3`).
+  - **Avatar em Vídeo com Loop Contínuo (Dual-Buffer Crossfade) & Open Food/Bar**: Avatar animado do formando brindando em fundo branco puro integrado por `mix-blend-mode: multiply`, ao lado dos cards de Open Food e Open Bar com ícones dourados animados.
+  - **Pagamentos, PIX em 1 Clique & Modal QR Code Oficial**: Cópia instantânea da chave PIX `07724841128` + botão dedicado **`QR CODE`** que exibe modal marsala/dourado com QR Code padrão Banco Central (EMVCo BR Code) e cópia do código *PIX Copia e Cola*.
+
+### 1. Dra. Kelly Nolêto — Odontologia (Destaque Recente)
 - **Rota Limpa**: [`/kelly-noleto`](https://denyse-convites.vercel.app/kelly-noleto) *(Compatibilidade legada garantida: `/dra-kelly-noleto`)*
 - **Diretório**: `clientes/kelly-noleto/`
 - **Favicon Oficial**: Selo de cera dourado KN (`/kelly-noleto/favicon.png`).
@@ -173,6 +189,8 @@ Você pode rodar e testar a Central e os convites em sua máquina localmente de 
    ```
    Inicia instantaneamente o servidor de alta performance:
    - Central de Convites: [http://localhost:3000/](http://localhost:3000/)
+   - Dr. Matheus Matos: [http://localhost:3000/matheus-matos](http://localhost:3000/matheus-matos) *(ou `/dr-matheus-matos`)*
+   - Dra. Kelly Nolêto: [http://localhost:3000/kelly-noleto](http://localhost:3000/kelly-noleto) *(ou `/dra-kelly-noleto`)*
    - Dra. Naiely Costa: [http://localhost:3000/naiely-costa](http://localhost:3000/naiely-costa) *(ou `/dra-naiely-costa`)*
    - Dr. Rodrigo Almeida: [http://localhost:3000/rodrigo-almeida](http://localhost:3000/rodrigo-almeida) *(ou `/dr-rodrigo-almeida`)*
    - Dra. Allana Maceno: [http://localhost:3000/allana-maceno](http://localhost:3000/allana-maceno) *(ou `/dra-allana-maceno`)*
