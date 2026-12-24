@@ -2200,7 +2200,7 @@
   </svg>
 
   <!-- Background Music & Studio Foley Sound Effects -->
-  <audio id="bg-music" src="./som-de-fundo.mp3?v=1" preload="none" loop></audio>
+  <audio id="bg-music" src="./som-de-fundo.mp3?v=2" preload="auto" loop></audio>
   <audio id="open-sfx" src="./efeito-abertura.mp3?v=1" preload="auto"></audio>
   <audio id="polaroid-sfx" src="./efeito-polaroid.mp3?v=1" preload="auto"></audio>
 
@@ -2861,13 +2861,14 @@
 
       function startBackgroundMusic() {
         if (!bgMusic) return;
+        bgMusic.currentTime = 0;
         bgMusic.volume = 0.02;
         const p = bgMusic.play();
         if (p !== undefined) {
           p.then(() => {
             isMusicPlaying = true;
             syncMusicUI();
-            fadeMusicVolumeIn(3400);
+            fadeMusicVolumeIn(3800);
           }).catch(() => {
             isMusicPlaying = false;
             syncMusicUI();
