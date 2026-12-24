@@ -6,7 +6,7 @@ Plataforma de apresentação, homologação e experiência imersiva de convites 
 
 ## 🏛️ Projetos Disponíveis
 
-### 0. Dr. Matheus Matos — Odontologia (Lançamento Oficial)
+### 0. Dr. Matheus Matos — Odontologia (Lançamento Oficial 2027)
 - **Rota Limpa**: [`/matheus-matos`](https://denyse-convites.vercel.app/matheus-matos) *(Compatibilidade com prefixo garantida: `/dr-matheus-matos`)*
 - **Diretório**: `clientes/matheus-matos/`
 - **Favicon Oficial**: Selo de cera dourado MM (`/matheus-matos/favicon.png`).
