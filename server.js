@@ -82,7 +82,9 @@ const server = http.createServer((req, res) => {
         'naiely-costa': 'naiely-costa',
         'dra-naiely-costa': 'naiely-costa',
         'kelly-noleto': 'kelly-noleto',
-        'dra-kelly-noleto': 'kelly-noleto'
+        'dra-kelly-noleto': 'kelly-noleto',
+        'matheus-matos': 'matheus-matos',
+        'dr-matheus-matos': 'matheus-matos'
     };
 
     // Rotas amigáveis (Clean URLs estilo Vercel)
@@ -158,6 +160,8 @@ server.listen(PORT, () => {
     console.log(`\n\x1b[33m✦ Denyse Convites — Servidor de Desenvolvimento Local Ativo\x1b[0m`);
     console.log(`\x1b[90m-------------------------------------------------------------\x1b[0m`);
     console.log(`  \x1b[32m➜\x1b[0m Central de Projetos:   \x1b[36mhttp://localhost:${PORT}/\x1b[0m`);
+    console.log(`  \x1b[32m➜\x1b[0m Matheus Matos:         \x1b[36mhttp://localhost:${PORT}/matheus-matos\x1b[0m`);
+    console.log(`  \x1b[32m➜\x1b[0m Kelly Nolêto:          \x1b[36mhttp://localhost:${PORT}/kelly-noleto\x1b[0m`);
     console.log(`  \x1b[32m➜\x1b[0m Naiely Costa:          \x1b[36mhttp://localhost:${PORT}/naiely-costa\x1b[0m`);
     console.log(`  \x1b[32m➜\x1b[0m Rodrigo Almeida:       \x1b[36mhttp://localhost:${PORT}/rodrigo-almeida\x1b[0m`);
     console.log(`  \x1b[32m➜\x1b[0m Allana Maceno:         \x1b[36mhttp://localhost:${PORT}/allana-maceno\x1b[0m`);

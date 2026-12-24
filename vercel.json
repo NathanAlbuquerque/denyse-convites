@@ -47,7 +47,12 @@
     { "source": "/kelly-noleto", "destination": "/clientes/kelly-noleto" },
     { "source": "/kelly-noleto/(.*)", "destination": "/clientes/kelly-noleto/$1" },
     { "source": "/dra-kelly-noleto", "destination": "/clientes/kelly-noleto" },
-    { "source": "/dra-kelly-noleto/(.*)", "destination": "/clientes/kelly-noleto/$1" }
+    { "source": "/dra-kelly-noleto/(.*)", "destination": "/clientes/kelly-noleto/$1" },
+
+    { "source": "/matheus-matos", "destination": "/clientes/matheus-matos" },
+    { "source": "/matheus-matos/(.*)", "destination": "/clientes/matheus-matos/$1" },
+    { "source": "/dr-matheus-matos", "destination": "/clientes/matheus-matos" },
+    { "source": "/dr-matheus-matos/(.*)", "destination": "/clientes/matheus-matos/$1" }
   ],
   "headers": [
     {
